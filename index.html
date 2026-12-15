@@ -441,6 +441,321 @@ details.lhmore>summary{cursor:pointer;color:var(--steel);font-size:14px;font-wei
 }
 @media(max-width:600px){.chk.lhac{grid-template-columns:minmax(0,1fr)}.lhrh .row{display:grid;grid-template-columns:1fr 1fr;width:100%}.lhrh .row .wa{grid-column:1/-1;order:-1}}
 @media(max-width:400px){.tiles{gap:8px}.tile .ti{width:38px;height:38px}.tile .tv{font-size:17.5px}}
+/* ===== v3.2: Lookahead con portada, guía y diseño renovado ===== */
+.lhtabs{position:sticky;top:49px;z-index:15;margin:-8px calc(-1 * max(4vw,16px)) 18px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--page) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.lhts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lhts::-webkit-scrollbar{display:none}
+.lhtb{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:600;min-height:42px;padding:6px 14px 6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.lhtb .ic{width:18px;height:18px;color:var(--steel)}
+.lhtb:hover{border-color:var(--steel)}
+.lhtb.on{background:var(--steel);border-color:var(--steel);color:#fff}
+.lhtb.on .ic{color:#fff}
+.lhtb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lhtb i.bd{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+.lhview>.head:first-child{margin-top:4px}
+.lhh2{margin-top:26px}
+.ey{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+/* portada del día */
+.lhhero{position:relative;overflow:hidden;border-radius:20px;padding:22px 22px 18px;margin:0 0 14px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--steel) 55%,var(--band2)) 0%,var(--band2) 45%,var(--band) 100%);box-shadow:0 10px 30px rgba(16,24,32,.18)}
+.lhhero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(227,167,47,.22),transparent 70%);pointer-events:none}
+.lhhero .ey{color:var(--gold)}
+.lhh1{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;position:relative;z-index:1}
+.lhhero h1{color:#fff;font-size:clamp(26px,3.6vw,38px);margin:6px 0 4px}
+.lhhero p{color:var(--bandmut);margin:0;font-size:15px}
+.lhdial{display:grid;justify-items:center;gap:2px;flex:none}
+.lhdial .ring circle:first-child{stroke:rgba(255,255,255,.16)}
+.lhdial .ring text{fill:#fff!important}
+.lhdial small{font-size:11.5px;color:var(--bandmut);text-align:center;line-height:1.25}
+.lhpg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center;margin:18px 0 6px;position:relative;z-index:1}
+.lhpg>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--bandmut);min-width:13.5em}
+.lhpg>div b{color:#fff;font:600 15px/1.2 Sora,sans-serif}
+.pg{display:block;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.pg em{display:block;height:100%;border-radius:99px;background:#8fc3e6}
+.pg.r em{background:var(--gold)}
+.lhread{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:8px 0 0!important;position:relative;z-index:1}
+.lhread .ic{width:18px;height:18px;flex:none}
+.lhread.ok{color:#9fe0bf!important}
+.lhread.bad{color:#ffc2a8!important}
+.lhchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 14px;position:relative;z-index:1}
+.lhchip{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:58px}
+.lhchip:hover{background:rgba(255,255,255,.15)}
+.lhchip .ic{grid-row:1/span 2;width:22px;height:22px;color:#8fc3e6}
+.lhchip b{font:600 20px/1.1 Sora,sans-serif}
+.lhchip span{font-size:12.5px;color:var(--bandmut);line-height:1.25}
+.lhchip.bad .ic,.lhchip.bad b{color:#ff9d8a}
+.lhchip.warn .ic{color:var(--gold)}
+.lhact{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.btn.big{min-height:50px;font-size:16px;padding:10px 20px;border-radius:12px}
+.btn.lhw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;border-radius:12px;min-height:50px}
+.btn.lhw:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+.lhcts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:var(--bandmut);position:relative;z-index:1}
+.lhctb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:99px;background:rgba(29,143,78,.25);border:1px solid rgba(95,207,155,.45);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px}
+.lhctb .ic{width:16px;height:16px}
+.lhcfg>summary span{display:flex;align-items:center;gap:8px}
+.lhcfg h4,.lhset h4{font:600 14.5px/1.3 Sora,sans-serif;margin:16px 0 8px}
+.lhcfg .aj>div>h4:first-child{margin-top:2px}
+.lhtgs{display:flex;flex-wrap:wrap;gap:6px}
+.lhtg{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 12px 4px 8px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--bg);cursor:pointer}
+.lhtg input{width:18px;height:18px;accent-color:var(--steel)}
+.lhct{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lhct span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lhct span .ic{color:#1d8f4e}
+.lhct small{color:var(--mut)}
+.msg[hidden]{display:none}
+input[type=range]{width:100%;accent-color:var(--steel);min-height:36px}
+/* primeros pasos */
+.lhonb{margin:0 0 6px;border-left:4px solid var(--gold)}
+.lhonh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.lhonh h3{margin:2px 0 0;font-size:19px}
+.card .pb,.lhonb .pb{display:block;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:12px 0 6px}
+.lhonb .pb em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--acc))}
+.lhst{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px}
+.lhst li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.lhst .nb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 Sora,sans-serif;background:var(--panel2);color:var(--mut)}
+.lhst li.ok .nb{background:var(--okbg);color:var(--okc)}
+.lhst li.ok b{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.lhst .nb .ic{width:16px;height:16px}
+.lhst b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.lhst p{margin:2px 0 0;font-size:13.5px;color:var(--mut);line-height:1.4}
+.lhinl{display:grid;gap:3px;margin-top:6px;max-width:13em}
+.lhinl span{font-size:12px}
+/* avisos y ayudas */
+.lhcall{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(12em,15em);gap:12px 16px;align-items:center;padding:14px 16px;margin:0 0 16px;border-radius:var(--rad);background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.lhcall>.ic{width:28px;height:28px;color:var(--warn)}
+.lhcall b{display:block;font-weight:600}
+.lhcall p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.lhcall.info{grid-template-columns:auto minmax(0,1fr);background:var(--steelbg);border-color:color-mix(in srgb,var(--steel) 25%,transparent)}
+.lhcall.info>.ic{color:var(--steel)}
+.lhhelp{margin:0 0 16px;border-radius:var(--rad);background:color-mix(in srgb,var(--gold) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.lhhelp>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:11px 14px;font-weight:600;list-style:none;min-height:46px}
+.lhhelp>summary::-webkit-details-marker{display:none}
+.lhhelp>summary .ic{color:#b07a12;width:22px;height:22px;flex:none}
+.lhhelp>summary::after{content:"+";margin-left:auto;font:600 20px/1 Sora,sans-serif;color:#b07a12}
+.lhhelp[open]>summary::after{content:"−"}
+.lhhelp>div{padding:0 16px 14px 46px}
+.lhhelp ol{margin:0 0 8px;padding-left:18px;display:grid;gap:6px}
+.lhhelp li{line-height:1.45}
+.lhej{font-size:14px;color:var(--mut);background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0 4px}
+.lhdef{font-size:16px;line-height:1.55;margin:0 0 6px}
+.term{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--steel);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.term::after{content:"?";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;border-radius:50%;background:var(--steelbg);color:var(--steel);font:700 10px/1 "IBM Plex Sans",sans-serif;vertical-align:2px}
+.lhempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:30px 18px;border:1px dashed var(--line);border-radius:var(--rad);background:var(--bg)}
+.lhempty .ei{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--steelbg);color:var(--steel);margin-bottom:4px}
+.lhempty .ei .ic{width:28px;height:28px}
+.lhempty b{font:600 17px/1.3 Sora,sans-serif}
+.lhempty p{color:var(--mut);max-width:44ch;margin:0 0 6px}
+/* tarjetas con mini gráficos */
+.tile{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 75%,var(--bg)) 0%,var(--bg) 62%);min-height:150px}
+.tile.dash{background:var(--panel)}
+.tile .ti{background:var(--bg);box-shadow:0 2px 8px color-mix(in srgb,var(--tc) 22%,transparent)}
+.mv{position:relative;display:flex;height:7px;border-radius:99px;background:var(--panel2);overflow:visible;margin:4px 0 2px}
+.mv i{display:block;height:100%}
+.mv i:first-child{border-radius:99px 0 0 99px}
+.mv i:last-of-type{border-radius:0 99px 99px 0}
+.mv i:only-of-type{border-radius:99px}
+.mv b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px;opacity:.55}
+.mv2{display:grid;gap:3px;margin:4px 0 2px}
+.mv2 i,.mv2 em{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--steel) 35%,var(--panel2))}
+.mv2 em{background:var(--acc)}
+.mcol{display:flex;align-items:flex-end;gap:4px;height:26px;margin:4px 0 2px}
+.mcol i{flex:1;border-radius:4px 4px 1px 1px;background:var(--c);opacity:.75;min-height:3px}
+.mcol i:first-child{opacity:1}
+.mgr{position:relative;display:block;height:10px;border-radius:99px;background:var(--panel2);margin:6px 0 2px}
+.mgr i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--steel)}
+.mgr i.x{background:var(--bad)}
+.ring text{paint-order:normal}
+/* lookahead: resumen y línea de tiempo */
+.lhsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.lhsum>div{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:var(--rad);background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh)}
+.lhsum>div>.ic{grid-row:1/span 2;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--steelbg);color:var(--steel);box-sizing:border-box}
+.lhsum b{font:600 22px/1.15 Sora,sans-serif}
+.lhsum span{font-size:13px;color:var(--mut);line-height:1.3}
+.lhsum .ok>.ic{background:var(--okbg);color:var(--okc)}
+.lhsum .warn>.ic{background:var(--warnbg);color:var(--warn)}
+.lhsum .bad>.ic{background:var(--badbg);color:var(--bad)}
+.lhsum .bad b{color:var(--bad)}
+.lhsum.sm{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.lhsum.sm>div{display:block;padding:8px 10px;box-shadow:none;background:var(--panel);border:0}
+.lhsum.sm b{display:block;font-size:20px}
+.lhsum.sm .ok b{color:var(--okc)}
+.lhctl .seg button{min-width:0}
+.chip.lhce{display:inline-flex;align-items:center;gap:7px}
+.chip.lhce i{width:10px;height:10px;border-radius:3px;background:var(--bc)}
+.lhwk{position:relative}
+.lhhoy{position:absolute;bottom:-9px;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--bad);border-radius:99px;padding:1px 6px;line-height:1.3;z-index:2}
+.lhr{border-left:4px solid var(--bc,var(--line));padding-left:10px}
+.lhr.open{background:color-mix(in srgb,var(--bc) 10%,var(--bg))}
+.lht{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to right,color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px);background-size:calc(100% / var(--n)) 100%,calc(100% / var(--n) / 7) 100%;height:30px;border-radius:4px}
+.lht u{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--panel2) 70%,transparent);text-decoration:none}
+.lht .b{top:5px;height:20px;border-radius:6px}
+.lht .b span{position:absolute;left:6px;top:0;line-height:17px;font-size:11px;font-weight:700;color:var(--ink);mix-blend-mode:normal;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.lht .td{width:2px;background:var(--bad);box-shadow:0 0 0 1px color-mix(in srgb,var(--bg) 70%,transparent)}
+.lht .td::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.lhvenc{position:absolute;left:4%;top:6px;font-size:11.5px;font-weight:600;color:var(--bad)}
+.lhleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:-6px 0 18px;align-items:center}
+.lhleg i{display:inline-block;width:20px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lhleg .lg1{background:color-mix(in srgb,var(--steel) 22%,var(--bg));border:1.5px solid var(--steel)}
+.lhleg .lg2{background:var(--steel)}
+.lhleg .lg3{width:3px;height:14px;background:var(--bad);border-radius:2px;vertical-align:-3px}
+.lhleg .lg4{background:var(--panel2)}
+.lhleg .lg5{background:color-mix(in srgb,var(--steel) 22%,var(--bg));border:1.5px dashed var(--steel)}
+.lhleg .tag{margin-right:4px}
+/* panel de la actividad */
+.lhp{background:color-mix(in srgb,var(--bc,var(--steel)) 6%,var(--bg));border-left:4px solid var(--bc,var(--steel))}
+.lhr.open+.lhp{border-left-color:var(--bc)}
+.lhpst{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 6px}
+.lhpr{display:flex;gap:12px;align-items:center}
+.lhpr b{display:block;font:600 16px/1.3 Sora,sans-serif}
+.lhpr .note{display:block;margin-top:3px}
+.seg.lhav button{min-width:52px}
+.lhph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px!important}
+.lhdat{margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.lhdat>summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px;min-height:44px}
+.lhdat>.frm{padding:0 12px 12px}
+.lhpf{margin-top:12px;justify-content:flex-end}
+/* restricciones */
+.lhrb{margin:0 0 18px}
+.lhrb>h3,.lhrb>summary>h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
+.lhrb h3 i{width:10px;height:10px;border-radius:50%;background:var(--steel)}
+.lhrb h3 span{font:600 13px/1 "IBM Plex Sans",sans-serif;padding:3px 8px;border-radius:99px;background:var(--panel2);color:var(--mut)}
+.lhrb.bad h3 i{background:var(--bad)}
+.lhrb.bad h3 span{background:var(--badbg);color:var(--bad)}
+.lhrb.warn h3 i{background:var(--acc)}
+.lhrb.ok h3 i{background:var(--okc)}
+.lhrb>.note{margin:-4px 0 8px}
+.lhlib>summary{list-style:none;cursor:pointer}
+.lhlib>summary::-webkit-details-marker{display:none}
+.lhri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.lhri:last-child{border-bottom:0}
+.lhri .ri{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--warnbg);color:var(--warn)}
+.lhri.bad .ri{background:var(--badbg);color:var(--bad)}
+.lhri.ok .ri{background:var(--okbg);color:var(--okc)}
+.lhri b{display:block;font-weight:600;line-height:1.35}
+.lhri .note{display:block;margin-top:2px}
+.lhri.ok b{color:var(--mut)}
+.tag .ic{width:13px;height:13px;vertical-align:-2px}
+/* PPC */
+.lhppc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:center;margin:0 0 4px}
+.lhgauge{display:grid;justify-items:center;gap:6px;text-align:center;font-size:13.5px;color:var(--mut);max-width:13em}
+.lhfor{font-size:16px;margin:0 0 4px}
+.lhfor b{font:600 20px/1 Sora,sans-serif;color:var(--ink)}
+.lhmsg{font-size:15px;font-weight:600;margin:0 0 4px}
+.lhmsg.bad{color:var(--bad)}
+.lhmsg.ok{color:var(--okc)}
+.lhwr{border-left:4px solid var(--bc,var(--line));padding-left:12px;margin-left:-4px}
+/* avance */
+.lhcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 6px}
+.lhcmp h3{margin-bottom:2px}
+.lhpg2{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:8px 10px;align-items:center;margin:12px 0 8px;font-size:13.5px;color:var(--mut)}
+.lhpg2 b{text-align:right;font:600 15px/1 Sora,sans-serif;color:var(--ink)}
+.lhpg2 .pg{background:var(--panel2)}
+.lhpg2 .pg em{background:color-mix(in srgb,var(--steel) 55%,var(--panel2))}
+.lhpg2 .pg.r em{background:var(--acc)}
+.lhli{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lhli:last-child{border-bottom:0}
+.lhli b{display:block;font-weight:600}
+.lhli .note{display:block;margin-top:2px}
+.lhhit{display:grid;gap:10px}
+.lhhi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 14px;align-items:center;padding:12px 14px;border-radius:var(--rad);background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh)}
+.lhhi .hd{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--steelbg);color:var(--steel)}
+.lhhi.bad .hd{background:var(--badbg);color:var(--bad)}
+.lhhi.warn .hd{background:var(--warnbg);color:var(--warn)}
+.lhhi.ok .hd{background:var(--okbg);color:var(--okc)}
+.lhhi b{display:block;font-weight:600}
+.lhhf{display:flex;gap:8px;align-items:end;flex-wrap:wrap;justify-content:flex-end}
+.lhhf label.f{min-width:9.5em}
+.lhhf>b{font:600 16px/1 Sora,sans-serif}
+.lhacr{border-left:4px solid var(--line);padding-left:12px}
+.lhacr.bad{border-left-color:var(--bad)}
+.lhacr.warn{border-left-color:var(--acc)}
+.lhacr.ok{border-left-color:var(--okc)}
+.lhacr.st{border-left-color:var(--steel)}
+.lhmeet h3{display:flex;align-items:center;gap:8px}
+.gtk .gn{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad);border-radius:2px;z-index:2}
+/* guía */
+.lhflow{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:f}
+.lhflow li{position:relative;display:grid;align-content:start;gap:6px;padding:16px 14px 14px;border-radius:var(--rad);background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh)}
+.lhflow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:36px;width:12px;height:2px;background:var(--gold)}
+.lhflow .fn{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Sora,sans-serif;background:var(--gold);color:#11284A}
+.lhflow .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--steelbg);color:var(--steel)}
+.lhflow .fi .ic{width:24px;height:24px}
+.lhflow b{font:600 15.5px/1.3 Sora,sans-serif}
+.lhflow p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+.lhflow .fs{font-size:13px;font-weight:600;color:var(--steel);background:var(--steelbg);border-radius:8px;padding:5px 8px;margin-top:2px}
+.lhflow .btn{justify-self:start;margin-top:4px}
+.lhrut{list-style:none;margin:0;padding:0}
+.lhrut li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.lhrut li:last-child{border-bottom:0}
+.lhrut b{color:var(--steel)}
+.lhex{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.lhex li{display:flex;gap:8px;align-items:center}
+.lhex .ic{color:var(--okc)}
+.lhtags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.lhtags>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.lhtags .tag{justify-self:start}
+.lhgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:12px;margin:0}
+.lhgl dt{font:600 15.5px/1.3 Sora,sans-serif;margin-bottom:4px}
+.lhgl dd{margin:0;font-size:14px;line-height:1.5}
+/* reproductor de voz */
+.lhpl{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:44;width:min(600px,calc(100% - 20px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 12px 12px 16px;border-radius:18px;background:var(--band);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.lhpl[hidden]{display:none}
+.lhplm small{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:12px;font-weight:600}
+.lhplm small .ic{width:15px;height:15px}
+.lhplm span{display:block;font-size:14.5px;line-height:1.4;margin-top:2px;max-height:4.2em;overflow:hidden}
+.lhpl .pb{display:block;height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:8px;overflow:hidden}
+.lhpl .pb em{display:block;height:100%;background:var(--gold)}
+.lhplb{display:flex;gap:6px}
+.lhpl .xb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;width:42px;height:42px}
+.lhpl .xb.pp{background:var(--gold);border-color:var(--gold);color:#11284A}
+@media(max-width:1000px){.lhflow{grid-template-columns:repeat(2,minmax(0,1fr))}.lhflow li::after{display:none}}
+@media(max-width:900px){.lhsum{grid-template-columns:repeat(2,minmax(0,1fr))}.lhchips{grid-template-columns:repeat(2,minmax(0,1fr))}.lhst{grid-template-columns:minmax(0,1fr)}.lhcmp{grid-template-columns:minmax(0,1fr)}.lhtags{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .lhtabs{top:0;margin-top:-14px}
+ .lhhero{padding:18px 16px 16px;border-radius:18px;margin-left:-4px;margin-right:-4px}
+ .lhpg{grid-template-columns:minmax(0,1fr)}
+ .lhpg>div{min-width:0}
+ .lhact{display:grid;grid-template-columns:1fr 1fr}
+ .lhact .wa{grid-column:1/-1}
+ .lhcall{grid-template-columns:auto minmax(0,1fr)}
+ .lhcall>label{grid-column:1/-1}
+ .lhppc{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .lhppx{width:100%}
+ .lhsum.sm{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lhflow{grid-template-columns:minmax(0,1fr)}
+ .lhrut li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .lhtags>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .lhri{grid-template-columns:auto minmax(0,1fr)}
+ .lhri>.btn{grid-column:2;justify-self:start}
+ .lhli{grid-template-columns:auto minmax(0,1fr)}
+ .lhli>.row{grid-column:2}
+ .lhhi{grid-template-columns:auto minmax(0,1fr)}
+ .lhhf{grid-column:1/-1;justify-content:flex-start}
+ .lhpl{bottom:calc(70px + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);padding:12px}
+ .lhplb{justify-content:center}
+ .lhhelp>div{padding:0 14px 14px 16px}
+ .lhpst{align-items:flex-start}
+}
+@media(max-width:420px){.lhsum{gap:8px}.lhsum>div{padding:10px;column-gap:8px}.lhsum>div>.ic{width:30px;height:30px;padding:6px}.lhsum b{font-size:19px}.lhchip b{font-size:18px}.seg.lhav button{min-width:44px;padding:4px 6px}}
+@media print{.lhtabs,.lhpl,.lhhelp{display:none}}
+
+.lht .b,.lht .b span{font-style:normal}
+.lhh{padding-bottom:16px}
+.lhrs input[type=date]{min-height:38px;padding:5px 8px;font-size:15px;max-width:10.5em}
+.lhrs .btn.sm{min-height:38px}
+@media(max-width:700px){
+ .lhrs input[type=date]{margin-left:28px}
+ .lhflow{gap:10px}
+ .lhflow li{grid-template-columns:44px minmax(0,1fr);column-gap:12px;padding:14px 44px 14px 14px}
+ .lhflow .fi{grid-row:1/span 4;align-self:start}
+ .lhflow li>b,.lhflow li>p,.lhflow li>.fs,.lhflow li>.btn{grid-column:2}
+}
+body.lhplay #toast{bottom:150px}
+@media(max-width:700px){body.lhplay #toast{bottom:calc(230px + env(safe-area-inset-bottom))}}
+.lhhero .lhsrc{margin:16px 0 -10px;position:relative;z-index:1;color:var(--bandmut);font-size:11px}
+.lhpg>div{min-width:11em}
+.lhhoy{bottom:-17px}
+.lht .b span{left:auto;right:6px}
+.lhtb.on,.lhtb.on .ic{color:var(--bg)}
 </style>
 </head>
 <body>
@@ -449,7 +764,7 @@ details.lhmore>summary{cursor:pointer;color:var(--steel);font-size:14px;font-wei
   <div class="brand">
    <svg class="iso" viewBox="0 0 200 200" role="img" aria-label="ZUMA Ingenieros"><polygon points="66,30 176,30 176,64 24,64" fill="#FFFFFF"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="#E3A72F"/><polygon points="24,136 176,136 134,170 24,170" fill="#FFFFFF"/></svg>
    <div class="wm" aria-hidden="true"><b>ZUMA</b><i>INGENIEROS</i></div>
-   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.1 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
+   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.2 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
    <button class="hb" id="hlock" data-act="lockNow" type="button" aria-label="Bloquear la app" title="Bloquear la app" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="rot" id="rot"></div>
@@ -502,7 +817,7 @@ const CONC=LEAF.map(x=>{const m=x.d.match(/F'C\s*=?\s*(\d{3})/);if(!m||/ENCOFRAD
 const ACERO_REQ=r2(LEAF.filter(x=>x.u==='kg'&&/ACERO/.test(x.d)).reduce((a,x)=>a+x.m,0));
 const MAT0=[['cem','Cemento portland tipo I (42.5 kg)','bol',4882.88],['ace','Acero corrugado fy=4200 grado 60','kg',28386.38],['pch','Piedra chancada 1/2"','m3',255.04],['agr','Arena gruesa','m3',223.90],['afi','Arena fina','m3',29.17],['hor','Hormigón','m3',182.67],['pgr','Piedra grande máx. 6"','m3',72.72],['afr','Afirmado','m3',1018.16],['are','Arenilla','m3',139.03],['gra','Material granular','m3',109.44],['lkk','Ladrillo KK 18 huecos 23×12.5×9 cm','und',16848],['lpa','Ladrillo pandereta','und',11183.67],['lte','Ladrillo para techo 15×30×30 cm','und',1224.33],['col','Columna metálica 500×200×4.5 mm × 7 m','und',14],['arc','Tubo rectangular 400×200×4.5 mm (arcos)','m',183.40],['pz','Perfil Z 240×80×20×2.5 mm','m',789.33],['cob','Cobertura TR4 0.45 mm AZ-200','m2',1029.17],['epo','Pintura epóxica','gal',39.61],['cur','Aditivo curador','gal',98.80],['mad','Madera tornillo para encofrado','p2',6683.86]];
 const GGV=187690.22;
-const VER='3.1 Experto';
+const VER='3.2 Experto';
 const ISO=(bar,dia='#E3A72F',w=40)=>`<svg width="${w}" height="${w}" viewBox="0 0 200 200" aria-hidden="true"><polygon points="66,30 176,30 176,64 24,64" fill="${bar}"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="${dia}"/><polygon points="24,136 176,136 134,170 24,170" fill="${bar}"/></svg>`;
 const LOCKUP=`<div style="display:flex;align-items:center;gap:10px">${ISO('#11284A','#E3A72F',46)}<div style="line-height:1"><div style="font:800 21px/1 Archivo,Arial,sans-serif;letter-spacing:.24em;color:#11284A">ZUMA</div><div style="font:700 8.5px/1 Archivo,Arial,sans-serif;letter-spacing:.42em;color:#B07D17;margin-top:6px">INGENIEROS</div></div></div>`;
 
@@ -1364,11 +1679,11 @@ document.addEventListener('change',async e=>{const t=e.target;
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.shg a'))$('#sheet').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))$('#sheet').classList.remove('on')});
 
-/* ================= v3.1: Lookahead (planificación a corto plazo, Last Planner) ================= */
+/* ================= v3.2: Lookahead (planificación a corto plazo, Last Planner) ================= */
 const LKE={'01':'Obras provisionales','02':'Estructuras','03':'Arquitectura y acabados','04':'Instalaciones sanitarias','05':'Instalaciones eléctricas'};
 const LKS={'01':'Provisionales','02':'Estructuras','03':'Acabados','04':'Sanitarias','05':'Eléctricas'};
 const LKCOL={'01':'var(--mut)','02':'var(--steel)','03':'var(--acc)','04':'var(--okc)','05':'var(--warn)'};
-const LKT=[['hoy','Hoy'],['plan','Lookahead'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes']];
+const LKT=[['hoy','Hoy'],['plan','Lookahead'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
 const RTIP=['Materiales','Mano de obra','Equipos','Información o diseño','Liberación de calidad','Actividad previa','Permisos o entidad','Seguridad','Otro'];
 const CNC=['Falta de materiales','Falta de mano de obra','Equipo no disponible o averiado','Información o diseño pendiente','Actividad previa no terminada','Clima (lluvia, granizo, helada)','Programación optimista','Trabajo rehecho por calidad','Permisos o decisión de la entidad','Paralización por seguridad','Otro'];
 const LKRESP=['Contratista','Residente de obra','Supervisor','Entidad','Proyectista','Almacén y logística','Maestro de obra','Responsable SSOMA','Laboratorio'];
@@ -1452,90 +1767,179 @@ function lkMat(k){return S.mat.filter(m=>m.k===k).reduce((a,m)=>a+num(m.q),0)}
 
 function lkTplFor(a){const r=(LKTPL.find(x=>x[0](a))||LKTPL[LKTPL.length-1])[1];const f=a.ini?(addD(a.ini,-2)<hoy()?hoy():addD(a.ini,-2)):'';return r.map(([t,d])=>({id:uid(),t,d,resp:'Contratista',f,ok:false,fl:''}))}
 
-/* ---------- resumen del día (WhatsApp y voz) ---------- */
+
+/* ---------- resumen del día: secciones que se pueden quitar ---------- */
+const LKSEC=[['hoy','Actividades de hoy'],['prox','Por iniciar en 3 días'],['late','Atrasadas'],['restr','Restricciones por liberar'],['acu','Acuerdos vencidos'],['grua','Grúa e izajes'],['cal','Calidad'],['hito','Próximo hito']];
+const lkInc=k=>!(S.lkcfg&&S.lkcfg.inc&&S.lkcfg.inc[k]===false);
 function lkResumen(voz){const o=S.obra,pl=plazoInfo(),A=calcAll(),ld=lastData(A),h=hoy(),W=lkWin();const P=x=>voz?Math.round((x||0)*100)+' por ciento':pc(x,0);const out=[];
  if(voz){out.push(`Resumen de obra del ${fdw(h)}. ${o.corto}.`)}else{out.push(`*Resumen de obra · ${fdw(h)} de ${D(h).getFullYear()}*`,`${o.corto} · CUI ${o.cui}`)}
  if(o.inicio){if(pl.dia<1)out.push(voz?`El plazo de ejecución inicia el ${fdl(o.inicio)}.`:`Plazo: inicia el ${fd(o.inicio)}`);else out.push(voz?`Día ${pl.dia} de ${pl.total} del plazo.`:`Plazo: día ${pl.dia} de ${pl.total} · fin vigente ${fd(pl.fin)}`)}
  if(ld){const pg=progPct(ld.v.n);out.push(voz?`Avance físico de ${P(ld.pctAc)}, frente a ${P(pg)} programado.`:`Avance físico: ${pc(ld.pctAc)} ejecutado · ${pc(pg)} programado`)}
  const pw=lkPPC(addD(W.ws,-7));if(pw.ppc!=null)out.push(voz?`El plan de la semana pasada se cumplió en ${P(pw.ppc)}.`:`PPC de la semana pasada: ${pc(pw.ppc,0)} (${pw.ok} de ${pw.ok+pw.no})`);
- const sec=(t,L,vozT)=>{if(!L.length)return;if(voz){out.push(vozT);L.forEach(x=>out.push(x))}else{out.push('',`*${t}*`);L.forEach(x=>out.push('• '+x))}};
+ const sec=(k,t,L,vozT)=>{if(!lkInc(k)||!L.length)return;if(voz){out.push(vozT);L.forEach(x=>out.push(x))}else{out.push('',`*${t}*`);L.forEach(x=>out.push('• '+x))}};
  const hoyL=lkSorted(S.lka.filter(a=>a.ini&&a.fin&&a.ini<=h&&a.fin>=h&&!lkDone(a)));
- if(!hoyL.length){if(voz)out.push('No hay actividades del lookahead programadas para hoy.');else out.push('','*Hoy en obra*','• Sin actividades programadas en el lookahead')}
- sec('Hoy en obra',hoyL.slice(0,10).map(a=>voz?`${LKS[lkEspOf(a)]}: ${a.t}, al ${P(lkReal(a))}${a.fin===h?', termina hoy':''}.`:`${LKS[lkEspOf(a)]}: ${a.t}${a.ub?' ('+a.ub+')':''} · ${pc(lkReal(a),0)} · termina ${a.fin===h?'hoy':fds(a.fin)}`),`Hoy hay ${lkN(hoyL.length,'actividad','actividades')} en obra.`);
+ if(lkInc('hoy')&&!hoyL.length){if(voz)out.push('No hay actividades del lookahead programadas para hoy.');else out.push('','*Hoy en obra*','• Sin actividades programadas en el lookahead')}
+ sec('hoy','Hoy en obra',hoyL.slice(0,10).map(a=>voz?`${LKS[lkEspOf(a)]}: ${a.t}, al ${P(lkReal(a))}${a.fin===h?', termina hoy':''}.`:`${LKS[lkEspOf(a)]}: ${a.t}${a.ub?' ('+a.ub+')':''} · ${pc(lkReal(a),0)} · termina ${a.fin===h?'hoy':fds(a.fin)}`),`Hoy hay ${lkN(hoyL.length,'actividad','actividades')} en obra.`);
  const t3=addD(h,3);const prox=lkSorted(S.lka.filter(a=>!lkDone(a)&&a.ini>h&&a.ini<=t3));
- sec('Inician en los próximos 3 días',prox.slice(0,8).map(a=>voz?`${a.t}, el ${fdw(a.ini)}${lkPend(a).length?', con '+lkN(lkPend(a).length,'restricción pendiente','restricciones pendientes'):''}.`:`${a.t} · ${fds(a.ini)}${lkPend(a).length?' · ⚠ '+lkN(lkPend(a).length,'restricción','restricciones'):' · lista'}`),`Por iniciar en los próximos tres días: ${prox.length}.`);
+ sec('prox','Inician en los próximos 3 días',prox.slice(0,8).map(a=>voz?`${a.t}, el ${fdw(a.ini)}${lkPend(a).length?', con '+lkN(lkPend(a).length,'restricción pendiente','restricciones pendientes'):', lista para empezar'}.`:`${a.t} · ${fds(a.ini)}${lkPend(a).length?' · ⚠ '+lkN(lkPend(a).length,'restricción','restricciones'):' · lista'}`),`Por iniciar en los próximos tres días: ${prox.length}.`);
  const late=S.lka.filter(a=>lkLate(a)).sort((a,b)=>lkLate(b)-lkLate(a));
- sec(`Atrasadas (${late.length})`,late.slice(0,8).map(a=>voz?`${a.t}, con ${lkN(lkLate(a),'día','días')} de atraso y ${P(lkReal(a))} de avance.`:`${a.t} · ${lkN(lkLate(a),'día','días')} · ${pc(lkReal(a),0)}`),`Hay ${lkN(late.length,'actividad atrasada','actividades atrasadas')}.`);
+ sec('late',`Atrasadas (${late.length})`,late.slice(0,8).map(a=>voz?`${a.t}, con ${lkN(lkLate(a),'día','días')} de atraso y ${P(lkReal(a))} de avance.`:`${a.t} · ${lkN(lkLate(a),'día','días')} · ${pc(lkReal(a),0)}`),`Hay ${lkN(late.length,'actividad atrasada','actividades atrasadas')}.`);
  const t7=addD(h,7);const rs=[];S.lka.forEach(a=>(a.r||[]).forEach(r=>{if(!r.ok&&!lkDone(a)&&(r.f?r.f<=t7:(a.ini&&a.ini<=t7)))rs.push({a,r})}));rs.sort((x,y)=>(x.r.f||'').localeCompare(y.r.f||''));
- sec(`Restricciones por liberar (${rs.length})`,rs.slice(0,8).map(({a,r})=>voz?`${r.d}, para ${a.t}, a cargo de ${r.resp||'sin responsable'}${lkRV(r)?', vencida':''}.`:`${r.d} → ${a.t} · ${r.resp||'sin responsable'} · ${r.f?(lkRV(r)?'vencida '+fds(r.f):'para '+fds(r.f)):'sin fecha'}`),`Restricciones por liberar esta semana: ${rs.length}.`);
+ sec('restr',`Restricciones por liberar (${rs.length})`,rs.slice(0,8).map(({a,r})=>voz?`${r.d}, para ${a.t}, a cargo de ${r.resp||'sin responsable'}${lkRV(r)?', vencida':''}.`:`${r.d} → ${a.t} · ${r.resp||'sin responsable'} · ${r.f?(lkRV(r)?'vencida '+fds(r.f):'para '+fds(r.f)):'sin fecha'}`),`Restricciones por liberar esta semana: ${rs.length}.`);
  const ac=S.lkc.filter(c=>c.e==='Pendiente'&&c.fc&&c.fc<=h).sort((x,y)=>x.fc.localeCompare(y.fc));
- sec('Acuerdos que vencen hoy o vencidos',ac.slice(0,8).map(c=>voz?`${c.t}, a cargo de ${c.resp||'sin responsable'}${c.fc<h?', vencido':', vence hoy'}.`:`${c.t} · ${c.resp||'sin responsable'} · ${c.fc<h?'vencido '+fds(c.fc):'vence hoy'}`),`Acuerdos pendientes que vencen hoy o están vencidos: ${ac.length}.`);
+ sec('acu','Acuerdos que vencen hoy o vencidos',ac.slice(0,8).map(c=>voz?`${c.t}, a cargo de ${c.resp||'sin responsable'}${c.fc<h?', vencido':', vence hoy'}.`:`${c.t} · ${c.resp||'sin responsable'} · ${c.fc<h?'vencido '+fds(c.fc):'vence hoy'}`),`Acuerdos pendientes que vencen hoy o están vencidos: ${ac.length}.`);
  const conf=lkgConf(h);const gr=S.lkg.filter(g=>g.fecha===h&&g.e!=='Cancelada').sort((x,y)=>(x.hi||'').localeCompare(y.hi||''));
- sec('Grúa e izajes de hoy',gr.map(g=>voz?`De ${g.hi} a ${g.hf}, ${g.eq||'equipo'}: ${g.act||'izaje'}${g.pi?'':'. Falta el plan de izaje'}${conf[g.id]?'. Tiene cruce de horario':''}.`:`${g.hi}–${g.hf} ${g.eq||'Equipo'} · ${g.act||'izaje'}${g.ub?' ('+g.ub+')':''}${g.pi?'':' · ⚠ sin plan de izaje'}${conf[g.id]?' · ⚠ cruce de horario':''}`),`Izajes programados hoy: ${gr.length}.`);
+ sec('grua','Grúa e izajes de hoy',gr.map(g=>voz?`De ${g.hi} a ${g.hf}, ${g.eq||'equipo'}: ${g.act||'izaje'}${g.pi?'':'. Falta el plan de izaje'}${conf[g.id]?'. Tiene cruce de horario':''}.`:`${g.hi}–${g.hf} ${g.eq||'Equipo'} · ${g.act||'izaje'}${g.ub?' ('+g.ub+')':''}${g.pi?'':' · ⚠ sin plan de izaje'}${conf[g.id]?' · ⚠ cruce de horario':''}`),`Izajes programados hoy: ${gr.length}.`);
  const q=lkCal();const ql=[];if(q.rot.length)ql.push(voz?`Toca romper probetas de ${lkN(q.rot.length,'vaciado','vaciados')}.`:`Roturas de probetas hoy: ${q.rot.map(x=>x.d+' días del '+fds(x.v.fecha)).join(', ')}`);if(q.obs)ql.push(voz?`${lkN(q.obs,'control observado','controles observados')} por levantar.`:`Protocolos y controles observados por levantar: ${q.obs}`);if(q.mal)ql.push(voz?`${lkN(q.mal,'ensayo de concreto','ensayos de concreto')} no cumple.`:`Ensayos de concreto que no cumplen: ${q.mal}`);
- sec('Calidad',ql,'En calidad:');
- const hi=lkNextHito();if(hi){const r=dif(h,hi.f);out.push(voz?`Próximo hito: ${hi.t}, el ${fdl(hi.f)}, ${r?'en '+lkN(r,'día','días'):'hoy'}.`:'',...(voz?[]:[`*Próximo hito:* ${hi.t} · ${fd(hi.f)} (${r?'en '+lkN(r,'día','días'):'hoy'})`]))}
+ sec('cal','Calidad',ql,'En calidad:');
+ const hi=lkNextHito();if(hi&&lkInc('hito')){const r=dif(h,hi.f);if(voz)out.push(`Próximo hito: ${hi.t}, el ${fdl(hi.f)}, ${r?'en '+lkN(r,'día','días'):'hoy'}.`);else out.push('',`*Próximo hito:* ${hi.t} · ${fd(hi.f)} (${r?'en '+lkN(r,'día','días'):'hoy'})`)}
  if(!voz)out.push('',`— Supervisión · ${o.supervisor||'ZUMA Ingenieros'}`);
  return voz?out.filter(Boolean).join(' '):out.join('\n')}
-const lkWaUrl=t=>{const n=String((S.lkcfg&&S.lkcfg.wa)||'').replace(/\D/g,'');return'https://wa.me/'+n+'?text='+encodeURIComponent(t)};
-const waBtn=(t,l='Enviar por WhatsApp',cls='')=>`<a class="btn ib wa ${cls}" href="${esc(lkWaUrl(t))}" target="_blank" rel="noopener">${ic('wa')}${l}</a>`;
 
-/* voz: frases cortas en cola para que el teléfono no corte la lectura */
-const SP={on:false};
-function lkSpBtn(){$$('[data-act=lkSpeak]').forEach(b=>{b.innerHTML=ic(SP.on?'stop':'voz')+(SP.on?'Detener':'Escuchar')})}
-function lkSpeak(){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('Este equipo no puede leer en voz alta');return}
- if(SP.on||ss.speaking){ss.cancel();SP.on=false;lkSpBtn();return}
- const parts=[];lkResumen(true).replace(/([.:])\s+/g,'$1\n').split('\n').forEach(s=>{if(!s.trim())return;const l=parts[parts.length-1];if(l&&l.length+s.length<180)parts[parts.length-1]=l+' '+s;else parts.push(s)});
- const vs=ss.getVoices();const v=['es-pe','es-us','es-mx','es-419','es-es'].map(l=>vs.find(x=>(x.lang||'').replace('_','-').toLowerCase()===l)).find(Boolean)||vs.find(x=>/^es/i.test(x.lang||''));
- ss.cancel();SP.on=true;parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'es-PE';if(v)u.voice=v;u.rate=1;if(i===parts.length-1)u.onend=()=>{SP.on=false;lkSpBtn()};u.onerror=()=>{SP.on=false;lkSpBtn()};ss.speak(u)});lkSpBtn()}
+/* ---------- WhatsApp: contactos guardados, enlace directo y Compartir ---------- */
+function lkContacts(){if(!Array.isArray(S.lkcfg.ct)){S.lkcfg.ct=S.lkcfg.wa?[{id:uid(),n:'Contacto guardado',tel:S.lkcfg.wa}]:[]}return S.lkcfg.ct}
+const lkTel=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===9&&d[0]==='9')d='51'+d;return d};
+const lkWaUrl=(t,tel='')=>'https://wa.me/'+lkTel(tel)+'?text='+encodeURIComponent(t);
+const waBtn=(t,l='Enviar por WhatsApp',cls='',tel='')=>`<a class="btn ib wa ${cls}" href="${esc(lkWaUrl(t,tel))}" target="_blank" rel="noopener">${ic('wa')}${l}</a>`;
+const lkTelFmt=s=>{const d=lkTel(s);return d.length===11&&d.startsWith('51')?'+51 '+d.slice(2,5)+' '+d.slice(5,8)+' '+d.slice(8):'+'+d};
+async function lkShareTxt(t){if(navigator.share){try{await navigator.share({text:t});PREF.lkSent=hoy();savePref();return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);toast('Copiado. Abre el grupo de WhatsApp y pégalo')}catch(e){toast('No se pudo copiar el texto')}}
+
+/* ---------- voz: cola de frases, pausa, selector de voz y velocidad ---------- */
+const SP={on:false,paused:false,i:0,parts:[],tok:0,test:false};
+const spOK=()=>!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+const spVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang||''))}catch(e){return[]}};
+function spVoice(){const vs=spVoices();if(PREF.lkVoice){const v=vs.find(x=>x.voiceURI===PREF.lkVoice);if(v)return v}return['es-pe','es-us','es-mx','es-419','es-es'].map(l=>vs.find(x=>(x.lang||'').replace('_','-').toLowerCase()===l)).find(Boolean)||vs[0]||null}
+const spRate=()=>Math.min(1.4,Math.max(.7,num(PREF.lkRate)||1));
+function spSplit(t){const parts=[];t.replace(/([.:])\s+/g,'$1\n').split('\n').forEach(s=>{s=s.trim();if(!s)return;const l=parts[parts.length-1];if(l&&l.length+s.length<150)parts[parts.length-1]=l+' '+s;else parts.push(s)});return parts}
+function spStart(text,test){if(!spOK()){toast('Este equipo no puede leer en voz alta');return}SP.parts=spSplit(text);SP.on=true;SP.paused=false;SP.test=!!test;try{speechSynthesis.cancel()}catch(e){}spUI();setTimeout(()=>spSay(0),150)}
+function spSay(i){if(!SP.on)return;SP.i=i;if(i>=SP.parts.length){spStop();return}const tok=++SP.tok;const u=new SpeechSynthesisUtterance(SP.parts[i]);const v=spVoice();u.lang=v?v.lang:'es-PE';if(v)u.voice=v;u.rate=spRate();
+ u.onend=()=>{if(tok===SP.tok&&!SP.paused)spSay(i+1)};u.onerror=e=>{if(tok!==SP.tok||(e&&(e.error==='interrupted'||e.error==='canceled')))return;spStop();toast('No se pudo leer en voz alta: revisa la voz en Ajustes del resumen')};
+ try{speechSynthesis.speak(u)}catch(e){spStop()}spUI()}
+function spPause(){if(!SP.on)return;if(SP.paused){SP.paused=false;spSay(SP.i)}else{SP.paused=true;SP.tok++;try{speechSynthesis.cancel()}catch(e){}spUI()}}
+function spMove(d){if(!SP.on)return;SP.paused=false;SP.tok++;try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>spSay(Math.max(0,Math.min(SP.parts.length-1,SP.i+d))),120)}
+function spStop(){SP.tok++;SP.on=false;SP.paused=false;try{speechSynthesis.cancel()}catch(e){}spUI()}
+function spUI(){let p=$('#lhplayer');if(!p){document.body.insertAdjacentHTML('beforeend','<div id="lhplayer" class="lhpl" role="region" aria-label="Lectura en voz alta" aria-live="polite" hidden></div>');p=$('#lhplayer')}
+ p.hidden=!SP.on;document.body.classList.toggle('lhplay',SP.on);if(SP.on){const n=SP.parts.length;p.innerHTML=`<div class="lhplm"><small>${ic('voz')} ${SP.test?'Prueba de voz':SP.paused?'En pausa':'Leyendo el resumen'} · ${Math.min(SP.i+1,n)} de ${n}</small><span>${esc(SP.parts[SP.i]||'')}</span><i class="pb"><em style="width:${((SP.i+1)/n*100).toFixed(0)}%"></em></i></div><div class="lhplb"><button class="xb" data-act="lkSpMove" data-v="-1" type="button" aria-label="Frase anterior">${ic('prev')}</button><button class="xb pp" data-act="lkSpPause" type="button" aria-label="${SP.paused?'Seguir':'Pausa'}">${ic(SP.paused?'play':'pause')}</button><button class="xb" data-act="lkSpMove" data-v="1" type="button" aria-label="Frase siguiente">${ic('next2')}</button><button class="xb" data-act="lkSpStop" type="button" aria-label="Detener">${ic('x')}</button></div>`}
+ $$('[data-act=lkSpeak]').forEach(b=>{b.innerHTML=ic(SP.on?'stop':'voz')+(SP.on?'Detener':'Escuchar')})}
+const spVoiceOpts=()=>{const vs=spVoices();const cur=spVoice();return vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&cur.voiceURI===v.voiceURI?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option value="">Voz del sistema</option>'};
+const spNoEs=()=>`<div class="msg info" id="lhNoVoz" ${spVoices().length?'hidden':''}><b>No se encontró una voz en español en este equipo.</b> Instálala y vuelve a abrir la app. En Android: Ajustes › Administración general (o Sistema) › Idioma › Salida de texto a voz › Motor de Google › Instalar datos de voz › Español. En iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español.</div>`;
+if(spOK()&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{const s=$('#lhVoice');if(s)s.innerHTML=spVoiceOpts();const m=$('#lhNoVoz');if(m)m.hidden=!!spVoices().length});
+
+/* ---------- didáctica: ayudas por pestaña, glosario, primeros pasos y guía ---------- */
+const LKG={
+ lookahead:['Lookahead','Programación de las próximas 3 a 6 semanas, sacada del cronograma general. Sirve para ver con tiempo lo que viene y preparar todo lo que necesita cada actividad.','En la obra: mirar desde hoy hasta el 10 de enero qué frentes arrancan y qué les falta.'],
+ restr:['Restricción','Todo lo que debe estar resuelto antes de empezar una actividad: material en obra, plano aprobado, equipo, permiso, actividad previa terminada o liberación de calidad.','Para montar las columnas metálicas: perfiles certificados, pernos verificados, camión grúa y plan de izaje.'],
+ lista:['Actividad lista','Una actividad sin restricciones pendientes. Solo las actividades listas deberían comprometerse en el plan de la semana: así el plan se cumple.','Cuando liberas las cuatro restricciones del montaje, pasa a «Lista».'],
+ ppc:['PPC (porcentaje de plan cumplido)','De las actividades comprometidas para la semana, qué porcentaje se cumplió. Mide qué tan confiable es la programación. Meta habitual: 80 % o más.','Se comprometieron 10, se cumplieron 8: PPC = 8 ÷ 10 = 80 %.'],
+ cnc:['Causa de no cumplimiento','El motivo por el que una actividad comprometida no se terminó. Juntar las causas muestra qué problema se repite y hay que atacar primero.','Si «Falta de materiales» aparece 5 veces, el problema está en la logística del contratista.'],
+ meta:['Meta semanal','Lo que una actividad larga debe avanzar esta semana. Permite medir en el PPC actividades que duran varias semanas.','«Rellenos»: meta de la semana, compactar las capas 1 y 2 de la losa.'],
+ hito:['Hito','Fecha clave que no debe moverse: fin de una etapa, entrega o inspección. Sirve para saber si el plazo está en riesgo.','Fin de la estructura metálica antes de iniciar la cobertura.'],
+ critica:['Ruta crítica','Actividades que, si se atrasan, atrasan el fin de la obra. Se vigilan primero.','La estructura metálica y la cobertura están en la ruta crítica de Huanchos.'],
+ izaje:['Plan de izaje','Documento que define el equipo, la capacidad, los aparejos, el radio de trabajo y el personal certificado para levantar una carga. Se exige antes de cada izaje.','Antes de montar los arcos de 400×200 mm con camión grúa.']};
+const lkTerm=(k,l)=>`<button class="term" data-act="lkTerm" data-k="${k}" type="button">${l||LKG[k][0]}</button>`;
+const LKHELP={
+ plan:['Cómo usar el lookahead',['Pulsa «Traer del Gantt» o agrega actividades a mano: aparecen las de las próximas semanas.','Toca una actividad para ver sus restricciones, marcar su avance o cambiar sus fechas.','Lee las barras: el color son los días programados, el relleno es el avance real y la línea roja es hoy.'],'«Montaje de columnas metálicas» del 16 al 23/12: antes de empezar necesita perfiles certificados, camión grúa y plan de izaje.'],
+ restr:['Cómo liberar restricciones',['Empieza por las vencidas: ya pasó la fecha en que debían estar listas.','Envía la lista por WhatsApp para que cada responsable sepa qué le toca.','Pulsa «Liberar» cuando esté resuelto. Si una actividad ya no tiene pendientes, queda «Lista».'],'El acero llegó con su certificado: liberas «Acero en obra» y la actividad se acerca a «Lista».'],
+ semana:['Cómo medir la semana',['El lunes revisa qué actividades deben terminar esta semana; a las largas ponles una meta.','Al cierre marca «Cumplida» o «No cumplida». Las que terminan a tiempo se marcan solas.','Si no se cumplió, elige la causa: así sabrás qué corregir la próxima semana.'],'Se comprometieron 4 y se cumplieron 3: PPC = 3 ÷ 4 = 75 %, por debajo de la meta de 80 %.'],
+ avance:['Cómo leer el avance',['Programado: lo que cada actividad debía llevar hoy según sus fechas.','Real: el avance que marcaste. Si va detrás del programado, la actividad está retrasada.','Atrasada: ya pasó su fecha de fin y no está terminada. Reprográmala o márcala como terminada.'],''],
+ acuerdos:['Cómo llevar los acuerdos',['En cada reunión anota el acuerdo, el responsable y hasta cuándo.','Pulsa «Al cuaderno» para dejar constancia en un asiento.','Marca «Cumplido» cuando se cumpla. Los vencidos salen en Inicio y en el resumen.'],''],
+ grua:['Cómo reservar la grúa',['Reserva el equipo con fecha y horario para cada izaje.','Si dos reservas del mismo equipo se cruzan, la barra se pone roja.','Marca el plan de izaje y los certificados del operador antes del izaje: sin ellos, no debería ejecutarse.'],'']};
+function lkHelp(k){const x=LKHELP[k];if(!x)return'';UI.lkHelpT=UI.lkHelpT||{};const hid=PREF.lkHelpH&&PREF.lkHelpH[k];const open=UI.lkHelpT[k]!=null?UI.lkHelpT[k]:!hid;
+ return`<details class="lhhelp" data-help="${k}" ${open?'open':''}><summary>${ic('bulb')}<span>${esc(x[0])}</span></summary><div><ol>${x[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${x[2]?`<p class="lhej"><b>Ejemplo:</b> ${esc(x[2])}</p>`:''}${hid?'':`<button class="lnkb" data-act="lkHelpHide" data-k="${k}" type="button">Entendido, mostrarla cerrada</button>`}</div></details>`}
+function lkSteps(){const o=S.obra;const evald=S.lka.some(a=>Object.values(a.w||{}).some(x=>x.e==='ok'||x.e==='no'))||lkHistWeeks(8).some(w=>w<lkMon(hoy())&&lkPPC(w).ppc!=null);
+ return[
+ {k:'ini',t:'Registra la fecha de inicio del plazo',d:'Con ella las actividades del Gantt caen en su fecha real.',ok:!!o.inicio,v:'plan'},
+ {k:'act',t:'Trae o agrega las actividades',d:'«Traer del Gantt» carga las de las próximas semanas con sus restricciones típicas.',ok:S.lka.length>0,v:'plan'},
+ {k:'res',t:'Libera las restricciones',d:'Marca «Liberar» cuando el material, el plano o el equipo ya esté listo.',ok:S.lka.some(a=>(a.r||[]).some(r=>r.ok)),v:'restr'},
+ {k:'acu',t:'Anota los acuerdos de la reunión',d:'Con responsable y fecha; después pásalos al cuaderno.',ok:S.lkc.length>0,v:'acuerdos'},
+ {k:'ppc',t:'Evalúa la semana',d:'Marca lo cumplido y la causa de lo que no: así sale el PPC.',ok:evald,v:'semana'},
+ {k:'wa',t:'Envía el resumen del día',d:'Por WhatsApp al residente o al grupo de la obra.',ok:!!PREF.lkSent,v:'hoy'}]}
+const lkInicioCall=()=>`<div class="lhcall">${ic('plazo')}<div><b>Falta la fecha de inicio del plazo</b><p>Escríbela aquí: el lookahead ubicará las actividades del Gantt en sus fechas reales.</p></div><label class="f"><span>Inicio del plazo de ejecución</span><input type="date" ${bound('obra.inicio','date')}></label></div>`;
+function lkOnb(){if(PREF.lkOnbHide)return'';const st=lkSteps();const n=st.filter(x=>x.ok).length;if(n===st.length)return'';
+ return`<section class="card lhonb"><div class="lhonh"><div><span class="ey">Primeros pasos</span><h3>${n} de ${st.length} listos</h3></div><div class="row"><button class="btn sm" data-act="lkTab" data-v="guia" type="button">${ic('guia')} Ver la guía</button><button class="btn sm" data-act="lkOnbHide" type="button">Ocultar</button></div></div><i class="pb"><em style="width:${n/st.length*100}%"></em></i>
+ <ol class="lhst">${st.map((x,i)=>`<li class="${x.ok?'ok':''}"><span class="nb">${x.ok?ic('check'):i+1}</span><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${!x.ok&&x.k==='ini'?`<label class="f lhinl"><input type="date" aria-label="Inicio del plazo" ${bound('obra.inicio','date')}></label>`:''}</div>${x.ok||x.k==='ini'?'':`<button class="btn sm" data-act="lkTab" data-v="${x.v}" type="button">Ir</button>`}</li>`).join('')}</ol></section>`}
 
 /* ---------- piezas de interfaz ---------- */
-const lkTabs=()=>`<div class="chips">${LKT.map(([k,l])=>`<button class="chip${UI.lk===k?' on':''}" data-act="lkTab" data-v="${k}" type="button">${l}</button>`).join('')}</div>`;
+function lkBadges(){const h=hoy(),t1=addD(h,1);let rv=0;S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(lkRV(r))rv++})});
+ return{plan:S.lka.filter(a=>lkLate(a)).length,restr:rv,acuerdos:S.lkc.filter(c=>c.e==='Pendiente'&&c.fc&&c.fc<h).length,grua:Object.keys(lkgConf(h)).length+S.lkg.filter(g=>g.e==='Programada'&&(g.fecha===h||g.fecha===t1)&&!g.pi).length}}
+const LKTI={hoy:'inicio',plan:'lookahead',restr:'restr',semana:'ppc',avance:'avance',acuerdos:'acuerdo',grua:'grua',guia:'guia'};
+const lkTabs=()=>{const b=lkBadges();return`<nav class="lhtabs" aria-label="Secciones del lookahead"><div class="lhts">${LKT.map(([k,l])=>`<button class="lhtb${UI.lk===k?' on':''}" data-act="lkTab" data-v="${k}" type="button"${UI.lk===k?' aria-current="page"':''}>${ic(LKTI[k])}<span>${l}</span>${b[k]?`<i class="bd" aria-label="${b[k]} por atender">${b[k]}</i>`:''}</button>`).join('')}</div></nav>`};
 const lkTag=([c,t])=>`<span class="tag ${c}">${esc(t)}</span>`;
-function lkTile(o){return`<button type="button" class="tile ${o.c||''}" data-act="lkGo" ${o.h?`data-h="${o.h}"`:''} ${o.cal?`data-cal="${o.cal}"`:''} data-v="${o.v||''}"><span class="ti">${ic(o.i)}</span><span class="tt">${esc(o.t)}</span><span class="tv${o.sm?' sm':''}">${o.val}</span><span class="ts">${o.s||''}</span><span class="go">${ic('ir')}</span></button>`}
+const lkEmpty=(i,t,p,btn='')=>`<div class="lhempty"><span class="ei">${ic(i)}</span><b>${t}</b><p>${p}</p>${btn?`<div class="row" style="justify-content:center">${btn}</div>`:''}</div>`;
+const mvBar=(parts,mark)=>`<span class="mv">${parts.map(([v,c])=>`<i style="width:${Math.max(0,Math.min(100,v*100)).toFixed(1)}%;background:${c}"></i>`).join('')}${mark!=null?`<b style="left:${mark*100}%"></b>`:''}</span>`;
+const mvDual=(p,r)=>`<span class="mv2"><i style="width:${Math.min(100,p*100).toFixed(1)}%"></i><em style="width:${Math.min(100,r*100).toFixed(1)}%"></em></span>`;
+const ring=(p,c,sz=64,label)=>{const r=(sz-8)/2,C=2*Math.PI*r,v=p==null?0:Math.max(0,Math.min(1,p));return`<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="8"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="${v>0?'round':'butt'}" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" style="font:600 ${sz>90?22:15}px Sora,sans-serif;fill:var(--ink);stroke:none">${label!=null?label:p==null?'—':Math.round(v*100)+'%'}</text></svg>`};
+function lkTile(o){return`<button type="button" class="tile ${o.c||''}" data-act="lkGo" ${o.h?`data-h="${o.h}"`:''} ${o.cal?`data-cal="${o.cal}"`:''} data-v="${o.v||''}"><span class="ti">${ic(o.i)}</span><span class="tt">${esc(o.t)}</span><span class="tv${o.sm?' sm':''}">${o.val}</span>${o.viz||''}<span class="ts">${o.s||''}</span><span class="go">${ic('ir')}</span></button>`}
 const lkLists=()=>`<datalist id="lhResp">${LKRESP.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="lhEq">${LKEQ.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="lhAct">${lkSorted(S.lka.filter(a=>!lkDone(a))).map(a=>`<option value="${esc(a.t)}">`).join('')}</datalist>`;
-const lkF=(l,name,v='',ty='text',ex='',cls='')=>`<label class="f${cls?' '+cls:''}"><span>${esc(l)}</span><input type="${ty}" name="${name}" value="${esc(v)}" ${ty==='text'&&/num/.test(ex)?'inputmode="decimal" data-num="1"':''} ${ex.replace('num','')}></label>`;
+const lkF=(l,name,v='',ty='text',ex='',cls='')=>`<label class="f${cls?' '+cls:''}"><span>${esc(l)}</span><input type="${ty}" name="${name}" value="${esc(v)}" ${ty==='text'&&/\bnum\b/.test(ex)?'inputmode="decimal" data-num="1"':''} ${ex.replace(/\bnum\b/,'')}></label>`;
 const pOpts3=()=>[['','Sin partida'],...PRES.filter(x=>x.lv<=3).map(x=>[x.c,x.c+' '+cap(x.d).slice(0,58)])];
 
-V.lookahead=()=>{UI.lk=UI.lk||'hoy';const t=UI.lk;const f={hoy:lkVHoy,plan:lkVPlan,restr:lkVRestr,semana:lkVSemana,avance:lkVAvance,acuerdos:lkVAcuerdos,grua:lkVGrua}[t]||lkVHoy;return f()+lkLists()};
+V.lookahead=()=>{UI.lk=UI.lk||'hoy';const t=UI.lk;const f={hoy:lkVHoy,plan:lkVPlan,restr:lkVRestr,semana:lkVSemana,avance:lkVAvance,acuerdos:lkVAcuerdos,grua:lkVGrua,guia:lkVGuia}[t]||lkVHoy;return lkTabs()+`<div class="lhview">${f()}</div>`+lkLists()};
+V.lookahead.after=()=>{const c=$('.lhts'),a=$('.lhtb.on');if(c&&a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.offsetWidth/2);spUI()};
 
-/* ---------- pestaña Hoy: tablero y resumen ---------- */
-function lkVHoy(){const o=S.obra,h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A),pl=plazoInfo();
- const win=S.lka.filter(a=>lkInWin(a,W));const late=S.lka.filter(a=>lkLate(a)||lkBehind(a));const hoyL=S.lka.filter(a=>a.ini&&a.fin&&a.ini<=h&&a.fin>=h&&!lkDone(a));
+/* ---------- pestaña Hoy: portada, primeros pasos y tablero ---------- */
+function lkHero(){const o=S.obra,h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A),pl=plazoInfo();
+ const late=S.lka.filter(a=>lkLate(a)).length;const hoyL=S.lka.filter(a=>a.ini&&a.fin&&a.ini<=h&&a.fin>=h&&!lkDone(a)).length;
+ let rP=0,rV=0;S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(!r.ok){rP++;if(lkRV(r))rV++}})});const conf=Object.keys(lkgConf(h)).length;const grH=S.lkg.filter(g=>g.fecha===h&&g.e!=='Cancelada').length;
+ const av=lkAvance(S.lka.filter(a=>a.ini&&a.ini<=h));const prog=ld?progPct(ld.v.n):av?av.prog:null,real=ld?ld.pctAc:av?av.real:null;const src=ld?'Avance valorizado':'Avance del lookahead';
+ let lect='';if(prog!=null&&real!=null){const d=Math.round((real-prog)*100);lect=d>=-2?`<p class="lhread ok">${ic('check')} Vas al ritmo de lo programado${d>2?': '+d+' puntos adelante':''}.</p>`:`<p class="lhread bad">${ic('avance')} Vas ${-d} puntos detrás de lo programado: revisa las atrasadas y sus restricciones.</p>`}
+ const chips=[['lookahead',hoyL,hoyL===1?'actividad hoy':'actividades hoy','plan',''],['avance',late,late===1?'atrasada':'atrasadas','avance',late?'bad':''],['restr',rP,'restricciones'+(rV?` · ${rV} vencidas`:''),'restr',rV?'bad':rP?'warn':''],['grua',grH,(grH===1?'izaje hoy':'izajes hoy')+(conf?' · cruce':''),'grua',conf?'bad':'']];
+ const txt=lkResumen(false);const ct=lkContacts();const sh=!!navigator.share;const cfgO=!!UI.lkCfgO;
+ return`<section class="lhhero"><div class="lhh1"><div><span class="ey">Resumen de hoy · ${esc(o.corto)}</span><h1>${cap(fdw(h))}</h1><p>${o.inicio?(pl.dia>0?`Día ${pl.dia} de ${pl.total} del plazo · faltan ${Math.max(0,pl.total-pl.dia)} días`:`El plazo inicia el ${fd(o.inicio)}`):'Sin fecha de inicio del plazo'} · semana del ${wlbl(W.ws)}</p></div>
+ ${o.inicio&&pl.dia>0?`<div class="lhdial">${ring(Math.min(1,pl.dia/pl.total),'var(--gold)',76,Math.min(100,Math.round(pl.dia/pl.total*100))+'%')}<small>del plazo<br>transcurrido</small></div>`:''}</div>
+ ${prog!=null?`<span class="ey lhsrc">${src}</span><div class="lhpg"><div><span>Debía llevar hoy</span><b>${pc(prog)}</b></div><i class="pg"><em style="width:${Math.min(100,prog*100)}%"></em></i><div><span>Lleva realmente</span><b>${pc(real)}</b></div><i class="pg r"><em style="width:${Math.min(100,real*100)}%"></em></i></div>${lect}`:''}
+ <div class="lhchips">${chips.map(([i,n,l,v,c])=>`<button class="lhchip ${c}" data-act="lkGo" data-v="${v}" type="button">${ic(i)}<b>${n}</b><span>${l}</span></button>`).join('')}</div>
+ <div class="lhact">${waBtn(txt,'Enviar por WhatsApp','big')}<button class="btn ib lhw" data-act="lkShare" type="button">${ic('share')}${sh?'Compartir en un grupo':'Copiar para un grupo'}</button><button class="btn ib lhw" data-act="lkSpeak" type="button">${ic(SP.on?'stop':'voz')}${SP.on?'Detener':'Escuchar'}</button></div>
+ ${ct.length?`<div class="lhcts"><span>Enviar directo a:</span>${ct.map(c=>`<a class="lhctb" href="${esc(lkWaUrl(txt,c.tel))}" target="_blank" rel="noopener">${ic('wa')}${esc(c.n)}</a>`).join('')}</div>`:''}
+ </section>
+ <details class="box lhcfg" id="lhCfg" ${cfgO?'open':''}><summary><span>${ic('ajustes')} Ajustes del resumen: texto, contactos y voz</span></summary><div>
+ <div class="grid2e aj"><div><h4>Texto que se envía</h4><div class="lhtx">${esc(txt)}</div><div class="row"><button class="btn sm ib" data-act="lkCopy" type="button">${ic('copy')}Copiar texto</button></div>
+ <h4>Qué incluir</h4><div class="lhtgs">${LKSEC.map(([k,l])=>`<label class="lhtg"><input type="checkbox" data-lkinc="${k}" ${lkInc(k)?'checked':''}> ${esc(l)}</label>`).join('')}</div></div>
+ <div><h4>Contactos para enviar directo</h4><p class="note">Guarda al residente o al inspector de la entidad: tendrá su propio botón. WhatsApp no permite abrir un grupo con un enlace; para grupos usa «${sh?'Compartir en un grupo':'Copiar para un grupo'}» y elige el grupo.</p>
+ ${ct.length?ct.map(c=>`<div class="lhct"><span>${ic('user')}<b>${esc(c.n)}</b><small>${esc(lkTelFmt(c.tel))}</small></span><button class="btn sm dg" data-act="lkCtDel" data-id="${c.id}" type="button" aria-label="Quitar contacto">${ic('x')}</button></div>`).join(''):'<p class="note">Aún no hay contactos.</p>'}
+ <form class="frm lhadd" data-frm="fLkct"><label class="f"><span>Nombre</span><input name="n" required placeholder="Ej.: Residente de obra"></label><label class="f"><span>Celular</span><input name="tel" inputmode="tel" required placeholder="987 654 321"></label><div class="frm-act"><button class="btn pri sm" type="submit">Guardar contacto</button></div></form>
+ <h4>Voz para «Escuchar»</h4>${spOK()?`<div class="frm"><label class="f"><span>Voz en español</span><select id="lhVoice">${spVoiceOpts()}</select></label><label class="f"><span>Velocidad: <b id="lhRateV">${spRate().toFixed(1)}×</b></span><input type="range" id="lhRate" min="0.7" max="1.4" step="0.1" value="${spRate()}"></label></div><div class="row" style="margin-top:8px"><button class="btn sm ib" data-act="lkSpTest" type="button">${ic('play')}Probar voz</button></div>${spNoEs()}<p class="note" style="margin-top:8px">La voz y la velocidad se guardan en este equipo. Mientras lee, abajo aparece un reproductor para pausar, saltar frases o detener.</p>`:'<p class="msg info">Este navegador no permite leer en voz alta. Abre la app instalada o Chrome del celular.</p>'}</div></div></div></details>`}
+function lkVHoy(){const h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A);
+ const win=S.lka.filter(a=>lkInWin(a,W));const late=S.lka.filter(a=>lkLate(a)||lkBehind(a));
  const av=lkAvance(S.lka.filter(a=>a.ini&&a.ini<=h));const pg=ld?progPct(ld.v.n):0;
- const acP=S.lkc.filter(c=>c.e==='Pendiente');const acV=acP.filter(c=>c.fc&&c.fc<h).length,acH=acP.filter(c=>c.fc===h).length;
+ const acP=S.lkc.filter(c=>c.e==='Pendiente');const acV=acP.filter(c=>c.fc&&c.fc<h).length,acH=acP.filter(c=>c.fc===h).length,acC=S.lkc.filter(c=>c.e==='Cumplido').length,acT=Math.max(1,S.lkc.filter(c=>c.e!=='Anulado').length);
  const hi=lkNextHito();const q=lkCal();const conf=lkgConf(h);const grH=S.lkg.filter(g=>g.fecha===h&&g.e!=='Cancelada');const grN=S.lkg.filter(g=>g.fecha>h&&g.e==='Programada').sort((a,b)=>(a.fecha+a.hi).localeCompare(b.fecha+b.hi))[0];
- const rP=[];S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(!r.ok)rP.push(r)})});const rV=rP.filter(lkRV).length;
+ let rT=0,rL=0,rV=0;S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{rT++;if(r.ok)rL++;else if(lkRV(r))rV++})});const rP=rT-rL;
  const pw=lkPPC(addD(W.ws,-7)),pc0=lkPPC(W.ws);const nx=lkNext();
  const ace=lkMat('ace'),aceR=(MAT0.find(m=>m[0]==='ace')||[0,0,0,1])[3],cem=lkMat('cem');
+ const pos=m=>Math.max(0,Math.min(100,(m-360)/(780)*100));
+ const grViz=`<span class="mgr">${grH.map(g=>{const a=hm(g.hi),b=hm(g.hf);return a==null||b==null?'':`<i class="${conf[g.id]?'x':''}" style="left:${pos(a)}%;width:${Math.max(2,pos(b)-pos(a))}%"></i>`}).join('')}</span>`;
+ const ppcV=pw.ppc!=null?pw.ppc:pc0.ppc;
  const tiles=[
-  {i:'avance',t:'Avance',val:ld?pc(ld.pctAc):av?pc(av.real):'—',s:(ld?pc(pg)+' programado · ':av?pc(av.prog)+' programado · ':'')+lkN(late.length,'atrasada','atrasadas'),c:late.length?'bad':'',v:'avance'},
-  {i:'acuerdo',t:'Acuerdos',val:lkN(acP.length,'pendiente','pendientes'),s:acV?lkN(acV,'vencido','vencidos'):acH?lkN(acH,'vence','vencen')+' hoy':S.lkc.length?'Ninguno vencido':'Registra los de la reunión',c:acV?'bad':'acc',v:'acuerdos'},
-  {i:'hito',t:'Hitos',val:hi?(dif(h,hi.f)?'En '+lkN(dif(h,hi.f),'día','días'):'Hoy'):'—',s:hi?esc(hi.t):'Sin hitos por venir',c:'warn',v:'avance'},
-  {i:'calidad',t:'Calidad',val:lkN(q.lib,'liberado','liberados'),s:`${q.obs} observados${q.rot.length?' · '+lkN(q.rot.length,'rotura','roturas')+' hoy':''}${q.mal?' · '+q.mal+' no cumplen':''}`,c:q.obs||q.mal?'bad':'ok',h:'calidad',cal:'protocolos'},
-  {i:'ppc',t:'Plan semanal (PPC)',val:pw.ppc!=null?pc(pw.ppc,0):pc0.ppc!=null?pc(pc0.ppc,0):'—',s:pw.ppc!=null?'Semana pasada · meta 80 %':pc0.n?`Esta semana: ${pc0.ok} de ${pc0.n} cumplidas`:'Aún sin compromisos',c:pw.ppc!=null&&pw.ppc<.8?'acc':'',v:'semana'},
-  {i:'grua',t:'Grúa e izajes',val:lkN(grH.length,'izaje','izajes')+' hoy',s:Object.keys(conf).length?'⚠ Cruce de horarios':grN?'Próximo: '+fds(grN.fecha)+' '+esc(grN.hi||''):'Sin reservas próximas',c:Object.keys(conf).length?'bad':'mut',v:'grua'},
-  ...Object.keys(LKE).filter(e=>win.some(a=>lkEspOf(a)===e)).map(e=>{const L=win.filter(a=>lkEspOf(a)===e);const tw=L.filter(a=>a.ini<=addD(W.ws,6)&&a.fin>=W.ws&&!lkDone(a)).length;const lt=L.filter(a=>lkLate(a)).length;return{i:'lookahead',t:'Lookahead '+LKS[e],val:lkN(L.length,'actividad','actividades'),s:`${tw} esta semana${lt?' · '+lt+' atrasadas':''}`,c:e==='03'?'acc':e==='02'?'':'mut',v:'plan',esp:e}}),
-  {i:'restr',t:'Restricciones',val:lkN(rP.length,'por liberar','por liberar'),s:rV?lkN(rV,'vencida','vencidas'):'Ninguna vencida',c:rV?'bad':'warn',v:'restr'},
-  {i:'entreg',t:'Entregables',val:ace?fm(ace,0)+' kg de acero':'Sin ingresos',s:ace?`${pc(ace/aceR,0)} del acero requerido${cem?' · '+fm(cem,0)+' bolsas de cemento':''}`:'Acero y cemento en obra',c:'mut',h:'calidad',cal:'materiales'},
+  {i:'avance',t:'Avance',val:ld?pc(ld.pctAc):av?pc(av.real):'—',viz:ld||av?mvDual(ld?pg:av.prog,ld?ld.pctAc:av.real):'',s:(ld?pc(pg)+' programado · ':av?pc(av.prog)+' programado · ':'')+(late.filter(a=>lkLate(a)).length?lkN(late.filter(a=>lkLate(a)).length,'atrasada','atrasadas'):'')+(late.filter(a=>!lkLate(a)).length?(late.filter(a=>lkLate(a)).length?' · ':'')+lkN(late.filter(a=>!lkLate(a)).length,'retrasada','retrasadas'):'')+(late.length?'':'ninguna atrasada'),c:late.length?'bad':'',v:'avance'},
+  {i:'acuerdo',t:'Acuerdos',val:lkN(acP.length,'pendiente','pendientes'),viz:S.lkc.length?mvBar([[acC/acT,'var(--okc)'],[(acP.length-acV)/acT,'var(--steel)'],[acV/acT,'var(--bad)']]):'',s:acV?lkN(acV,'vencido','vencidos'):acH?lkN(acH,'vence','vencen')+' hoy':S.lkc.length?'Ninguno vencido':'Registra los de la reunión',c:acV?'bad':'acc',v:'acuerdos'},
+  {i:'hito',t:'Hitos',val:hi?(dif(h,hi.f)?'En '+lkN(dif(h,hi.f),'día','días'):'Hoy'):'—',s:hi?esc(hi.t)+' · '+fd(hi.f):'Sin hitos por venir',c:'warn',v:'avance'},
+  {i:'calidad',t:'Calidad',val:lkN(q.lib,'liberado','liberados'),viz:q.lib+q.obs?mvBar([[q.lib/(q.lib+q.obs),'var(--okc)'],[q.obs/(q.lib+q.obs),'var(--bad)']]):'',s:`${q.obs} observados${q.rot.length?' · '+lkN(q.rot.length,'rotura','roturas')+' hoy':''}${q.mal?' · '+q.mal+' no cumplen':''}`,c:q.obs||q.mal?'bad':'ok',h:'calidad',cal:'protocolos'},
+  {i:'ppc',t:'Plan semanal (PPC)',val:ppcV!=null?pc(ppcV,0):'—',viz:ppcV!=null?mvBar([[ppcV,ppcV<.8?'var(--acc)':'var(--okc)']],.8):'',s:pw.ppc!=null?'Semana pasada · meta 80 %':pc0.n?`Esta semana: ${pc0.ok} de ${pc0.n} cumplidas`:'Aún sin compromisos',c:ppcV!=null&&ppcV<.8?'acc':'',v:'semana'},
+  {i:'grua',t:'Grúa e izajes',val:lkN(grH.length,'izaje','izajes')+' hoy',viz:grH.length?grViz:'',s:Object.keys(conf).length?'⚠ Cruce de horarios':grN?'Próximo: '+fds(grN.fecha)+' '+esc(grN.hi||''):'Sin reservas próximas',c:Object.keys(conf).length?'bad':'mut',v:'grua'},
+  ...Object.keys(LKE).filter(e=>win.some(a=>lkEspOf(a)===e)).map(e=>{const L=win.filter(a=>lkEspOf(a)===e);const tw=L.filter(a=>a.ini<=addD(W.ws,6)&&a.fin>=W.ws&&!lkDone(a)).length;const lt=L.filter(a=>lkLate(a)).length;const wk=[...Array(W.n)].map((_,i)=>{const s=addD(W.ws,7*i),f=addD(s,6);return L.filter(a=>a.ini<=f&&a.fin>=s).length});const mx=Math.max(1,...wk);
+   return{i:'lookahead',t:'Lookahead '+LKS[e],val:lkN(L.length,'actividad','actividades'),viz:`<span class="mcol" style="--c:${LKCOL[e]}">${wk.map((n,i)=>`<i style="height:${Math.max(8,n/mx*100)}%" title="${i?'Semana '+(i+1):'Esta semana'}: ${n}"></i>`).join('')}</span>`,s:`${tw} esta semana${lt?' · '+lt+' atrasadas':''}`,c:e==='03'?'acc':e==='02'?'':'mut',v:'plan',esp:e}}),
+  {i:'restr',t:'Restricciones',val:lkN(rP,'por liberar','por liberar'),viz:rT?mvBar([[rL/rT,'var(--okc)'],[(rP-rV)/rT,'var(--warn)'],[rV/rT,'var(--bad)']]):'',s:rT?`${pc(rL/rT,0)} liberadas${rV?' · '+lkN(rV,'vencida','vencidas'):''}`:'Sin restricciones registradas',c:rV?'bad':'warn',v:'restr'},
+  {i:'entreg',t:'Entregables',val:ace?fm(ace,0)+' kg de acero':'Sin ingresos',viz:ace?mvBar([[ace/aceR,'var(--mut)']]):'',s:ace?`${pc(ace/aceR,0)} del acero requerido${cem?' · '+fm(cem,0)+' bolsas de cemento':''}`:'Acero y cemento en obra',c:'mut',h:'calidad',cal:'materiales'},
   nx?{i:'next',t:'Próxima tarea',val:esc(nx.t),sm:true,s:`Inicia ${fds(nx.ini)}${nx.src==='gantt'?' · del Gantt':''}`,c:'dash',v:'plan'}:{i:'next',t:'Próxima tarea',val:'Aparece sola aquí',sm:true,s:'Cuando registres actividades o la fecha de inicio',c:'dash',v:'plan'}];
- const hl=[['',ic('lookahead'),hoyL.length?`Hoy: ${lkN(hoyL.length,'actividad','actividades')} en obra`:'Hoy no hay actividades programadas'],[late.length?'bad':'',ic('avance'),late.length?lkN(late.length,'actividad atrasada','actividades atrasadas'):'Ninguna actividad atrasada'],[rV?'bad':rP.length?'warn':'',ic('restr'),rP.length?`${lkN(rP.length,'restricción','restricciones')} por liberar${rV?', '+rV+' vencidas':''}`:'Sin restricciones pendientes'],[Object.keys(conf).length?'bad':'',ic('grua'),grH.length?`${lkN(grH.length,'izaje','izajes')} hoy${Object.keys(conf).length?' con cruce de horario':''}`:'Sin izajes hoy']];
- const txt=lkResumen(false);
- return head('Lookahead de obra',`Programación a corto plazo de ${esc(o.corto)}: lo que viene en las próximas ${W.n} semanas, qué lo frena y cuánto se cumple cada semana.${o.inicio?'':' Sin fecha de inicio del plazo: el tablero usa las fechas que registres aquí.'}`)+lkTabs()+
- `<div class="card lhres"><div class="lhrh"><div><small>Resumen de hoy</small><b>${cap(fdw(h))}${o.inicio&&pl.dia>0?` · día ${pl.dia} de ${pl.total}`:''}</b></div><div class="row"><button class="btn ib" data-act="lkSpeak" type="button">${ic(SP.on?'stop':'voz')}${SP.on?'Detener':'Escuchar'}</button>${waBtn(txt)}<button class="btn ib" data-act="lkCopy" type="button">${ic('copy')}Copiar</button></div></div>
- <ul class="lhhl">${hl.map(([c,i,t])=>`<li class="${c}">${i}<span>${t}</span></li>`).join('')}</ul>
- <details class="lhmore"><summary>Ver el texto que se envía</summary><div class="lhtx">${esc(txt)}</div><div class="frm" style="max-width:520px"><label class="f"><span>Número de WhatsApp al que se envía (opcional, con 51 adelante)</span><input id="lhWa" inputmode="tel" value="${esc(S.lkcfg.wa||'')}" placeholder="Vacío: eliges el chat o grupo al enviar"></label></div></details></div>
- <div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
- <p class="note">Avance, calidad y entregables salen de Valorizaciones y Calidad. Lo demás sale de las actividades de la pestaña Lookahead.</p>`}
+ return lkHero()+lkOnb()+`<h2 class="lhh2">Tablero de la obra</h2><div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
+ <p class="note">Toca una tarjeta para ver el detalle. Avance, calidad y entregables vienen de Valorizaciones y Calidad; lo demás, de las actividades del lookahead.</p>`}
 
 /* ---------- pestaña Lookahead ---------- */
-function lkBar(a,W){const s=dif(W.ws,a.ini),e=dif(W.ws,a.fin)+1;const L=Math.max(0,s),R=Math.min(W.days,e);let st='',cls='';
- if(lkLate(a)&&a.fin<W.ws){return`<i class="b late cl" style="left:0;width:2.6%" title="Venció el ${fd(a.fin)}"></i>`}
- if(R<=L)return'';if(s<0)cls+=' cl';if(e>W.days)cls+=' cr';if(lkLate(a))cls+=' late';
- return`<i class="b${cls}" style="left:${(L/W.days*100).toFixed(2)}%;width:${((R-L)/W.days*100).toFixed(2)}%;--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}" title="${esc(a.t)}: ${fd(a.ini)} al ${fd(a.fin)} · ${pc(lkReal(a),0)}"><em style="width:${(lkReal(a)*100).toFixed(0)}%"></em></i>`}
-function lkTimeline(a,W){const td=dif(W.ws,hoy());return`<div class="lht" style="--n:${W.n}">${lkBar(a,W)}<s class="td" style="left:${((td+.5)/W.days*100).toFixed(2)}%"></s></div>`}
-function lkPanel(a){const id=a.id;const E=(k,ty='')=>`data-edit="lka|${id}|${k}${ty?'|'+ty:''}"`;const rs=a.r||[];const pend=lkPend(a).length;
- return`<div class="lhp"><div class="frm lhf">
+function lkBar(a,W){const s=dif(W.ws,a.ini),e=dif(W.ws,a.fin)+1;const L=Math.max(0,s),R=Math.min(W.days,e);let cls='';
+ if(lkLate(a)&&a.fin<W.ws){return`<i class="b late cl stub" style="left:0;width:3%" title="Venció el ${fd(a.fin)}"></i><span class="lhvenc">venció ${fds(a.fin)}</span>`}
+ if(R<=L)return'';if(s<0)cls+=' cl';if(e>W.days)cls+=' cr';if(lkLate(a))cls+=' late';const w=(R-L)/W.days*100;
+ return`<i class="b${cls}" style="left:${(L/W.days*100).toFixed(2)}%;width:${w.toFixed(2)}%;--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}" title="${esc(a.t)}: ${fd(a.ini)} al ${fd(a.fin)} · ${pc(lkReal(a),0)}"><em style="width:${(lkReal(a)*100).toFixed(0)}%"></em>${w>=11?`<span>${pc(lkReal(a),0)}</span>`:''}</i>`}
+function lkSundays(W){return[...Array(W.n)].map((_,i)=>`<u style="left:${((7*i+6)/W.days*100).toFixed(2)}%;width:${(100/W.days).toFixed(2)}%"></u>`).join('')}
+function lkTimeline(a,W){const td=dif(W.ws,hoy());return`<div class="lht" style="--n:${W.n}">${lkSundays(W)}${lkBar(a,W)}<s class="td" style="left:${((td+.5)/W.days*100).toFixed(2)}%"></s></div>`}
+function lkPanel(a){const id=a.id;const E=(k,ty='')=>`data-edit="lka|${id}|${k}${ty?'|'+ty:''}"`;const rs=a.r||[];const pend=lkPend(a).length;const est=lkEst(a);
+ return`<div class="lhp" style="--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}"><div class="lhpst"><div class="lhpr">${ring(lkReal(a),lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)],58)}<div><b>${esc(a.t)}</b><span class="note">${est[1].includes('restric')?'':lkTag(est)+' '}${pend?'Le faltan '+lkN(pend,'restricción','restricciones')+' para quedar lista':rs.length?'Todas sus restricciones están liberadas':'Sin restricciones registradas'}</span></div></div>
+ <div class="row">${lkDone(a)?'':`<button class="btn sm pri ib" data-act="lkDone" data-id="${id}" type="button">${ic('check')}Terminada hoy</button>`}<span class="seg lhav">${[0,25,50,75].map(p=>`<button type="button" class="${num(a.av)===p?'on':''}" data-act="lkAv" data-id="${id}" data-v="${p}">${p} %</button>`).join('')}</span></div></div>
+ <h3 class="lhph">${ic('restr')} Restricciones ${lkTerm('restr','¿qué es?')} ${pend?`<span class="tag warn">${pend} por liberar</span>`:rs.length?'<span class="tag ok">Todas liberadas</span>':''}</h3>
+ ${rs.length?rs.map(r=>`<div class="lhrs${r.ok?' ok':''}"><label class="ck"><input type="checkbox" data-lkr="${id}|${r.id}|ok|chk" ${r.ok?'checked':''} aria-label="Liberada"><span class="rt"><b>${esc(r.d)}</b><br><span class="note">${esc(r.t)} · ${esc(r.resp||'sin responsable')}${r.ok&&r.fl?' · liberada el '+fd(r.fl):''}</span>${lkRV(r)?' <span class="tag bad">Vencida</span>':''}</span></label><input class="inp" type="date" data-lkr="${id}|${r.id}|f" value="${esc(r.f||'')}" aria-label="Liberar antes del"><button class="btn sm dg" data-act="lkrDel" data-id="${id}" data-r="${r.id}" type="button" aria-label="Quitar restricción">${ic('x')}</button></div>`).join(''):'<p class="note">Sin restricciones registradas: la actividad cuenta como lista para ejecutar.</p>'}
+ <form class="frm lhadd" data-frm="fLkr"><input type="hidden" name="aid" value="${id}"><label class="f"><span>Tipo</span>${sel('t',RTIP,'Materiales')}</label><label class="f" style="grid-column:span 2"><span>Restricción</span><input name="d" required placeholder="Ej.: acero de 5/8&quot; en obra"></label><label class="f"><span>Responsable</span><input name="resp" list="lhResp" value="Contratista"></label><label class="f"><span>Liberar antes del</span><input type="date" name="f" value="${esc(a.ini?addD(a.ini,-2):'')}"></label><div class="frm-act"><button class="btn pri" type="submit">Agregar restricción</button><button class="btn" data-act="lkrTpl" data-id="${id}" type="button">Agregar las típicas</button></div></form>
+ <details class="lhdat"><summary>${ic('ajustes')} Datos de la actividad: fechas, partida, responsable y avance exacto</summary><div class="frm lhf">
  <label class="f full"><span>Actividad</span><input class="inp" ${E('t')} value="${esc(a.t)}"></label>
  <label class="f"><span>Especialidad</span>${sel('',Object.entries(LKE),lkEspOf(a),`${E('esp')} class="inp"`)}</label>
  <label class="ck"><input type="checkbox" ${E('cr','chk')} ${a.cr?'checked':''}> Ruta crítica</label>
@@ -1548,49 +1952,49 @@ function lkPanel(a){const id=a.id;const E=(k,ty='')=>`data-edit="lka|${id}|${k}$
  <label class="f"><span>Unidad</span><input class="inp" ${E('u')} value="${esc(a.u||'')}"></label>
  <label class="f"><span>Avance real (%)</span><input class="inp" inputmode="decimal" ${E('av','num')} value="${esc(a.av??0)}"></label>
  <label class="f"><span>Término real</span><input class="inp" type="date" ${E('ff')} value="${esc(a.ff||'')}"></label>
- <label class="f full"><span>Nota</span><input class="inp" ${E('o')} value="${esc(a.o||'')}"></label></div>
- <div class="row">${lkDone(a)?'':`<button class="btn sm" data-act="lkDone" data-id="${id}" type="button">${ic('check')} Terminada hoy</button>`}${[25,50,75].map(p=>`<button class="btn sm" data-act="lkAv" data-id="${id}" data-v="${p}" type="button">${p} %</button>`).join('')}<button class="btn sm" data-act="lkDup" data-id="${id}" type="button">Duplicar</button><button class="btn sm dg" data-act="lkDel" data-id="${id}" type="button">Eliminar</button><button class="btn sm" data-act="lkTog" data-id="${id}" type="button">Cerrar</button></div>
- <h3 style="margin-top:16px">${ic('restr')} Restricciones ${pend?`<span class="tag warn">${pend} por liberar</span>`:rs.length?'<span class="tag ok">Todas liberadas</span>':''}</h3>
- ${rs.length?rs.map(r=>`<div class="lhrs${r.ok?' ok':''}"><label class="ck"><input type="checkbox" data-lkr="${id}|${r.id}|ok|chk" ${r.ok?'checked':''} aria-label="Liberada"><span class="rt"><b>${esc(r.d)}</b><br><span class="note">${esc(r.t)} · ${esc(r.resp||'sin responsable')}${r.ok&&r.fl?' · liberada el '+fd(r.fl):''}</span>${lkRV(r)?' <span class="tag bad">Vencida</span>':''}</span></label><input class="inp" type="date" data-lkr="${id}|${r.id}|f" value="${esc(r.f||'')}" aria-label="Fecha requerida"><button class="btn sm dg" data-act="lkrDel" data-id="${id}" data-r="${r.id}" type="button" aria-label="Quitar restricción">${ic('x')}</button></div>`).join(''):'<p class="note">Sin restricciones registradas: la actividad cuenta como lista para ejecutar.</p>'}
- <form class="frm lhadd" data-frm="fLkr"><input type="hidden" name="aid" value="${id}"><label class="f"><span>Tipo</span>${sel('t',RTIP,'Materiales')}</label><label class="f" style="grid-column:span 2"><span>Restricción</span><input name="d" required placeholder="Ej.: acero de 5/8&quot; en obra"></label><label class="f"><span>Responsable</span><input name="resp" list="lhResp" value="Contratista"></label><label class="f"><span>Liberar antes del</span><input type="date" name="f" value="${esc(a.ini?addD(a.ini,-2):'')}"></label><div class="frm-act"><button class="btn pri" type="submit">Agregar restricción</button><button class="btn" data-act="lkrTpl" data-id="${id}" type="button">Agregar las típicas</button></div></form></div>`}
-function lkVPlan(){const W=lkWin(),o=S.obra;const weeks=[...Array(W.n)].map((_,i)=>addD(W.ws,7*i));const espHas=Object.keys(LKE).filter(e=>S.lka.some(a=>lkEspOf(a)===e&&(lkInWin(a,W)||lkLate(a))));let esp=UI.lkEsp||'todas';if(esp!=='todas'&&!espHas.includes(esp))esp=UI.lkEsp='todas';
+ <label class="f full"><span>Nota</span><input class="inp" ${E('o')} value="${esc(a.o||'')}"></label></div></details>
+ <div class="row lhpf"><button class="btn sm" data-act="lkDup" data-id="${id}" type="button">Duplicar</button><button class="btn sm dg" data-act="lkDel" data-id="${id}" type="button">Eliminar</button><button class="btn sm" data-act="lkTog" data-id="${id}" type="button">${ic('x')} Cerrar</button></div></div>`}
+function lkVPlan(){const W=lkWin(),o=S.obra,h=hoy();const weeks=[...Array(W.n)].map((_,i)=>addD(W.ws,7*i));const espHas=Object.keys(LKE).filter(e=>S.lka.some(a=>lkEspOf(a)===e&&(lkInWin(a,W)||lkLate(a))));let esp=UI.lkEsp||'todas';if(esp!=='todas'&&!espHas.includes(esp))esp=UI.lkEsp='todas';
  let L=S.lka.filter(a=>lkInWin(a,W)||lkLate(a)||a.id===UI.lkOpen);if(UI.lkHide)L=L.filter(a=>!lkDone(a));if(esp!=='todas')L=L.filter(a=>lkEspOf(a)===esp);L=lkSorted(L);
- const all=S.lka.filter(a=>lkInWin(a,W));const lis=all.filter(a=>!lkDone(a)&&!lkPend(a).length).length,conR=all.filter(a=>!lkDone(a)&&lkPend(a).length).length;
- const grp={};L.forEach(a=>{(grp[lkEspOf(a)]=grp[lkEspOf(a)]||[]).push(a)});
- const rows=Object.keys(grp).map(e=>`<div class="lhgr" style="--bc:${LKCOL[e]}"><i></i>${esc(LKE[e])}<span>· ${grp[e].length}</span></div>`+grp[e].map(a=>{const op=UI.lkOpen===a.id;const p=lkPend(a).length;return`<div class="lhr${op?' open':''}"><button class="lhi" data-act="lkTog" data-id="${a.id}" type="button" aria-expanded="${op}"><b>${esc(a.t)}</b><span class="note">${fds(a.ini)} → ${fds(a.fin)}${a.ub?' · '+esc(a.ub):''}${a.resp?' · '+esc(a.resp):''} · ${pc(lkReal(a),0)}</span><span class="tg">${lkTag(lkEst(a))}${p&&!lkDone(a)&&!(lkEst(a)[1].includes('restric'))?`<span class="tag warn">${lkN(p,'restricción','restricciones')}</span>`:''}${a.cr?'<span class="tag acc">Crítica</span>':''}${a.fin0&&a.fin>a.fin0?`<span class="tag">+${dif(a.fin0,a.fin)} d</span>`:''}</span></button>${lkTimeline(a,W)}</div>${op?lkPanel(a):''}`}).join('')).join('');
- const form=`<details class="box" ${S.lka.length?'':'open'}><summary>Agregar actividad</summary><div><form class="frm" data-frm="fLka">
+ const all=S.lka.filter(a=>lkInWin(a,W));const lis=all.filter(a=>!lkDone(a)&&!lkPend(a).length).length,conR=all.filter(a=>!lkDone(a)&&lkPend(a).length).length,ter=all.filter(lkDone).length;
+ const grp={};L.forEach(a=>{(grp[lkEspOf(a)]=grp[lkEspOf(a)]||[]).push(a)});const td=dif(W.ws,h);
+ const rows=Object.keys(grp).map(e=>`<div class="lhgr" style="--bc:${LKCOL[e]}"><i></i>${esc(LKE[e])}<span>· ${lkN(grp[e].length,'actividad','actividades')}</span></div>`+grp[e].map(a=>{const op=UI.lkOpen===a.id;const p=lkPend(a).length;const est=lkEst(a);return`<div class="lhr${op?' open':''}" style="--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}"><button class="lhi" data-act="lkTog" data-id="${a.id}" type="button" aria-expanded="${op}"><b>${esc(a.t)}</b><span class="note">${fds(a.ini)} → ${fds(a.fin)}${a.ub?' · '+esc(a.ub):''}${a.resp?' · '+esc(a.resp):''}</span><span class="tg">${lkTag(est)}${p&&!lkDone(a)&&!est[1].includes('restric')?`<span class="tag warn">${lkN(p,'restricción','restricciones')}</span>`:''}${a.cr?'<span class="tag acc">Crítica</span>':''}${a.fin0&&a.fin>a.fin0?`<span class="tag">+${dif(a.fin0,a.fin)} d</span>`:''}</span></button>${lkTimeline(a,W)}</div>${op?lkPanel(a):''}`}).join('')).join('');
+ const form=`<details class="box" ${S.lka.length?'':'open'} id="lhAdd"><summary>${ic('next')} Agregar actividad</summary><div><form class="frm" data-frm="fLka">
   <label class="f full"><span>Actividad</span><input name="t" required placeholder="Ej.: vaciado de zapatas ejes 1 al 4"></label>
   <label class="f"><span>Especialidad</span>${sel('esp',Object.entries(LKE),esp!=='todas'?esp:'02')}</label>
   <label class="f"><span>Partida (opcional)</span>${sel('c',pOpts3(),'')}</label>
   ${lkF('Frente o ubicación','ub','','text','placeholder="Ej.: losa deportiva, eje A"')}
   <label class="f"><span>Responsable o cuadrilla</span><input name="resp" list="lhResp" value="Contratista"></label>
-  ${lkF('Inicio','ini',hoy(),'date','required')}${lkF('Fin','fin',addD(hoy(),6),'date','required')}
+  ${lkF('Inicio','ini',h,'date','required')}${lkF('Fin','fin',addD(h,6),'date','required')}
   ${lkF('Metrado (opcional)','q','','text','num')}${lkF('Unidad','u','','text','placeholder="m3, kg, m2…"')}
   <label class="ck full"><input type="checkbox" name="tpl" checked> Agregar las restricciones típicas de esta actividad</label>
   <div class="frm-act"><button class="btn pri" type="submit">Agregar al lookahead</button></div></form></div></details>`;
- return head(`Lookahead de ${W.n} semanas`,`Del ${fd(W.ws)} al ${fd(W.we)}: ${lkN(all.length,'actividad','actividades')}, ${lis} listas para ejecutar y ${conR} con restricciones. Toca una actividad para editarla, ver sus restricciones o marcar su avance.`,`<button class="btn ib" data-act="lkGantt" type="button" title="${o.inicio?'Trae las actividades del Gantt que caen en estas semanas y su avance valorizado':'Necesita la fecha de inicio del plazo'}">${ic('plazo')}Traer del Gantt</button><button class="btn ib" data-act="lkDoc" type="button">${ic('dl')}Formato</button><button class="btn" data-act="lkXls" type="button">Excel</button>`)+lkTabs()+
- `<div class="lhctl"><span class="lbl">Ventana</span><div class="chips">${[3,4,5,6].map(n=>`<button class="chip${W.n===n?' on':''}" data-act="lkSem" data-v="${n}" type="button">${n} sem.</button>`).join('')}</div>
- ${espHas.length>1?`<div class="chips"><button class="chip${esp==='todas'?' on':''}" data-act="lkEsp" data-v="todas" type="button">Todas</button>${espHas.map(e=>`<button class="chip${esp===e?' on':''}" data-act="lkEsp" data-v="${e}" type="button">${LKS[e]}</button>`).join('')}</div>`:''}
+ const gBtn=`<button class="btn ib ${S.lka.length?'':'pri'}" data-act="lkGantt" type="button"${o.inicio?'':' disabled title="Primero escribe la fecha de inicio del plazo"'}>${ic('plazo')}Traer del Gantt</button>`;
+ return head(`Lookahead de ${W.n} semanas`,`Del ${fdl(W.ws)} al ${fdl(W.we)}. Toca una actividad para ver qué le falta, marcar su avance o cambiar sus fechas.`,`${gBtn}<button class="btn ib" data-act="lkDoc" type="button">${ic('dl')}Formato</button><button class="btn" data-act="lkXls" type="button">Excel</button>`)+
+ (o.inicio?'':lkInicioCall())+lkHelp('plan')+
+ (all.length?`<div class="lhsum">${[[all.length,'en la ventana','lookahead',''],[lis,'listas para ejecutar','check','ok'],[conR,'con restricciones','restr',conR?'warn':''],[ter,'terminadas','check','']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>`:'')+
+ `<div class="lhctl"><span class="lbl">Ventana</span><div class="seg">${[3,4,5,6].map(n=>`<button type="button" class="${W.n===n?'on':''}" data-act="lkSem" data-v="${n}">${n} sem.</button>`).join('')}</div>
+ ${espHas.length>1?`<div class="chips"><button class="chip${esp==='todas'?' on':''}" data-act="lkEsp" data-v="todas" type="button">Todas</button>${espHas.map(e=>`<button class="chip lhce${esp===e?' on':''}" style="--bc:${LKCOL[e]}" data-act="lkEsp" data-v="${e}" type="button"><i></i>${LKS[e]}</button>`).join('')}</div>`:''}
  <label class="ck"><input type="checkbox" id="lhHide" ${UI.lkHide?'checked':''}> Ocultar terminadas</label></div>
- ${L.length?`<div class="lhg"><div class="lhh"><span>Actividad</span><div class="lhwk" style="--n:${W.n}">${weeks.map((w,i)=>`<span class="${i===0?'cur':''}"><b>${i===0?'Esta sem.':'Sem. '+(i+1)}</b>${wlbl(w)}</span>`).join('')}</div></div>${rows}</div>
- <p class="note">Barra de color: días programados; relleno: avance real. Línea roja: hoy. Borde punteado: la actividad sigue fuera de la ventana. «+3 d»: días que se movió el fin desde la programación original.</p>`:
- `<div class="empty">${S.lka.length?'Ninguna actividad en estas semanas con este filtro.':o.inicio?'Aún no hay actividades. Tráelas del Gantt con el botón «Traer del Gantt» o agrégalas abajo.':'Aún no hay actividades. Agrégalas abajo, o registra la fecha de inicio del plazo en Expediente para traerlas del Gantt.'}</div>`}
+ ${L.length?`<div class="lhg"><div class="lhh"><span>Actividad</span><div class="lhwk" style="--n:${W.n}">${weeks.map((w,i)=>`<span class="${i===0?'cur':''}"><b>${i===0?'Esta sem.':'Sem. '+(i+1)}</b>${wlbl(w)}</span>`).join('')}<em class="lhhoy" style="left:${((td+.5)/W.days*100).toFixed(2)}%">Hoy</em></div></div>${rows}</div>
+ <div class="lhleg"><span><i class="lg1"></i>Días programados</span><span><i class="lg2"></i>Avance real</span><span><i class="lg3"></i>Hoy</span><span><i class="lg4"></i>Domingo</span><span><i class="lg5"></i>Sigue fuera de la ventana</span><span><b class="tag">+3 d</b> Días que se movió el fin</span><span>${lkTerm('critica')}</span><span>${lkTerm('lista','¿Qué es «Lista»?')}</span></div>`:
+ S.lka.length?lkEmpty('lookahead','Nada con este filtro','Cambia la ventana, la especialidad o muestra las terminadas.'):lkEmpty('lookahead','Aún no hay actividades',o.inicio?'Tráelas del Gantt con sus restricciones típicas, o agrégalas a mano abajo.':'Escribe la fecha de inicio del plazo arriba para traerlas del Gantt, o agrégalas a mano abajo.',o.inicio?gBtn:'')}
  ${form}`}
 
 /* ---------- pestaña Restricciones ---------- */
-function lkVRestr(){const h=hoy();const f=UI.lkRf||'pend';const all=[];S.lka.forEach(a=>(a.r||[]).forEach(r=>all.push({a,r})));
- const pend=all.filter(x=>!x.r.ok&&!lkDone(x.a)),venc=pend.filter(x=>lkRV(x.r)),lib=all.filter(x=>x.r.ok);
+function lkVRestr(){const h=hoy();const all=[];S.lka.forEach(a=>(a.r||[]).forEach(r=>all.push({a,r})));
+ const pend=all.filter(x=>!x.r.ok&&!lkDone(x.a)),venc=pend.filter(x=>lkRV(x.r)),lib=all.filter(x=>x.r.ok);const we=addD(lkMon(h),6);
+ const sem=pend.filter(x=>!lkRV(x.r)&&(x.r.f?x.r.f<=we:(x.a.ini&&x.a.ini<=we))),later=pend.filter(x=>!venc.includes(x)&&!sem.includes(x));
  const W=lkWin();const win=S.lka.filter(a=>lkInWin(a,W)&&!lkDone(a));const ready=win.filter(a=>!lkPend(a).length).length;
- let L=f==='venc'?venc:f==='lib'?lib:f==='todas'?all:pend;L=L.slice().sort((x,y)=>(x.r.f||'9').localeCompare(y.r.f||'9'));
  const byT={};pend.forEach(x=>byT[x.r.t]=(byT[x.r.t]||0)+1);const byR={};pend.forEach(x=>{const k=x.r.resp||'Sin responsable';byR[k]=(byR[k]||[]).concat(x)});
  const wa=['*Restricciones por liberar · '+S.obra.corto+'*',`Al ${fd(h)}: ${pend.length} pendientes${venc.length?', '+venc.length+' vencidas':''}`];Object.entries(byR).forEach(([k,xs])=>{wa.push('',`*${k}*`);xs.sort((x,y)=>(x.r.f||'9').localeCompare(y.r.f||'9')).forEach(({a,r})=>wa.push(`• ${r.d} → ${a.t} · ${r.f?(lkRV(r)?'vencida '+fds(r.f):'para '+fds(r.f)):'sin fecha'}`))});wa.push('',`— Supervisión · ${S.obra.supervisor||''}`);
- const mx=Math.max(1,...Object.values(byT));
- return head('Análisis de restricciones',`Lo que debe estar resuelto antes de ejecutar cada actividad. Una actividad entra al plan de la semana cuando todas sus restricciones están liberadas: hoy hay ${ready} de ${win.length} listas en la ventana.`,pend.length?waBtn(wa.join('\n'),'Enviar pendientes'):'')+lkTabs()+
- `<div class="kpis" style="--n:4">${kp('Por liberar',pend.length,lkN(Object.keys(byR).length,'responsable','responsables'))}${kp('Vencidas',venc.length,'Pasó la fecha sin liberarse',venc.length?'bd':'')}${kp('Liberadas',all.length?pc(lib.length/all.length,0):'—',lib.length+' de '+all.length)}${kp('Actividades listas',`${ready} de ${win.length}`,'En las '+W.n+' semanas',win.length&&ready<win.length/2?'al':'')}</div>
+ const mx=Math.max(1,...Object.values(byT));const sort=L=>L.slice().sort((x,y)=>(x.r.f||'9').localeCompare(y.r.f||'9'));
+ const item=({a,r})=>{const d=r.f?dif(h,r.f):null;return`<div class="lhri${r.ok?' ok':lkRV(r)?' bad':''}"><span class="ri">${ic(r.ok?'check':'restr')}</span><div><b>${esc(r.d)}</b><span class="note">${esc(r.t)} · para «${esc(a.t)}» (inicia ${fds(a.ini)})</span><span class="row" style="margin-top:4px">${r.resp?`<span class="tag st">${ic('user')} ${esc(r.resp)}</span>`:''}${r.ok?`<span class="tag ok">Liberada ${r.fl?fds(r.fl):''}</span>`:d==null?'<span class="tag">Sin fecha</span>':d<0?`<span class="tag bad">Vencida hace ${-d} d</span>`:d<=2?`<span class="tag warn">${d?'En '+d+' d':'Hoy'} · ${fds(r.f)}</span>`:`<span class="tag">Antes del ${fds(r.f)}</span>`}</span></div>${r.ok?`<button class="btn sm" data-act="lkrLib" data-id="${a.id}" data-r="${r.id}" data-v="0" type="button">Reabrir</button>`:`<button class="btn sm pri ib" data-act="lkrLib" data-id="${a.id}" data-r="${r.id}" data-v="1" type="button">${ic('check')}Liberar</button>`}</div>`};
+ const block=(t,c,L,note)=>L.length?`<div class="lhrb ${c}"><h3><i></i>${t} <span>${L.length}</span></h3>${note?`<p class="note">${note}</p>`:''}<div class="card">${sort(L).map(item).join('')}</div></div>`:'';
+ return head('Análisis de restricciones',`Qué debe estar resuelto antes de ejecutar cada actividad. Hoy hay ${ready} de ${win.length} actividades listas en la ventana.`,pend.length?waBtn(wa.join('\n'),'Enviar pendientes'):'')+lkHelp('restr')+
+ `<div class="lhsum">${[[pend.length,'por liberar','restr',pend.length?'warn':''],[venc.length,'vencidas','restr',venc.length?'bad':''],[all.length?pc(lib.length/all.length,0):'—','liberadas','check','ok'],[`${ready}/${win.length}`,'actividades listas','lookahead','']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>
  ${pend.length?`<div class="card" style="margin-bottom:18px"><h3>Pendientes por tipo</h3><div class="bars">${Object.entries(byT).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><div class="tr"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>`:''}
- <div class="chips">${[['pend','Por liberar'],['venc','Vencidas'],['lib','Liberadas'],['todas','Todas']].map(([k,l])=>`<button class="chip${f===k?' on':''}" data-act="lkRf" data-v="${k}" type="button">${l}</button>`).join('')}</div>
- ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Restricción</th><th>Actividad</th><th>Responsable</th><th>Liberar antes del</th><th></th></tr></thead><tbody>${L.map(({a,r})=>{const d=r.f?dif(h,r.f):null;return`<tr><td data-l="Restricción"><b>${esc(r.d)}</b><br><span class="note">${esc(r.t)}</span></td><td data-l="Actividad">${esc(a.t)}<br><span class="note">${LKS[lkEspOf(a)]} · inicia ${fds(a.ini)}</span></td><td data-l="Responsable">${esc(r.resp||'—')}</td><td data-l="Liberar antes">${r.f?fd(r.f):'—'}<br>${r.ok?`<span class="tag ok">Liberada ${r.fl?fd(r.fl):''}</span>`:d==null?'':d<0?`<span class="tag bad">Vencida hace ${-d} d</span>`:d<=2?`<span class="tag warn">${d?'En '+d+' d':'Hoy'}</span>`:`<span class="tag">En ${d} d</span>`}</td><td>${r.ok?`<button class="btn sm" data-act="lkrLib" data-id="${a.id}" data-r="${r.id}" data-v="0" type="button">Reabrir</button>`:`<button class="btn sm pri" data-act="lkrLib" data-id="${a.id}" data-r="${r.id}" data-v="1" type="button">${ic('check')} Liberar</button>`}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">${f==='pend'?'No hay restricciones por liberar.':'Nada con este filtro.'}</div>`}
- <p class="note" style="margin-top:8px">Agrega o edita restricciones desde cada actividad en la pestaña Lookahead.</p>`}
+ ${all.length?block('Vencidas','bad',venc,'Ya pasó la fecha en que debían estar listas: atiéndelas primero.')+block('Para esta semana','warn',sem,'')+block('Más adelante','',later,'')+(lib.length?`<details class="lhrb ok lhlib"><summary><h3><i></i>Liberadas <span>${lib.length}</span></h3></summary><div class="card">${sort(lib).map(item).join('')}</div></details>`:''):lkEmpty('restr','Aún no hay restricciones','Se crean al agregar actividades con sus restricciones típicas, o desde cada actividad en la pestaña Lookahead.','<button class="btn" data-act="lkTab" data-v="plan" type="button">Ir al lookahead</button>')}`}
 
 /* ---------- pestaña Semana y PPC ---------- */
 function lkVSemana(){const w0=lkMon(hoy());const hist=lkHistWeeks(8);const opts=[...new Set([...hist.slice(-5),w0,addD(w0,7)])];if(!UI.lkW||!opts.includes(UI.lkW))UI.lkW=w0;const w=UI.lkW;const we=addD(w,6);
@@ -1598,54 +2002,80 @@ function lkVSemana(){const w0=lkMon(hoy());const hist=lkHistWeeks(8);const opts=
  const closed=hist.filter(x=>x<w0).map(lkPPC).filter(x=>x.ppc!=null);const prom=closed.length?closed.reduce((s,x)=>s+x.ppc,0)/closed.length:null;
  const H=130;const cols=hist.map(x=>{const q=lkPPC(x);return{w:x,q}});
  const causes=lkCauses();const cmx=Math.max(1,...causes.map(c=>c[1]));
- const row=a=>{const s=lkWs(a,w);const id=a.id;const k=`${id}|${w}`;return`<div class="lhwr${s.inP?'':' off'}"><div><b>${esc(a.t)}</b><div class="note">${LKS[lkEspOf(a)]} · ${fds(a.ini)} → ${fds(a.fin)} · ${pc(lkReal(a),0)}${a.resp?' · '+esc(a.resp):''}</div><div class="row" style="margin-top:4px">${s.inP?(a.fin>=w&&a.fin<=we?'<span class="tag st">Debe terminar esta semana</span>':s.m?'<span class="tag st">Con meta semanal</span>':'<span class="tag st">Evaluada esta semana</span>'):s.e==='x'?'<span class="tag">No se comprometió</span>':'<span class="tag">Continúa: ponle una meta para medirla</span>'}${lkPend(a).length&&!lkDone(a)?`<span class="tag warn">${lkN(lkPend(a).length,'restricción','restricciones')}</span>`:''}${s.auto?'<span class="tag">Automático</span>':''}</div></div>
+ const lbl=w===w0?'parcial de esta semana':w>w0?'previsto de la próxima semana':'de la semana del '+wlbl(w);
+ const formula=p.ok+p.no?`PPC = cumplidas ÷ evaluadas = ${p.ok} ÷ ${p.ok+p.no} = <b>${pc(p.ppc,0)}</b>`:'Aún no hay actividades evaluadas en esta semana';
+ const msg=p.ppc==null?(w>=w0?'Marca al cierre de la semana qué se cumplió.':'Esta semana no tuvo compromisos evaluados.'):p.ppc>=.8?'Buen plan: se cumplió lo comprometido.':p.ppc>=.6?'Plan regular: revisa las causas y compromete solo actividades listas.':'Plan poco confiable: compromete menos y libera antes las restricciones.';
+ const row=a=>{const s=lkWs(a,w);const id=a.id;const k=`${id}|${w}`;return`<div class="lhwr${s.inP?'':' off'}" style="--bc:${LKCOL[lkEspOf(a)]}"><div><b>${esc(a.t)}</b><div class="note">${LKS[lkEspOf(a)]} · ${fds(a.ini)} → ${fds(a.fin)} · ${pc(lkReal(a),0)}${a.resp?' · '+esc(a.resp):''}</div><div class="row" style="margin-top:4px">${s.inP?(a.fin>=w&&a.fin<=we?'<span class="tag st">Debe terminar esta semana</span>':s.m?'<span class="tag st">Con meta semanal</span>':'<span class="tag st">Evaluada esta semana</span>'):s.e==='x'?'<span class="tag">No se comprometió</span>':`<span class="tag">Continúa: ponle una ${lkTerm('meta','meta')} para medirla</span>`}${lkPend(a).length&&!lkDone(a)?`<span class="tag warn">${lkN(lkPend(a).length,'restricción','restricciones')}</span>`:''}${s.auto?'<span class="tag">Marcada sola</span>':''}</div></div>
   <div class="ctl"><div class="seg">${[['ok','Cumplida'],['no','No cumplida'],['x','No va']].map(([v,l])=>`<button type="button" class="${s.e===v?'on'+(v==='no'?' no':''):''}" data-act="lkWs" data-id="${id}" data-w="${w}" data-v="${v}">${l}</button>`).join('')}</div>
   <input class="inp" data-lkw="${k}|m" value="${esc(s.m||'')}" placeholder="Meta de la semana (opcional)" aria-label="Meta de la semana">
-  ${s.e==='no'?`<select class="inp" data-lkw="${k}|c" aria-label="Causa de no cumplimiento"><option value="">Causa de no cumplimiento…</option>${CNC.map(c=>`<option${s.c===c?' selected':''}>${esc(c)}</option>`).join('')}</select>`:''}</div></div>`};
- return head('Plan semanal y PPC',`PPC: porcentaje del plan cumplido. Entra al cálculo cada actividad que debe terminar en la semana o a la que le pongas una meta; las que terminan a tiempo se marcan solas como cumplidas y las vencidas como no cumplidas.`)+lkTabs()+
+  ${s.e==='no'?`<select class="inp" data-lkw="${k}|c" aria-label="Causa de no cumplimiento"><option value="">¿Por qué no se cumplió?</option>${CNC.map(c=>`<option${s.c===c?' selected':''}>${esc(c)}</option>`).join('')}</select>`:''}</div></div>`};
+ return head('Plan semanal y PPC',`Cuánto del plan de cada semana se cumple. Un PPC alto significa que la programación es confiable.`)+lkHelp('semana')+
  `<div class="chips">${opts.map(x=>`<button class="chip${x===w?' on':''}" data-act="lkWk" data-v="${x}" type="button">${x===w0?'Esta semana':x>w0?'Próxima':wlbl(x)}</button>`).join('')}</div>
- <div class="kpis" style="--n:5">${kp('PPC '+(w===w0?'parcial':w>w0?'previsto':'de la semana'),p.ppc!=null?pc(p.ppc,0):'—',wlbl(w),p.ppc!=null&&p.ppc<.8?'al':'')}${kp('Comprometidas',p.n,lkN(outL.length,'continúa','continúan')+' sin meta')}${kp('Cumplidas',p.ok,'')}${kp('No cumplidas',p.no,'',p.no?'bd':'')}${kp('Promedio PPC',prom!=null?pc(prom,0):'—',lkN(closed.length,'semana cerrada','semanas cerradas'))}</div>
- <div class="grid2"><div class="card"><h3>PPC por semana</h3><div class="ppc" style="--n:${cols.length}"><div class="m" style="bottom:${H*.8}px"></div>${cols.map(({w:x,q})=>`<div class="c${x===w0?' cur':''}"><b>${q.ppc!=null?pc(q.ppc,0):'—'}</b><i class="${q.ppc!=null&&q.ppc<.8?'lo':''}" style="height:${q.ppc!=null?Math.max(2,Math.round(q.ppc*H)):2}px"></i></div>`).join('')}</div><div class="ppcl" style="--n:${cols.length}">${cols.map(({w:x})=>`<span>${x===w0?'Actual':wlbl(x)}</span>`).join('')}</div><p class="note" style="margin-top:8px">Línea verde: meta de 80 %. Barra naranja: por debajo de la meta. La semana actual va en tono claro porque aún no cierra.</p></div>
- <div class="card tint"><h3>Causas de no cumplimiento</h3>${causes.length?`<div class="bars">${causes.slice(0,8).map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><div class="tr"><i style="width:${n/cmx*100}%;background:var(--acc)"></i></div><b>${n}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">Ataca primero la causa de arriba: es la que más veces frenó el plan.</p>`:'<p>Aún no hay actividades no cumplidas.</p>'}</div></div>
- <h2>Actividades de la semana · ${wlbl(w)}</h2>${L.length?`<div class="card">${inL.map(row).join('')}${outL.map(row).join('')}</div>`:'<div class="empty">No hay actividades programadas en esta semana.</div>'}`}
+ <div class="lhppc card"><div class="lhgauge">${ring(p.ppc,p.ppc==null?'var(--line)':p.ppc>=.8?'var(--okc)':p.ppc>=.6?'var(--warn)':'var(--bad)',132)}<span>${lkTerm('ppc','PPC')} ${lbl}</span></div>
+ <div class="lhppx"><p class="lhfor">${formula}</p><p class="lhmsg">${msg}</p><div class="lhsum sm">${[[p.n,'comprometidas',''],[p.ok,'cumplidas','ok'],[p.no,'no cumplidas',p.no?'bad':''],[p.pend,'por evaluar','']].map(([n,l,c])=>`<div class="${c}"><b>${n}</b><span>${l}</span></div>`).join('')}</div><p class="note">Meta: 80 %. Promedio de ${lkN(closed.length,'semana cerrada','semanas cerradas')}: <b>${prom!=null?pc(prom,0):'—'}</b>.</p></div></div>
+ <div class="grid2 sec"><div class="card"><h3>PPC por semana</h3><div class="ppc" style="--n:${cols.length}"><div class="m" style="bottom:${H*.8}px"></div>${cols.map(({w:x,q})=>`<div class="c${x===w0?' cur':''}"><b>${q.ppc!=null?pc(q.ppc,0):'—'}</b><i class="${q.ppc!=null&&q.ppc<.8?'lo':''}" style="height:${q.ppc!=null?Math.max(2,Math.round(q.ppc*H)):2}px"></i></div>`).join('')}</div><div class="ppcl" style="--n:${cols.length}">${cols.map(({w:x})=>`<span>${x===w0?'Actual':wlbl(x)}</span>`).join('')}</div><p class="note" style="margin-top:8px">Línea verde: meta de 80 %. Barra naranja: por debajo de la meta. La semana actual va en tono claro porque aún no cierra.</p></div>
+ <div class="card tint"><h3>${lkTerm('cnc','Causas de no cumplimiento')}</h3>${causes.length?`<div class="bars">${causes.slice(0,8).map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><div class="tr"><i style="width:${n/cmx*100}%;background:var(--acc)"></i></div><b>${n}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">Ataca primero la causa de arriba: es la que más veces frenó el plan.</p>`:'<p>Aún no hay actividades no cumplidas.</p>'}</div></div>
+ <h2>Actividades de la semana · ${wlbl(w)}</h2>${L.length?`<div class="card">${inL.map(row).join('')}${outL.map(row).join('')}</div>`:lkEmpty('ppc','Sin actividades en esta semana','Agrega actividades en la pestaña Lookahead para comprometerlas aquí.','<button class="btn" data-act="lkTab" data-v="plan" type="button">Ir al lookahead</button>')}`}
 
 /* ---------- pestaña Avance e hitos ---------- */
-function lkVAvance(){const o=S.obra,h=hoy(),A=calcAll(),ld=lastData(A),pl=plazoInfo();const pg=ld?progPct(ld.v.n):0;
+function lkVAvance(){const o=S.obra,h=hoy(),A=calcAll(),ld=lastData(A);const pg=ld?progPct(ld.v.n):0;
  const started=S.lka.filter(a=>a.ini&&a.ini<=h);const av=lkAvance(started);const late=S.lka.filter(a=>lkLate(a)||lkBehind(a)).sort((a,b)=>lkLate(b)-lkLate(a));
  const hs=lkHitos();const hi=lkNextHito();
  const bars=Object.keys(LKE).map(e=>[e,lkAvance(started.filter(a=>lkEspOf(a)===e))]).filter(x=>x[1]);
- return head('Avance real frente a lo programado',`Del lookahead: cada actividad pesa según sus días; programado es lo que debía llevar hoy según sus fechas. Del presupuesto: el avance valorizado frente al calendario.`)+lkTabs()+
- `<div class="kpis" style="--n:4">${kp('Avance físico valorizado',ld?pc(ld.pctAc):'—',ld?pc(pg)+' programado al mes '+ld.v.n:'Sin valorizaciones',ld&&pg&&ld.pctAc/pg<num(o.umbral)?'bd':'')}${kp('Lookahead a hoy',av?pc(av.real,0):'—',av?pc(av.prog,0)+' programado':'Sin actividades iniciadas',av&&av.real<av.prog-.1?'al':'')}${kp('Atrasadas o retrasadas',late.length,lkN(late.filter(a=>lkLate(a)).length,'vencida','vencidas'),late.length?'bd':'')}${kp('Próximo hito',hi?(dif(h,hi.f)?'En '+dif(h,hi.f)+' d':'Hoy'):'—',hi?esc(hi.t):'Sin hitos por venir')}</div>
+ const ex=started.filter(a=>!lkDone(a)&&a.fin>=h).map(a=>[a,lkProg(a)-lkReal(a)]).sort((x,y)=>y[1]-x[1])[0];
+ const exP=ex&&ex[1]>.05?`<div class="lhcall info">${ic('bulb')}<div><b>Cómo se lee, con una actividad de tu obra</b><p>«${esc(ex[0].t)}» va del ${fds(ex[0].ini)} al ${fds(ex[0].fin)}: hoy es su día ${dif(ex[0].ini,h)+1} de ${dif(ex[0].ini,ex[0].fin)+1}, así que debía llevar <b>${pc(lkProg(ex[0]),0)}</b>. Lleva <b>${pc(lkReal(ex[0]),0)}</b>: está ${Math.round(ex[1]*100)} puntos detrás.</p></div></div>`:'';
+ return head('Avance real frente a lo programado',`Programado es lo que cada actividad debía llevar hoy según sus fechas; real es lo que marcaste.`)+lkHelp('avance')+exP+
+ `<div class="lhcmp">${[['Avance valorizado','Valorizaciones del presupuesto',ld?pg:null,ld?ld.pctAc:null],['Lookahead a hoy','Actividades ya iniciadas, por días',av?av.prog:null,av?av.real:null]].map(([t,s,p,r])=>`<div class="card"><h3>${t}</h3><p class="note">${s}</p>${p==null?'<p class="lhmsg">Sin datos todavía.</p>':`<div class="lhpg2"><span>Programado</span><i class="pg"><em style="width:${Math.min(100,p*100)}%"></em></i><b>${pc(p)}</b><span>Real</span><i class="pg r"><em style="width:${Math.min(100,r*100)}%"></em></i><b>${pc(r)}</b></div><p class="lhmsg ${r<p-.02?'bad':'ok'}">${r<p-.02?`${Math.round((p-r)*100)} puntos detrás`:'Al día'}</p>`}</div>`).join('')}</div>
  ${bars.length?`<h2>Por especialidad</h2><div class="bars">${bars.map(([e,x])=>`<div class="bar"><span>${esc(LKE[e])}</span><div class="tr"><i style="width:${x.prog*100}%;opacity:.25"></i><em style="width:${Math.min(100,x.real*100)}%"></em></div><b>${pc(x.real,0)} de ${pc(x.prog,0)}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">Barra clara: programado a hoy. Barra naranja: avance real.</p>`:''}
- <h2>Actividades atrasadas</h2>${late.length?`<div class="scroll"><table class="stack"><thead><tr><th>Actividad</th><th>Fin programado</th><th class="n">Avance</th><th>Situación</th><th></th></tr></thead><tbody>${late.map(a=>`<tr><td data-l="Actividad"><b>${esc(a.t)}</b><br><span class="note">${LKS[lkEspOf(a)]}${a.resp?' · '+esc(a.resp):''}</span></td><td data-l="Fin programado">${fd(a.fin)}${a.fin0&&a.fin0!==a.fin?`<br><span class="note">Original ${fd(a.fin0)} (+${dif(a.fin0,a.fin)} d)</span>`:''}</td><td class="n" data-l="Avance">${pc(lkReal(a),0)}<br><span class="note">debía ${pc(lkProg(a),0)}</span></td><td data-l="Situación">${lkTag(lkEst(a))}</td><td><div class="row"><button class="btn sm" data-act="lkDone" data-id="${a.id}" type="button">Terminada</button><button class="btn sm" data-act="lkEdit" data-id="${a.id}" type="button">Reprogramar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Ninguna actividad atrasada.</div>'}
- <h2>Hitos</h2>${hs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Hito</th><th>Fecha meta</th><th>Fecha real</th><th>Estado</th><th></th></tr></thead><tbody>${hs.map(x=>`<tr><td data-l="Hito"><b>${esc(x.t)}</b>${x.calc?'<br><span class="note">Calculado con el plazo y las ampliaciones aprobadas</span>':''}</td><td data-l="Fecha meta">${x.calc?fd(x.f):`<input class="inp" type="date" data-edit="lkh|${x.id}|f" value="${esc(x.f||'')}" aria-label="Fecha meta">`}</td><td data-l="Fecha real">${x.calc?'—':`<input class="inp" type="date" data-edit="lkh|${x.id}|fr" value="${esc(x.fr||'')}" aria-label="Fecha real">`}</td><td data-l="Estado">${lkTag(lkHitEst(x))}</td><td>${x.calc?'':`<button class="btn sm dg" data-act="del" data-c="lkh" data-id="${x.id}" type="button">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin hitos. Agrégalos abajo o tráelos del Gantt.</div>'}
- <details class="box sec" ${UI.lkHO?'open':''}><summary>Agregar hito</summary><div><form class="frm" data-frm="fLkh">${lkF('Hito','t','','text','required placeholder="Ej.: estructura metálica montada"','full')}${lkF('Fecha meta','f','','date','required')}<div class="frm-act"><button class="btn pri" type="submit">Agregar hito</button><button class="btn" data-act="lkHitG" type="button">Traer hitos del Gantt</button></div></form></div></details>`}
+ <h2>Actividades atrasadas ${late.length?`<span class="tag bad">${late.length}</span>`:''}</h2>${late.length?`<div class="card">${late.map(a=>`<div class="lhli" style="--bc:${lkLate(a)?'var(--bad)':'var(--warn)'}">${ring(lkReal(a),lkLate(a)?'var(--bad)':'var(--warn)',52)}<div><b>${esc(a.t)}</b><span class="note">${LKS[lkEspOf(a)]}${a.resp?' · '+esc(a.resp):''} · fin ${fd(a.fin)}${a.fin0&&a.fin0!==a.fin?` (original ${fd(a.fin0)}, +${dif(a.fin0,a.fin)} d)`:''}</span><span class="row" style="margin-top:4px">${lkTag(lkEst(a))}<span class="tag">Debía llevar ${pc(lkProg(a),0)}</span></span></div><div class="row"><button class="btn sm" data-act="lkDone" data-id="${a.id}" type="button">Terminada</button><button class="btn sm" data-act="lkEdit" data-id="${a.id}" type="button">Reprogramar</button></div></div>`).join('')}</div>`:lkEmpty('check','Ninguna actividad atrasada','Todo lo iniciado va según sus fechas.')}
+ <h2>${lkTerm('hito','Hitos')}</h2>${hs.length?`<div class="lhhit">${hs.map(x=>{const e=lkHitEst(x);return`<div class="lhhi ${e[0]}"><span class="hd">${ic('hito')}</span><div><b>${esc(x.t)}</b><span class="note">${x.calc?'Calculado con el plazo y las ampliaciones aprobadas':''}</span><span class="row" style="margin-top:4px">${lkTag(e)}</span></div><div class="lhhf">${x.calc?`<b>${fd(x.f)}</b>`:`<label class="f"><span>Meta</span><input class="inp" type="date" data-edit="lkh|${x.id}|f" value="${esc(x.f||'')}"></label><label class="f"><span>Real</span><input class="inp" type="date" data-edit="lkh|${x.id}|fr" value="${esc(x.fr||'')}"></label><button class="btn sm dg" data-act="del" data-c="lkh" data-id="${x.id}" type="button" aria-label="Eliminar hito">${ic('x')}</button>`}</div></div>`}).join('')}</div>`:lkEmpty('hito','Sin hitos','Agrégalos abajo o tráelos del Gantt.')}
+ <details class="box sec" ${UI.lkHO?'open':''}><summary>${ic('next')} Agregar hito</summary><div><form class="frm" data-frm="fLkh">${lkF('Hito','t','','text','required placeholder="Ej.: estructura metálica montada"','full')}${lkF('Fecha meta','f','','date','required')}<div class="frm-act"><button class="btn pri" type="submit">Agregar hito</button><button class="btn" data-act="lkHitG" type="button"${o.inicio?'':' disabled'}>Traer hitos del Gantt</button></div></form></div></details>`}
+
 
 /* ---------- pestaña Acuerdos ---------- */
 function lkAcEst(c){const h=hoy();if(c.e==='Cumplido')return['ok','Cumplido'+(c.f?' '+fd(c.f):'')];if(c.e==='Anulado')return['','Anulado'];if(!c.fc)return['','Sin fecha'];const d=dif(h,c.fc);return d<0?['bad','Vencido hace '+(-d)+' d']:d===0?['warn','Vence hoy']:['st','Vence en '+d+' d']}
 function lkVAcuerdos(){const h=hoy();const f=UI.lkAf||'pend';const P=S.lkc.filter(c=>c.e==='Pendiente');const V=P.filter(c=>c.fc&&c.fc<h);const C=S.lkc.filter(c=>c.e==='Cumplido');const tot=S.lkc.filter(c=>c.e!=='Anulado').length;
  const L=f==='pend'?P:S.lkc;const by={};L.forEach(c=>{(by[c.fecha||'']=by[c.fecha||'']||[]).push(c)});const ds=Object.keys(by).sort().reverse();
  const waOf=(d,xs)=>[`*Acuerdos de la reunión del ${fdw(d)}*`,S.obra.corto,'',...xs.map((c,i)=>`${i+1}. ${c.t} — ${c.resp||'sin responsable'}${c.fc?' · hasta el '+fds(c.fc):''}${c.e!=='Pendiente'?' ('+c.e.toLowerCase()+')':''}`),'',`— Supervisión · ${S.obra.supervisor||''}`].join('\n');
- return head('Acuerdos de reuniones de coordinación',`Cada acuerdo con su responsable y fecha. Los vencidos aparecen en Inicio y en el resumen diario; pasa los de cada reunión al cuaderno con un toque.`)+lkTabs()+
- `<div class="kpis" style="--n:4">${kp('Pendientes',P.length,'')}${kp('Vencidos',V.length,'',V.length?'bd':'')}${kp('Cumplidos',C.length,'')}${kp('Cumplimiento',tot?pc(C.length/tot,0):'—','Sin contar anulados')}</div>
- <details class="box" ${S.lkc.length&&!UI.lkAcO?'':'open'}><summary>Registrar acuerdo</summary><div><form class="frm" data-frm="fLkc">${lkF('Fecha de la reunión','fecha',UI.lkAd||h,'date','required')}<label class="f full"><span>Acuerdo</span><textarea name="t" required placeholder="Ej.: el contratista presentará el plan de izaje de la estructura metálica"></textarea></label><label class="f"><span>Responsable</span><input name="resp" list="lhResp" value="Contratista"></label>${lkF('Cumplir hasta el','fc',addD(h,3),'date')}<div class="frm-act"><button class="btn pri" type="submit">Agregar acuerdo</button></div></form></div></details>
+ return head('Acuerdos de reuniones',`Cada acuerdo con su responsable y fecha. Los vencidos salen en Inicio y en el resumen diario.`)+lkHelp('acuerdos')+
+ `<div class="lhsum">${[[P.length,'pendientes','acuerdo',''],[V.length,'vencidos','restr',V.length?'bad':''],[C.length,'cumplidos','check','ok'],[tot?pc(C.length/tot,0):'—','de cumplimiento','ppc','']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ <details class="box" ${S.lkc.length&&!UI.lkAcO?'':'open'}><summary>${ic('next')} Registrar acuerdo</summary><div><form class="frm" data-frm="fLkc">${lkF('Fecha de la reunión','fecha',UI.lkAd||h,'date','required')}<label class="f full"><span>Acuerdo</span><textarea name="t" required placeholder="Ej.: el contratista presentará el plan de izaje de la estructura metálica"></textarea></label><label class="f"><span>Responsable</span><input name="resp" list="lhResp" value="Contratista"></label>${lkF('Cumplir hasta el','fc',addD(h,3),'date')}<div class="frm-act"><button class="btn pri" type="submit">Agregar acuerdo</button></div></form></div></details>
  <div class="chips">${[['pend','Pendientes'],['todos','Todos']].map(([k,l])=>`<button class="chip${f===k?' on':''}" data-act="lkAf" data-v="${k}" type="button">${l}</button>`).join('')}</div>
- ${ds.length?ds.map(d=>{const all=S.lkc.filter(c=>(c.fecha||'')===d);const asis=[...new Set(all.filter(c=>c.asi).map(c=>c.asi))];const sin=all.filter(c=>!c.asi&&c.e!=='Anulado').length;return`<div class="lhmeet"><h3>Reunión del ${d?fdw(d):'(sin fecha)'} · ${lkN(by[d].length,'acuerdo','acuerdos')}</h3><div class="row">${asis.length?`<span class="tag ok">En el cuaderno · asiento N° ${asis.map(esc).join(', ')}</span>`:''}${sin?`<button class="btn sm" data-act="lkAcuAsi" data-v="${d}" type="button">${ic('cuaderno')} ${asis.length?'Al cuaderno ('+lkN(sin,'nuevo','nuevos')+')':'Al cuaderno'}</button>`:''}${waBtn(waOf(d,all),'WhatsApp','sm')}</div></div><div class="card">${by[d].map(c=>`<div class="chk lhac"><div><b style="font-weight:600">${esc(c.t)}</b><div class="note">${esc(c.resp||'Sin responsable')}${c.fc?' · hasta el '+fd(c.fc):''} ${lkTag(lkAcEst(c))}</div><div class="row" style="margin-top:6px"><input class="inp" style="max-width:11em" type="date" data-edit="lkc|${c.id}|fc" value="${esc(c.fc||'')}" aria-label="Cumplir hasta"><button class="btn sm dg" data-act="del" data-c="lkc" data-id="${c.id}" type="button">Eliminar</button></div></div><div class="seg">${['Pendiente','Cumplido','Anulado'].map(e=>`<button type="button" class="${c.e===e?'on'+(e==='Anulado'?' no':''):''}" data-act="setE" data-c="lkc" data-id="${c.id}" data-v="${e}">${e}</button>`).join('')}</div></div>`).join('')}</div>`}).join(''):`<div class="empty">${f==='pend'&&S.lkc.length?'Todos los acuerdos están cerrados.':'Aún no hay acuerdos registrados.'}</div>`}`}
+ ${ds.length?ds.map(d=>{const all=S.lkc.filter(c=>(c.fecha||'')===d);const asis=[...new Set(all.filter(c=>c.asi).map(c=>c.asi))];const sin=all.filter(c=>!c.asi&&c.e!=='Anulado').length;return`<div class="lhmeet"><h3>${ic('acuerdo')} Reunión del ${d?fdw(d):'(sin fecha)'} <span class="note">· ${lkN(by[d].length,'acuerdo','acuerdos')}</span></h3><div class="row">${asis.length?`<span class="tag ok">En el cuaderno · asiento N° ${asis.map(esc).join(', ')}</span>`:''}${sin?`<button class="btn sm ib" data-act="lkAcuAsi" data-v="${d}" type="button">${ic('cuaderno')}${asis.length?'Al cuaderno ('+lkN(sin,'nuevo','nuevos')+')':'Al cuaderno'}</button>`:''}${waBtn(waOf(d,all),'WhatsApp','sm')}</div></div><div class="card">${by[d].map(c=>{const e=lkAcEst(c);return`<div class="chk lhac lhacr ${e[0]}"><div><b style="font-weight:600">${esc(c.t)}</b><div class="row" style="margin-top:4px">${c.resp?`<span class="tag st">${ic('user')} ${esc(c.resp)}</span>`:''}${lkTag(e)}</div><div class="row" style="margin-top:6px"><label class="f lhinl"><span>Cumplir hasta</span><input class="inp" type="date" data-edit="lkc|${c.id}|fc" value="${esc(c.fc||'')}"></label><button class="btn sm dg" data-act="del" data-c="lkc" data-id="${c.id}" type="button">Eliminar</button></div></div><div class="seg">${['Pendiente','Cumplido','Anulado'].map(x=>`<button type="button" class="${c.e===x?'on'+(x==='Anulado'?' no':''):''}" data-act="setE" data-c="lkc" data-id="${c.id}" data-v="${x}">${x}</button>`).join('')}</div></div>`}).join('')}</div>`}).join(''):lkEmpty('acuerdo',f==='pend'&&S.lkc.length?'Todos los acuerdos están cerrados':'Aún no hay acuerdos','Anota los de la próxima reunión de coordinación con el residente.')}`}
 
 /* ---------- pestaña Grúa e izajes ---------- */
 function lkVGrua(){const h=hoy();const days=[...Array(7)].map((_,i)=>addD(h,i));const extra=[...new Set(S.lkg.map(g=>g.fecha).filter(d=>d&&d>addD(h,6)))].sort().slice(0,3);const dsel=UI.lkD&&(days.includes(UI.lkD)||S.lkg.some(g=>g.fecha===UI.lkD))?UI.lkD:h;UI.lkD=dsel;
  const conf=lkgConf();const L=S.lkg.filter(g=>g.fecha===dsel).sort((a,b)=>(a.hi||'').localeCompare(b.hi||''));const eqs=[...new Set(L.map(g=>g.eq||'Equipo'))];
- const H0=6*60,H1=19*60,pos=m=>Math.max(0,Math.min(100,(m-H0)/(H1-H0)*100));
+ const H0=6*60,H1=19*60,pos=m=>Math.max(0,Math.min(100,(m-H0)/(H1-H0)*100));const nd=new Date(),nowM=nd.getHours()*60+nd.getMinutes();const showNow=dsel===h&&nowM>=H0&&nowM<=H1;
  const futuro=S.lkg.filter(g=>g.fecha>=h&&g.e==='Programada');const sinPI=futuro.filter(g=>!g.pi).length;const nConf=Object.keys(lkgConf(h)).length;
- return head('Grúa e izajes',`Reserva del camión grúa y demás equipos por día y hora. Avisa cruces de horario del mismo equipo y los izajes sin plan de izaje aprobado.`)+lkTabs()+
- `<div class="kpis" style="--n:3">${kp('Reservas por venir',futuro.length,'')}${kp('Sin plan de izaje',sinPI,'Exígelo antes del izaje',sinPI?'al':'')}${kp('Reservas con cruce',nConf,'Mismo equipo a la misma hora',nConf?'bd':'')}</div>
+ return head('Grúa e izajes',`Reserva del camión grúa y demás equipos por día y hora.`)+lkHelp('grua')+
+ `<div class="lhsum">${[[futuro.length,'reservas por venir','grua',''],[sinPI,'sin '+'plan de izaje','restr',sinPI?'warn':''],[nConf,'con cruce de horario','restr',nConf?'bad':'']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>
  <div class="chips">${[...new Set([...days,...extra,dsel])].sort().map(d=>{const n=S.lkg.filter(g=>g.fecha===d&&g.e!=='Cancelada').length;return`<button class="chip${d===dsel?' on':''}" data-act="lkD" data-v="${d}" type="button">${d===h?'Hoy':d===addD(h,1)?'Mañana':fds(d)}${n?' · '+n:''}</button>`}).join('')}</div>
- <div class="card"><h3>${cap(fdw(dsel))}</h3>${L.length?`<div class="gday"><div class="gh"><span></span><div class="gax">${[6,8,10,12,14,16,18].map(x=>`<span style="left:${pos(x*60)}%">${x}:00</span>`).join('')}</div></div>${eqs.map(eq=>`<div class="gtr"><span title="${esc(eq)}">${esc(eq)}</span><div class="gtk">${L.filter(g=>(g.eq||'Equipo')===eq).map(g=>{const a=hm(g.hi),b=hm(g.hf);if(a==null||b==null)return'';return`<i class="b${conf[g.id]&&g.e!=='Cancelada'?' x':g.e==='Ejecutada'?' ok':g.e==='Cancelada'?' no':''}" style="left:${pos(a)}%;width:${Math.max(1.5,pos(b)-pos(a))}%" title="${esc(g.hi+'–'+g.hf+' '+(g.act||''))}">${esc(g.act||g.hi)}</i>`}).join('')}</div></div>`).join('')}</div>
- <div style="margin-top:10px">${L.map(g=>`<div class="lhgi"><div class="hr">${esc(g.hi||'—')}<small>a ${esc(g.hf||'—')}</small></div><div><b>${esc(g.act||'Izaje')}</b><div class="note">${esc(g.eq||'Equipo')}${g.ub?' · '+esc(g.ub):''}${g.resp?' · '+esc(g.resp):''}${g.o?' · '+esc(g.o):''}</div><div class="row" style="margin-top:4px">${conf[g.id]&&g.e!=='Cancelada'?`<span class="tag bad">Cruce con ${conf[g.id].map(x=>esc(x.hi+'–'+x.hf)).join(', ')}</span>`:''}<label class="ck" style="min-height:36px"><input type="checkbox" data-edit="lkg|${g.id}|pi|chk" ${g.pi?'checked':''}> Plan de izaje aprobado</label><label class="ck" style="min-height:36px"><input type="checkbox" data-edit="lkg|${g.id}|cert|chk" ${g.cert?'checked':''}> Operador y rigger certificados</label></div></div><div class="ctl"><div class="seg">${['Programada','Ejecutada','Cancelada'].map(e=>`<button type="button" class="${g.e===e?'on'+(e==='Cancelada'?' no':''):''}" data-act="setE" data-c="lkg" data-id="${g.id}" data-v="${e}">${e}</button>`).join('')}</div><button class="btn sm dg" data-act="del" data-c="lkg" data-id="${g.id}" type="button">Eliminar</button></div></div>`).join('')}</div>`:'<div class="empty">Sin reservas para este día.</div>'}</div>
- <details class="box sec" ${S.lkg.length&&!UI.lkGO?'':'open'}><summary>Reservar grúa o equipo</summary><div><form class="frm" data-frm="fLkg">${lkF('Fecha','fecha',dsel,'date','required')}${lkF('Desde','hi','08:00','time','required')}${lkF('Hasta','hf','12:00','time','required')}<label class="f"><span>Equipo</span><input name="eq" list="lhEq" value="Camión grúa" required></label><label class="f"><span>Actividad</span><input name="act" list="lhAct" placeholder="Ej.: montaje de columnas metálicas"></label>${lkF('Frente','ub','')}<label class="f"><span>Operador o responsable</span><input name="resp" list="lhResp"></label>${lkF('Nota','o','')}<label class="ck"><input type="checkbox" name="pi"> Plan de izaje aprobado</label><label class="ck"><input type="checkbox" name="cert"> Operador y rigger certificados</label><div class="frm-act"><button class="btn pri" type="submit">Reservar</button></div></form></div></details>`}
+ <div class="card"><h3>${cap(fdw(dsel))}</h3>${L.length?`<div class="gday"><div class="gh"><span></span><div class="gax">${[6,8,10,12,14,16,18].map(x=>`<span style="left:${pos(x*60)}%">${x}:00</span>`).join('')}</div></div>${eqs.map(eq=>`<div class="gtr"><span title="${esc(eq)}">${esc(eq)}</span><div class="gtk">${L.filter(g=>(g.eq||'Equipo')===eq).map(g=>{const a=hm(g.hi),b=hm(g.hf);if(a==null||b==null)return'';return`<i class="b${conf[g.id]&&g.e!=='Cancelada'?' x':g.e==='Ejecutada'?' ok':g.e==='Cancelada'?' no':''}" style="left:${pos(a)}%;width:${Math.max(1.5,pos(b)-pos(a))}%" title="${esc(g.hi+'–'+g.hf+' '+(g.act||''))}">${esc(g.act||g.hi)}</i>`}).join('')}${showNow?`<s class="gn" style="left:${pos(nowM)}%"></s>`:''}</div></div>`).join('')}</div>${showNow?'<p class="note" style="margin-top:4px">Línea roja: la hora actual.</p>':''}
+ <div style="margin-top:10px">${L.map(g=>`<div class="lhgi"><div class="hr">${esc(g.hi||'—')}<small>a ${esc(g.hf||'—')}</small></div><div><b>${esc(g.act||'Izaje')}</b><div class="note">${esc(g.eq||'Equipo')}${g.ub?' · '+esc(g.ub):''}${g.resp?' · '+esc(g.resp):''}${g.o?' · '+esc(g.o):''}</div><div class="row" style="margin-top:4px">${conf[g.id]&&g.e!=='Cancelada'?`<span class="tag bad">Cruce con ${conf[g.id].map(x=>esc(x.hi+'–'+x.hf)).join(', ')}</span>`:''}<label class="ck" style="min-height:36px"><input type="checkbox" data-edit="lkg|${g.id}|pi|chk" ${g.pi?'checked':''}> ${lkTerm('izaje','Plan de izaje')} aprobado</label><label class="ck" style="min-height:36px"><input type="checkbox" data-edit="lkg|${g.id}|cert|chk" ${g.cert?'checked':''}> Operador y rigger certificados</label></div></div><div class="ctl"><div class="seg">${['Programada','Ejecutada','Cancelada'].map(e=>`<button type="button" class="${g.e===e?'on'+(e==='Cancelada'?' no':''):''}" data-act="setE" data-c="lkg" data-id="${g.id}" data-v="${e}">${e}</button>`).join('')}</div><button class="btn sm dg" data-act="del" data-c="lkg" data-id="${g.id}" type="button">Eliminar</button></div></div>`).join('')}</div>`:lkEmpty('grua','Sin reservas para este día','Reserva el equipo abajo con fecha y horario.')}</div>
+ <details class="box sec" ${S.lkg.length&&!UI.lkGO?'':'open'}><summary>${ic('next')} Reservar grúa o equipo</summary><div><form class="frm" data-frm="fLkg">${lkF('Fecha','fecha',dsel,'date','required')}${lkF('Desde','hi','08:00','time','required')}${lkF('Hasta','hf','12:00','time','required')}<label class="f"><span>Equipo</span><input name="eq" list="lhEq" value="Camión grúa" required></label><label class="f"><span>Actividad</span><input name="act" list="lhAct" placeholder="Ej.: montaje de columnas metálicas"></label>${lkF('Frente','ub','')}<label class="f"><span>Operador o responsable</span><input name="resp" list="lhResp"></label>${lkF('Nota','o','')}<label class="ck"><input type="checkbox" name="pi"> Plan de izaje aprobado</label><label class="ck"><input type="checkbox" name="cert"> Operador y rigger certificados</label><div class="frm-act"><button class="btn pri" type="submit">Reservar</button></div></form></div></details>`}
+
+/* ---------- pestaña Guía ---------- */
+function lkVGuia(){const o=S.obra,W=lkWin();
+ const win=S.lka.filter(a=>lkInWin(a,W));let rP=0,rV=0;S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(!r.ok){rP++;if(lkRV(r))rV++}})});
+ const ready=win.filter(a=>!lkDone(a)&&!lkPend(a).length).length;const pc0=lkPPC(W.ws),pw=lkPPC(addD(W.ws,-7));
+ const flow=[
+ ['plazo','Cronograma general','El Gantt de toda la obra. De él salen las actividades de las próximas semanas.',o.inicio?`Inicio del plazo: ${fd(o.inicio)}`:'Falta la fecha de inicio','plan'],
+ ['lookahead','Lookahead de 3 a 6 semanas','Mira con anticipación lo que viene y qué necesita cada actividad.',lkN(win.length,'actividad','actividades')+' en la ventana','plan'],
+ ['restr','Liberar restricciones','Material, planos, equipos, permisos y trabajos previos resueltos antes de empezar.',`${rP} por liberar${rV?' · '+rV+' vencidas':''} · ${ready} listas`,'restr'],
+ ['acuerdo','Plan de la semana','En la reunión del lunes se comprometen solo las actividades listas y se anotan los acuerdos.',`${pc0.n} comprometidas esta semana`,'semana'],
+ ['ppc','Medir y aprender','Al cierre se marca lo cumplido. El PPC y las causas dicen qué corregir.',pw.ppc!=null?'PPC de la semana pasada: '+pc(pw.ppc,0):'Aún sin semanas evaluadas','semana']];
+ const rutina=[['Lunes','Reunión de coordinación con el residente: revisa el lookahead, libera restricciones, compromete la semana y anota los acuerdos.'],['Todos los días','Al terminar la jornada marca el avance de las actividades y envía el resumen por WhatsApp.'],['Miércoles','Revisa las restricciones de la próxima semana y avisa a cada responsable.'],['Viernes o sábado','Evalúa la semana: marca cumplidas y no cumplidas con su causa, y mira el PPC.']];
+ return head('Cómo usar el lookahead','El método del último planificador (Last Planner) en cinco pasos, con los datos de tu obra.')+
+ `<ol class="lhflow">${flow.map(([i,t,d,s,v],k)=>`<li><span class="fn">${k+1}</span><span class="fi">${ic(i)}</span><b>${t}</b><p>${d}</p><span class="fs">${s}</span><button class="btn sm ib" data-act="lkTab" data-v="${v}" type="button">Ir${ic('ir')}</button></li>`).join('')}</ol>
+ <div class="grid2e sec"><div class="card"><h3>${ic('plazo')} Rutina de la semana</h3><ul class="lhrut">${rutina.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join('')}</ul></div>
+ <div class="card tint"><h3>${ic('bulb')} Ejemplo con tu obra</h3><p>«Montaje de la estructura metálica» necesita cuatro cosas antes de empezar:</p><ul class="lhex"><li>${ic('check')}Perfiles con certificado de calidad en obra</li><li>${ic('check')}Pernos de anclaje y nivel de bases verificados</li><li>${ic('check')}Camión grúa reservado</li><li>${ic('check')}Plan de izaje aprobado</li></ul><p>Cuando las cuatro están liberadas, la actividad queda <span class="tag ok">Lista</span> y puede entrar al plan de la semana. Si se compromete con pendientes, lo más probable es que no se cumpla y baje el PPC.</p></div></div>
+ <h2>Qué significa cada etiqueta</h2><div class="lhtags card">${[['ok','Lista','Sin restricciones pendientes: se puede ejecutar.'],['warn','2 restricciones','Le falta algo para empezar.'],['st','En curso','Ya empezó y va según sus fechas.'],['warn','Retrasada','Lleva menos avance del que debía tener hoy.'],['bad','Atrasada 4 d','Pasó su fecha de fin sin terminar.'],['ok','Terminada','Avance de 100 %.'],['acc','Crítica','Si se atrasa, atrasa el fin de la obra.']].map(([c,t,d])=>`<div><span class="tag ${c}">${t}</span><span>${d}</span></div>`).join('')}</div>
+ <h2>Glosario</h2><dl class="lhgl">${Object.values(LKG).map(([t,d,e])=>`<div class="card"><dt>${esc(t)}</dt><dd>${esc(d)}</dd><dd class="lhej"><b>Ejemplo:</b> ${esc(e)}</dd></div>`).join('')}</dl>
+ ${PREF.lkOnbHide?'<p style="margin-top:14px"><button class="lnkb" data-act="lkOnbShow" type="button">Volver a mostrar «Primeros pasos» en Hoy</button></p>':''}`}
 
 /* ---------- acciones ---------- */
-function lkFromGantt(){const o=S.obra;if(!o.inicio){toast('Primero registra la fecha de inicio del plazo en Expediente');return}
+function lkFromGantt(){const o=S.obra;if(!o.inicio){toast('Primero escribe la fecha de inicio del plazo');return}
  const W=lkWin(),ld=lastData(calcAll());let nu=0,up=0;
  for(const g of S.gantt){if(num(g.d)>=120)continue;const s=addD(o.inicio,num(g.i)-1),e=addD(o.inicio,num(g.i)+num(g.d)-2);const re=ld?Math.round(gReal(g,ld.acum)*100):0;let a=S.lka.find(x=>x.gid===g.id);
   if(a){if(re>num(a.av)){a.av=re;if(re>=100&&!a.ff)a.ff=hoy();up++}continue}
@@ -1653,7 +2083,7 @@ function lkFromGantt(){const o=S.obra;if(!o.inicio){toast('Primero registra la f
   a={id:uid(),gid:g.id,t:g.t,esp:LKE[esp]?esp:'02',c:g.p[0]||'',ub:'',resp:'Contratista',ini:s,fin:e,fin0:e,q:'',u:'',av:re,ff:re>=100?hoy():'',o:'Del Gantt referencial',cr:!!g.c,r:[],w:{}};if(s>hoy())a.r=lkTplFor(a);S.lka.push(a);nu++}
  if(!nu&&!up){toast('No hay actividades nuevas del Gantt en estas '+W.n+' semanas');return}
  touch();rr();toast(`${lkN(nu,'actividad traída','actividades traídas')} del Gantt${up?', '+up+' con avance actualizado':''}`)}
-function lkHitG(){const o=S.obra;if(!o.inicio){toast('Primero registra la fecha de inicio del plazo en Expediente');return}let n=0;
+function lkHitG(){const o=S.obra;if(!o.inicio){toast('Primero escribe la fecha de inicio del plazo');return}let n=0;
  for(const g of S.gantt){if(!g.c||num(g.d)>=120)continue;const e=addD(o.inicio,num(g.i)+num(g.d)-2);if(S.lkh.some(h=>h.gid===g.id))continue;S.lkh.push({id:uid(),gid:g.id,t:'Fin de '+g.t.charAt(0).toLowerCase()+g.t.slice(1),f:e,fr:''});n++}
  if(!n){toast('Los hitos del Gantt ya están en la lista');return}touch();rr();toast(lkN(n,'hito agregado','hitos agregados'))}
 function lkSubmit(id,d){
@@ -1662,10 +2092,11 @@ function lkSubmit(id,d){
  if(id==='fLkr'){const a=S.lka.find(x=>x.id===d.aid);if(!a||!d.d){toast('Escribe la restricción');return false}a.r=a.r||[];a.r.push({id:uid(),t:d.t||'Otro',d:d.d,resp:d.resp||'',f:d.f||'',ok:false,fl:''});UI.lkOpen=a.id;toast('Restricción agregada');return}
  if(id==='fLkh'){if(!d.t||!d.f){toast('Escribe el hito y su fecha');return false}S.lkh.push({id:uid(),t:d.t,f:d.f,fr:''});UI.lkHO=true;toast('Hito agregado');return}
  if(id==='fLkc'){if(!d.t){toast('Escribe el acuerdo');return false}S.lkc.push({id:uid(),fecha:d.fecha||hoy(),t:d.t,resp:d.resp||'',fc:d.fc||'',e:'Pendiente'});UI.lkAd=d.fecha;UI.lkAcO=true;toast('Acuerdo registrado');return}
+ if(id==='fLkct'){const t=lkTel(d.tel);if(!d.n||t.length<9){toast('Escribe el nombre y un celular válido');return false}lkContacts().push({id:uid(),n:d.n,tel:t});UI.lkCfgO=true;toast('Contacto guardado');return}
  if(id==='fLkg'){const a=hm(d.hi),b=hm(d.hf);if(a==null||b==null||b<=a){toast('La hora de fin debe ser después de la de inicio');return false}const g={id:uid(),fecha:d.fecha||hoy(),hi:d.hi,hf:d.hf,eq:d.eq||'Camión grúa',act:d.act||'',ub:d.ub||'',resp:d.resp||'',o:d.o||'',pi:!!d.pi,cert:!!d.cert,e:'Programada'};S.lkg.push(g);UI.lkD=g.fecha;UI.lkGO=true;const c=lkgConf()[g.id];toast(c?'Reservado, pero se cruza con '+c.map(x=>x.hi+'–'+x.hf).join(', '):'Reserva registrada');return}}
 const lkAct=b=>S.lka.find(x=>x.id===b.dataset.id);
 Object.assign(ACT,{
- lkTab:b=>{UI.lk=b.dataset.v;UI.lkAcO=UI.lkGO=UI.lkHO=false;rr()},
+ lkTab:b=>{UI.lk=b.dataset.v;UI.lkAcO=UI.lkGO=UI.lkHO=false;rr();window.scrollTo(0,0)},
  lkGo:b=>{if(b.dataset.h){if(b.dataset.cal)UI.cal=b.dataset.cal;location.hash='#'+b.dataset.h;return}const[v,e]=(b.dataset.v||'hoy').split('|');UI.lk=v;if(e)UI.lkEsp=e;rr();window.scrollTo(0,0)},
  lkSem:b=>{S.lkcfg.sem=+b.dataset.v;touch();rr()},
  lkEsp:b=>{UI.lkEsp=b.dataset.v;rr()},
@@ -1688,20 +2119,34 @@ Object.assign(ACT,{
  lkAcuAsi:async b=>{const d=b.dataset.v;const xs=S.lkc.filter(c=>(c.fecha||'')===d&&c.e!=='Anulado'&&!c.asi);if(!xs.length)return;const nx=S.asientos.reduce((a,x)=>Math.max(a,num(x.n)),0)+1;
   if(!(await ask(`Se anotará el asiento N° ${nx} con ${lkN(xs.length,'acuerdo','acuerdos')} de la reunión del ${fd(d)}. ¿Continuar?`,'Anotar')))return;
   S.asientos.push({id:uid(),n:nx,fecha:hoy(),autor:'Supervisor',tipo:'Ocurrencia',texto:`Acuerdos de la reunión de coordinación del ${fd(d)} entre la supervisión y el contratista:\n`+xs.map((c,i)=>`${i+1}. ${c.t} Responsable: ${c.resp||'—'}${c.fc?'. Plazo: '+fd(c.fc):''}.`).join('\n'),e:''});xs.forEach(c=>c.asi=nx);touch();rr();toast('Acuerdos anotados en el asiento N° '+nx)},
- lkSpeak:()=>lkSpeak(),
+ lkSpeak:()=>{if(SP.on)spStop();else spStart(lkResumen(true))},
+ lkSpPause:()=>spPause(),lkSpStop:()=>spStop(),lkSpMove:b=>spMove(+b.dataset.v),
+ lkSpTest:()=>spStart('Hola. Así sonará el resumen de obra con esta voz y esta velocidad.',true),
+ lkShare:()=>lkShareTxt(lkResumen(false)),
  lkCopy:()=>copyTxt(lkResumen(false)),
+ lkCtDel:b=>{S.lkcfg.ct=lkContacts().filter(c=>c.id!==b.dataset.id);UI.lkCfgO=true;touch();rr()},
+ lkTerm:b=>{const x=LKG[b.dataset.k];if(!x)return;$('#shb').innerHTML=`<div class="shh"><b>${esc(x[0])}</b><button class="xb" data-act="moreClose" type="button" aria-label="Cerrar">${ic('x')}</button></div><p class="lhdef">${esc(x[1])}</p><p class="lhej"><b>Ejemplo:</b> ${esc(x[2])}</p><button class="btn pri" data-act="moreClose" type="button" style="width:100%;margin-top:8px">Entendido</button>`;$('#sheet').classList.add('on')},
+ lkHelpHide:b=>{PREF.lkHelpH=Object.assign({},PREF.lkHelpH,{[b.dataset.k]:1});savePref();UI.lkHelpT=UI.lkHelpT||{};UI.lkHelpT[b.dataset.k]=false;rr()},
+ lkOnbHide:()=>{PREF.lkOnbHide=1;savePref();rr();toast('Puedes volver a verlos en la pestaña Guía')},
+ lkOnbShow:()=>{delete PREF.lkOnbHide;savePref();UI.lk='hoy';rr();window.scrollTo(0,0)},
  lkDoc:()=>saveFile(`Lookahead_Huanchos_${hoy()}.html`,lkDocHTML(),'text/html'),
  lkXls:()=>exportBook('Lookahead_Huanchos_'+hoy(),lkSheets())});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.lkr){const[aid,rid,k,ty]=t.dataset.lkr.split('|');const a=S.lka.find(x=>x.id===aid);const r=a&&(a.r||[]).find(x=>x.id===rid);if(!r)return;if(ty==='chk'){r.ok=t.checked;r.fl=t.checked?hoy():''}else r[k]=t.value;touch();rrSoon();return}
  if(t.dataset.lkw){const[aid,w,k]=t.dataset.lkw.split('|');const a=S.lka.find(x=>x.id===aid);if(!a)return;a.w=a.w||{};const x=a.w[w]=a.w[w]||{};x[k]=t.value.trim();if(!x[k])delete x[k];if(!x.e&&!x.c&&!x.m)delete a.w[w];touch();rrSoon();return}
  if(t.id==='lhHide'){UI.lkHide=t.checked;rr();return}
- if(t.id==='lhWa'){S.lkcfg.wa=t.value.trim();touch();rrSoon();return}
+ if(t.dataset.lkinc){S.lkcfg.inc=Object.assign({},S.lkcfg.inc,{[t.dataset.lkinc]:t.checked});UI.lkCfgO=true;touch();rrSoon();return}
+ if(t.id==='lhVoice'){PREF.lkVoice=t.value;savePref();return}
+ if(t.id==='lhRate'){PREF.lkRate=+t.value;savePref();return}
  if(t.dataset.edit&&t.dataset.edit.startsWith('lka|')){const[,id,k]=t.dataset.edit.split('|');const a=S.lka.find(x=>x.id===id);if(!a)return;
   if(k==='av'){const v=Math.max(0,Math.min(100,num(a.av)));a.av=v;if(v>=100&&!a.ff)a.ff=hoy();if(v<100)a.ff=''}
   if(k==='ff'&&a.ff&&num(a.av)<100)a.av=100;
   if((k==='ini'||k==='fin')&&a.ini&&a.fin&&a.fin<a.ini){a.fin=a.ini;toast('El fin no puede ser antes del inicio')}
   if(k==='c'&&a.c&&LKE[a.c.slice(0,2)])a.esp=a.c.slice(0,2);if(!a.fin0&&a.fin)a.fin0=a.fin}});
+
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='lhRate'){const v=$('#lhRateV');if(v)v.textContent=(+t.value).toFixed(1)+'×'}});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||d.tagName!=='DETAILS')return;if(d.id==='lhCfg')UI.lkCfgO=d.open;if(d.dataset&&d.dataset.help){UI.lkHelpT=UI.lkHelpT||{};UI.lkHelpT[d.dataset.help]=d.open}},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a.wa,a.lhctb')){PREF.lkSent=hoy();savePref()}});
 
 /* ---------- alertas para Inicio ---------- */
 function lkAlerts(L){const h=hoy();const late=S.lka.filter(a=>lkLate(a));if(late.length)L.push(['bad',`${lkN(late.length,'actividad del lookahead atrasada','actividades del lookahead atrasadas')}: ${late.slice(0,2).map(a=>a.t).join('; ')}${late.length>2?'…':''}`,'lookahead']);
@@ -1740,6 +2185,15 @@ function lkDocHTML(){const W=lkWin(),o=S.obra,h=hoy();const days=[...Array(W.day
 
 Object.assign(SECN,{lka:'Lookahead',lkh:'Hitos',lkc:'Acuerdos',lkg:'Grúa',lkcfg:'Lookahead'});
 Object.assign(ICP,{
+ play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+ prev:'<path d="M6.5 5.5v13M18 5.5 9.5 12l8.5 6.5z"/>',
+ next2:'<path d="M17.5 5.5v13M6 5.5l8.5 6.5L6 18.5z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',
+ share:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
+ user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.3-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ guia:'<path d="M3.5 5.5A1.5 1.5 0 0 1 5 4h4.5A2.5 2.5 0 0 1 12 6.5V20a2 2 0 0 0-2-2H3.5zM20.5 5.5A1.5 1.5 0 0 0 19 4h-4.5A2.5 2.5 0 0 0 12 6.5V20a2 2 0 0 1 2-2h6.5z"/>',
  lookahead:'<circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15h4M3.2 14.2 5.4 7.4A2 2 0 0 1 7.3 6h1.4a1.3 1.3 0 0 1 1.3 1.3V12M20.8 14.2 18.6 7.4A2 2 0 0 0 16.7 6h-1.4A1.3 1.3 0 0 0 14 7.3V12"/>',
  voz:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
  stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',

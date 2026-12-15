@@ -1,6 +1,13 @@
-# Supervisión ZUMA · v3.1 Experto
+# Supervisión ZUMA · v3.2 Experto
 
 App de supervisión de obra de ZUMA Ingenieros para el proyecto «Creación del servicio de práctica deportiva y/o recreativa en complejo deportivo de centro poblado Huanchos» (CUI 2721153, Municipalidad Distrital de Paucarbamba). Se instala en el celular y en la tablet y funciona sin internet.
+
+## Novedades de la v3.2
+
+- **Lookahead rediseñado y más didáctico:** pestañas fijas con avisos, portada del día con avance «debía llevar / lleva», tarjetas con mini gráficos, línea de tiempo con días, domingos y hoy, guía paso a paso del método Last Planner, ayudas en cada pestaña, glosario y «Primeros pasos».
+- **WhatsApp:** contactos guardados con botón directo y «Compartir en un grupo» (menú del teléfono); se elige qué secciones lleva el resumen.
+- **Voz:** selector de voz en español, velocidad, reproductor con pausa, frase anterior y siguiente; instrucciones si el teléfono no tiene voz en español.
+- La fecha de inicio del plazo se escribe dentro del lookahead.
 
 ## Novedades de la v3.1
 
