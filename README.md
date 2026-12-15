@@ -1,6 +1,12 @@
-# Supervisión ZUMA · v3.0 Experto
+# Supervisión ZUMA · v3.1 Experto
 
 App de supervisión de obra de ZUMA Ingenieros para el proyecto «Creación del servicio de práctica deportiva y/o recreativa en complejo deportivo de centro poblado Huanchos» (CUI 2721153, Municipalidad Distrital de Paucarbamba). Se instala en el celular y en la tablet y funciona sin internet.
+
+## Novedades de la v3.1
+
+- **Módulo Lookahead** (planificación a corto plazo, Last Planner): tablero del día, programación de 3 a 6 semanas por especialidad, análisis de restricciones, plan semanal con PPC y causas de no cumplimiento, avance real frente a lo programado con actividades atrasadas e hitos, acuerdos de reuniones (pasan al cuaderno con un toque) y reserva de grúa e izajes con aviso de cruces y de plan de izaje.
+- **Resumen diario** que se escucha en voz alta y se envía por WhatsApp.
+- Las actividades se traen del Gantt con sus restricciones típicas y el avance valorizado; formato imprimible del lookahead y hojas nuevas en el libro Excel.
 
 ## Novedades de la v3.0
 
@@ -15,11 +21,12 @@ App de supervisión de obra de ZUMA Ingenieros para el proyecto «Creación del 
 1. **Valorizaciones:** metrados del mes con sustento, gastos generales, utilidad, reajuste con índices INEI, amortización de adelantos, IGV y neto a pagar.
 2. **Cuaderno de obra:** asientos con fotos y plantillas, consultas con plazo de respuesta y cuaderno descargable.
 3. **Plazo:** Gantt, curva S, atraso, ampliaciones, penalidad por mora.
-4. **Calidad:** concreto (criterio E.060), compactación, materiales, protocolos.
-5. **Adicionales y deductivos.**
-6. **Seguridad, salud y medio ambiente.**
-7. **Informe mensual** automático.
-8. **Recepción y liquidación.**
+4. **Lookahead:** programación a 3–6 semanas, restricciones, PPC semanal, hitos, acuerdos, grúa e izajes y resumen diario por WhatsApp y voz.
+5. **Calidad:** concreto (criterio E.060), compactación, materiales, protocolos.
+6. **Adicionales y deductivos.**
+7. **Seguridad, salud y medio ambiente.**
+8. **Informe mensual** automático.
+9. **Recepción y liquidación.**
 
 ## Datos
 
