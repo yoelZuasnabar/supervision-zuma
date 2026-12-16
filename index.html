@@ -925,6 +925,94 @@ button.zc.busy:not(.on){opacity:.6}
 .zmg2 .n{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;font-size:12.5px;padding-left:17px;position:relative}
 .zmg2 .n i{position:absolute;left:0;top:50%;margin-top:-5px}
 .zmg2 .n{max-height:2.5em;overflow:hidden}
+/* ===== v4.0: color por módulo y didáctica en toda la app ===== */
+:root{--mc:#2f6f99}
+.tabs a.on{border-bottom-color:color-mix(in srgb,var(--mc) 70%,#fff)}
+.modey{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 12px 5px 5px;border-radius:99px;background:color-mix(in srgb,var(--mc) 13%,var(--bg));color:color-mix(in srgb,var(--mc) 78%,var(--ink));font-size:13px;font-weight:700;letter-spacing:.02em;max-width:100%}
+.modey .ic{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--mc);color:#fff;flex:none}
+.modey em{font-style:normal;font-weight:500;color:var(--mut);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modey em::before{content:"·";margin:0 6px 0 2px}
+body:not([data-mod=lookahead]) .head h1{position:relative}
+/* tarjetas de cifras a colores */
+.kpis .kpi{--kc:var(--mc);border-top:4px solid var(--kc);background:linear-gradient(180deg,color-mix(in srgb,var(--kc) 10%,var(--bg)) 0,var(--bg) 78%)}
+.kpis .kpi:nth-child(6n+1){--kc:#2f7fd1}.kpis .kpi:nth-child(6n+2){--kc:#1f9d6a}.kpis .kpi:nth-child(6n+3){--kc:#e8892b}.kpis .kpi:nth-child(6n+4){--kc:#7b5cd6}.kpis .kpi:nth-child(6n+5){--kc:#1595a8}.kpis .kpi:nth-child(6n+6){--kc:#c9408f}
+.kpis .kpi b{color:color-mix(in srgb,var(--kc) 58%,var(--ink))}
+.kpis .kpi.bd{--kc:var(--bad)}.kpis .kpi.al{--kc:var(--warn)}
+.term{display:inline;text-align:left}
+.term::after{background:color-mix(in srgb,var(--mc) 16%,var(--bg));color:color-mix(in srgb,var(--mc) 75%,var(--ink))}
+/* encabezados, tablas y chips con el color del módulo */
+main h2::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--mc);margin-right:10px;vertical-align:1px}
+body:not([data-mod=lookahead]) .card>h3:first-child::before{content:"";display:inline-block;width:5px;height:17px;border-radius:3px;background:var(--mc);margin-right:9px;vertical-align:-3px}
+body:not([data-mod=lookahead]) .chip.on{background:var(--mc);border-color:var(--mc);color:#fff}
+body:not([data-mod=lookahead]) .btn.pri{background:color-mix(in srgb,var(--mc) 74%,#0b1520);border-color:color-mix(in srgb,var(--mc) 74%,#0b1520);color:#fff}
+body:not([data-mod=lookahead]) .seg button.on{background:color-mix(in srgb,var(--mc) 74%,#0b1520);border-color:color-mix(in srgb,var(--mc) 74%,#0b1520);color:#fff}
+thead th{background:color-mix(in srgb,var(--mc) 11%,var(--panel));color:color-mix(in srgb,var(--mc) 62%,var(--ink));border-bottom-color:color-mix(in srgb,var(--mc) 40%,var(--line))}
+tr.t1 td,tr.t1 td:first-child{background:color-mix(in srgb,var(--mc) 16%,var(--bg))}
+tr.tt td,tr.tt td:first-child{background:color-mix(in srgb,var(--mc) 7%,var(--panel))}
+tbody tr:not(.t1):not(.tt):hover td{background:color-mix(in srgb,var(--mc) 5%,var(--bg))}
+.empty{border:1.5px dashed color-mix(in srgb,var(--mc) 40%,var(--line));background:color-mix(in srgb,var(--mc) 4%,var(--bg));border-radius:var(--rad)}
+input[type=file]{font-size:14px}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:10px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--bg));color:var(--ink);cursor:pointer}
+/* qué atender a colores */
+.alerts li{grid-template-columns:28px minmax(0,1fr);align-items:center;padding:10px 12px;margin:0 0 8px;border:0;border-radius:12px;background:color-mix(in srgb,var(--steel) 9%,var(--bg));border-left:4px solid var(--steel)}
+.alerts li::before{content:"i";width:24px;height:24px;margin:0;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Sora,sans-serif;color:#fff;background:var(--steel)}
+.alerts li.bad{background:var(--badbg);border-left-color:var(--bad)}
+.alerts li.bad::before{content:"!";background:var(--bad)}
+.alerts li.warn{background:color-mix(in srgb,var(--acc) 12%,var(--bg));border-left-color:var(--acc)}
+.alerts li.warn::before{content:"!";background:var(--acc)}
+.alerts li:last-child{border-bottom:0}
+.alerts a{text-decoration:none;font-weight:500}
+.alerts a:hover{text-decoration:underline}
+/* barras por especialidad a colores */
+.bar[style*="--bc"] .tr i{background:var(--bc)!important}
+.bar[style*="--bc"] .tr em{background:color-mix(in srgb,var(--bc) 70%,#000)!important}
+/* accesos rápidos, menú y barra inferior con el color de cada módulo */
+.qa button{border-left:4px solid var(--qc,var(--steel))}
+.qa .ic{color:var(--qc,var(--steel));background:color-mix(in srgb,var(--qc,var(--steel)) 14%,var(--bg));padding:6px;border-radius:10px;width:34px;height:34px;box-sizing:border-box;flex:none}
+.qa button:hover{border-color:var(--qc);border-left-width:4px}
+.shg a{background:color-mix(in srgb,var(--qc) 9%,var(--panel))}
+.shg a .ic{color:#fff;background:var(--qc);padding:9px;border-radius:13px;width:42px;height:42px;box-sizing:border-box}
+.shg a.on{background:color-mix(in srgb,var(--qc) 18%,var(--bg));color:var(--ink);outline:2px solid var(--qc)}
+.bnav a .ic{color:var(--qc)}
+.bnav a.on{color:var(--qc)}
+.bnav a.on .ic{background:color-mix(in srgb,var(--qc) 16%,var(--bg))}
+/* portada de Inicio */
+.ohero{margin-bottom:16px}
+.ohero h1{font-size:clamp(26px,3.4vw,36px)}
+a.lhchip{text-decoration:none}
+a.btn.lhw{text-decoration:none;display:inline-flex}
+/* valorizaciones: títulos con su avance */
+.vtit{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 12px;scrollbar-width:thin}
+.vtc{flex:none;display:grid;gap:5px;min-width:150px;max-width:210px;text-align:left;font:inherit;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);border-left:5px solid var(--bc);background:var(--bg);cursor:pointer;box-shadow:var(--sh);color:var(--ink)}
+.vtc span{font-size:13.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtc .vtb{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--bc) 16%,var(--panel2));overflow:hidden}
+.vtc .vtb em{display:block;height:100%;width:0;border-radius:99px;background:var(--bc)}
+.vtc small{font-size:12px;color:var(--mut)}
+.vtc.on{background:color-mix(in srgb,var(--bc) 14%,var(--bg));border-color:var(--bc);box-shadow:0 0 0 2px color-mix(in srgb,var(--bc) 30%,transparent)}
+/* guía de la app */
+.grut{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
+.grut li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:var(--rad);background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh)}
+.grut .gn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 Sora,sans-serif;color:#fff;background:linear-gradient(135deg,var(--mc),color-mix(in srgb,var(--mc) 60%,#e8892b))}
+.grut b{font:600 16px/1.3 Sora,sans-serif}
+.grut p{margin:2px 0 8px;color:var(--mut)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 12px 4px 5px;border-radius:99px;background:color-mix(in srgb,var(--qc) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--qc) 40%,transparent);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.gchip .ic{width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--qc);color:#fff}
+.gmods{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gmod{display:grid;gap:6px;align-content:start;padding:16px;border-radius:var(--rad);text-decoration:none;color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--qc) 16%,var(--bg)) 0,var(--bg) 70%);border:1px solid var(--line);border-bottom:4px solid var(--qc);box-shadow:var(--sh)}
+.gmod:hover{border-color:var(--qc)}
+.gmod .gi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--qc);color:#fff;margin-bottom:4px}
+.gmod .gi .ic{width:26px;height:26px}
+.gmod b{font:600 16px/1.3 Sora,sans-serif}
+.gmod>span:last-child{font-size:13.5px;color:var(--mut);line-height:1.4}
+#ggl>div[hidden]{display:none}
+@media(max-width:700px){.modey em{display:none}.gmods{grid-template-columns:repeat(2,minmax(0,1fr))}.gmod{padding:12px}.vtc{min-width:132px}}
+body .lhnew .btn.pri{background:#fff;color:#1b2630;border-color:#fff}
+.v4new{background:linear-gradient(120deg,#2f6f99 0%,#7b5cd6 30%,#c9408f 55%,#e8892b 80%,#1f9d6a 100%)}
+.v4g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:rgba(255,255,255,.95);border-radius:14px;padding:12px}
+.v4g span{display:grid;justify-items:center;gap:5px;text-align:center}
+.v4g .ic{width:40px;height:40px;padding:8px;box-sizing:border-box;border-radius:12px;background:var(--qc);color:#fff}
+.v4g small{font-size:11.5px;line-height:1.2;color:#1b2630;font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -933,7 +1021,7 @@ button.zc.busy:not(.on){opacity:.6}
   <div class="brand">
    <svg class="iso" viewBox="0 0 200 200" role="img" aria-label="ZUMA Ingenieros"><polygon points="66,30 176,30 176,64 24,64" fill="#FFFFFF"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="#E3A72F"/><polygon points="24,136 176,136 134,170 24,170" fill="#FFFFFF"/></svg>
    <div class="wm" aria-hidden="true"><b>ZUMA</b><i>INGENIEROS</i></div>
-   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.4 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
+   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v4.0 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
    <button class="hb" id="hlock" data-act="lockNow" type="button" aria-label="Bloquear la app" title="Bloquear la app" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="rot" id="rot"></div>
@@ -986,7 +1074,7 @@ const CONC=LEAF.map(x=>{const m=x.d.match(/F'C\s*=?\s*(\d{3})/);if(!m||/ENCOFRAD
 const ACERO_REQ=r2(LEAF.filter(x=>x.u==='kg'&&/ACERO/.test(x.d)).reduce((a,x)=>a+x.m,0));
 const MAT0=[['cem','Cemento portland tipo I (42.5 kg)','bol',4882.88],['ace','Acero corrugado fy=4200 grado 60','kg',28386.38],['pch','Piedra chancada 1/2"','m3',255.04],['agr','Arena gruesa','m3',223.90],['afi','Arena fina','m3',29.17],['hor','Hormigón','m3',182.67],['pgr','Piedra grande máx. 6"','m3',72.72],['afr','Afirmado','m3',1018.16],['are','Arenilla','m3',139.03],['gra','Material granular','m3',109.44],['lkk','Ladrillo KK 18 huecos 23×12.5×9 cm','und',16848],['lpa','Ladrillo pandereta','und',11183.67],['lte','Ladrillo para techo 15×30×30 cm','und',1224.33],['col','Columna metálica 500×200×4.5 mm × 7 m','und',14],['arc','Tubo rectangular 400×200×4.5 mm (arcos)','m',183.40],['pz','Perfil Z 240×80×20×2.5 mm','m',789.33],['cob','Cobertura TR4 0.45 mm AZ-200','m2',1029.17],['epo','Pintura epóxica','gal',39.61],['cur','Aditivo curador','gal',98.80],['mad','Madera tornillo para encofrado','p2',6683.86]];
 const GGV=187690.22;
-const VER='3.4 Experto';
+const VER='4.0 Experto';
 const ISO=(bar,dia='#E3A72F',w=40)=>`<svg width="${w}" height="${w}" viewBox="0 0 200 200" aria-hidden="true"><polygon points="66,30 176,30 176,64 24,64" fill="${bar}"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="${dia}"/><polygon points="24,136 176,136 134,170 24,170" fill="${bar}"/></svg>`;
 const LOCKUP=`<div style="display:flex;align-items:center;gap:10px">${ISO('#11284A','#E3A72F',46)}<div style="line-height:1"><div style="font:800 21px/1 Archivo,Arial,sans-serif;letter-spacing:.24em;color:#11284A">ZUMA</div><div style="font:700 8.5px/1 Archivo,Arial,sans-serif;letter-spacing:.42em;color:#B07D17;margin-top:6px">INGENIEROS</div></div></div>`;
 
@@ -1167,8 +1255,8 @@ function ganttSVG(W){const G=S.gantt;const pl=plazoInfo();const T=Math.max(pl.to
  let s='';for(let m=0;m<=Math.ceil(T/30);m++){const d=m*30+1;if(d>T)break;s+=`<line x1="${X(d)}" x2="${X(d)}" y1="${top-6}" y2="${H-6}" stroke="var(--line)"/><text x="${X(d)+3}" y="${top-12}">${m===0?'Día 1':'Mes '+(m+1)}</text>`}
  G.forEach((g,i)=>{const y=top+i*rh;const x1=X(num(g.i)),x2=X(num(g.i)+num(g.d));const real=gReal(g,acum);const by=narrow?y+22:y+6;
   if(narrow)s+=`<text x="${ml}" y="${y+15}" style="fill:var(--ink)">${esc(g.t.length>46?g.t.slice(0,44)+'…':g.t)}</text>`;else s+=`<text x="${lw}" y="${y+19}" text-anchor="end" style="fill:var(--ink)">${esc(g.t.length>40?g.t.slice(0,38)+'…':g.t)}</text>`;
-  s+=`<rect x="${x1}" y="${by}" width="${Math.max(3,x2-x1)}" height="16" rx="3" fill="${g.c?'var(--accbg)':'var(--steelbg)'}" stroke="${g.c?'var(--acc)':'var(--steel)'}"/>`;
-  if(real>0)s+=`<rect x="${x1}" y="${by+5}" width="${Math.max(2,(x2-x1)*Math.min(1,real))}" height="6" fill="${g.c?'var(--acc)':'var(--steel)'}"/>`});
+  s+=`<rect x="${x1}" y="${by}" width="${Math.max(3,x2-x1)}" height="16" rx="3" style="fill:color-mix(in srgb,${gCol(g)} 42%,var(--bg));stroke:${g.c?'var(--bad)':gCol(g)};stroke-width:${g.c?2.2:1.3}"/>`;
+  if(real>0)s+=`<rect x="${x1}" y="${by+5}" width="${Math.max(2,(x2-x1)*Math.min(1,real))}" height="6" style="fill:${gCol(g)}"/>`});
  if(S.obra.inicio&&pl.dia>=1&&pl.dia<=T){const xd=X(pl.dia);s+=`<line x1="${xd}" x2="${xd}" y1="${top-6}" y2="${H-4}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/>`}
  if(pl.amp)s+=`<rect x="${X(num(S.obra.plazo)+1)}" y="${top-6}" width="${Math.max(0,X(pl.total+1)-X(num(S.obra.plazo)+1))}" height="${H-top}" fill="var(--warnbg)" opacity=".5"/>`;
  return{s,H}}
@@ -1177,11 +1265,11 @@ function drawFig(el,fn){const go=()=>{const W=el.clientWidth,H=el.clientHeight;i
 function drawGantt(el){const go=()=>{const W=el.clientWidth;if(W<10)return;const{s,H}=ganttSVG(W);const svg=el.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=s};const ro=new ResizeObserver(go);ro.observe(el);ROS.push(ro);go()}
 
 /* ---------- vistas ---------- */
-const VIEWS=[['inicio','Inicio'],['expediente','Expediente'],['valorizaciones','Valorizaciones'],['cuaderno','Cuaderno'],['plazo','Plazo'],['lookahead','Lookahead'],['calidad','Calidad'],['adicionales','Adicionales'],['seguridad','Seguridad'],['informe','Informe mensual'],['cierre','Recepción y liquidación'],['respaldo','Respaldo'],['ajustes','Ajustes']];
+const VIEWS=[['inicio','Inicio'],['expediente','Expediente'],['valorizaciones','Valorizaciones'],['cuaderno','Cuaderno'],['plazo','Plazo'],['lookahead','Lookahead'],['calidad','Calidad'],['adicionales','Adicionales'],['seguridad','Seguridad'],['informe','Informe mensual'],['cierre','Recepción y liquidación'],['respaldo','Respaldo'],['ajustes','Ajustes'],['guia','Guía']];
 const UI={val:null,q:'',solo:false,cf:'todos',cs:'',cal:'concreto',ctab:'asientos',edAdic:null,resp:null,infVal:null};
 const V={};
 function head(t,p,right=''){return`<div class="head"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div><div class="row">${right}</div></div>`}
-function kp(l,v,s,c=''){return`<div class="kpi ${c}"><small>${l}</small><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`}
+function kp(l,v,s,c=''){return`<div class="kpi ${c}"><small>${termize(l)}</small><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`}
 
 V.inicio=()=>{const o=S.obra,A=calcAll(),ld=lastData(A),pl=plazoInfo(),cs=consultas(),ar=adicRes(),ev=vacEval();
  const pend=cs.filter(c=>c.rest!=null),venc=pend.filter(c=>c.rest<0).length;const ensa=Object.keys(ev).length,mal=Object.values(ev).filter(x=>!x.ok).length;
@@ -1189,14 +1277,14 @@ V.inicio=()=>{const o=S.obra,A=calcAll(),ld=lastData(A),pl=plazoInfo(),cs=consul
  const pg=ld?progPct(ld.v.n):0;
  const t=!o.inicio?`Expediente listo: ${sol(VR())} y ${o.plazo} días; falta registrar el inicio del plazo`:ld?`Avance físico de ${pc(ld.pctAc)} frente a ${pc(pg)} programado al mes ${ld.v.n}`:`Día ${pl.dia} de ${pl.total}: aún no hay metrados valorizados`;
  const al=alerts();
- return head(t,`${esc(o.corto)} · CUI ${esc(o.cui)} · ${esc(o.entidad)}. Programación referencial mientras no se cargue el calendario valorizado del expediente.`)+
+ return newsV4()+inicioHero(t)+
  quickHTML()+`<div class="kpis" style="--n:5">${kp('Valor referencial',sol(VR()),'Costo directo '+sol(CD))}${kp('Supervisión (5 % del VR)',sol(r2(VR()*.05)),'Según hoja de consolidado')}${kp('Valorizado acumulado',sol(ld?money(ld.cdAc).sub:0),ld?pc(ld.pctAc)+' del costo directo':'Sin valorizaciones')}
  ${kp('Plazo',o.inicio?`Día ${Math.max(0,pl.dia)} de ${pl.total}`:'Sin inicio',o.inicio?'Fin vigente '+fd(pl.fin):o.plazo+' días calendario',pl.atraso?'bd':'')}${kp('Consultas pendientes',pend.length,venc?venc+' vencidas':'Plazo de respuesta: '+o.plazoCons+' días',venc?'bd':'')}
  ${kp('Adicionales netos',pc(ar.inc),'Límite configurado '+pc(o.limAdic,0),ar.inc>o.limAdic?'bd':'')}${kp('Ensayos de concreto',ensa,mal?mal+' no cumplen':'Evaluados a 28 días',mal?'bd':'')}${kp('Seguridad y salud',so?pc(sstPct(so),0):'—',so?'Inspección del '+fd(so.fecha):'Sin inspecciones',so&&sstPct(so)<.8?'al':'')}${kp('Saldo por valorizar',sol(r2(money(CD).sub-(ld?money(ld.cdAc).sub:0))),pc(1-(ld?ld.pctAc:0))+' del costo directo')}${(()=>{const rm=o.inicio?Math.max(.5,(pl.total-Math.max(0,pl.dia))/30):nMeses();const rit=(1-(ld?ld.pctAc:0))/rm;return kp('Ritmo necesario',o.inicio?pc(rit)+' / mes':'—',o.inicio?'Para terminar el '+fd(pl.fin):'Con la fecha de inicio',o.inicio&&ld&&rit>.35?'al':'')})()}</div>
  <div class="grid2"><div class="card"><h3>Curva S: programado frente a ejecutado</h3><div class="fig" id="figS"><svg role="img" aria-label="Curva S"></svg></div><div class="lg"><span><i style="background:var(--steel)"></i>Programado (${S.cav.some(x=>num(x)>0)?'calendario valorizado':'Gantt referencial'})</span><span><i style="background:var(--acc)"></i>Ejecutado acumulado</span></div></div>
- <div class="card tint"><h3>Qué atender</h3>${al.length?`<ul class="alerts">${al.slice(0,9).map(a=>`<li class="${a[0]}"><a href="#${a[2]}">${esc(a[1])}</a></li>`).join('')}</ul>${al.length>9?`<p class="note">y ${al.length-9} más</p>`:''}`:'<p>Sin pendientes.</p>'}</div></div>
- <h2>Avance por especialidad</h2><div class="bars">${TIT.map(x=>{const real=ld?LEAF.filter(y=>under(y,x.c)).reduce((a,y)=>a+r2(num(ld.acum[y.c])*y.p),0)/x.pa:0;return`<div class="bar"><span>${TNAME[x.c]}</span><div class="tr"><i style="width:${x.pa/CD*100}%;opacity:.25"></i><em style="width:${Math.min(100,real*100)}%"></em></div><b>${pc(real)} de ${sol(x.pa)}</b></div>`}).join('')}</div>
- <p class="note" style="margin-top:8px">Barra clara: peso de la especialidad en el costo directo. Barra naranja: avance ejecutado de esa especialidad.</p>`};
+ <div class="card tint" id="qat"><h3>Qué atender</h3>${al.length?`<ul class="alerts">${al.slice(0,9).map(a=>`<li class="${a[0]}"><a href="#${a[2]}">${esc(a[1])}</a></li>`).join('')}</ul>${al.length>9?`<p class="note">y ${al.length-9} más</p>`:''}`:'<p>Sin pendientes.</p>'}</div></div>
+ <h2>Avance por especialidad</h2><div class="bars">${TIT.map(x=>{const real=ld?LEAF.filter(y=>under(y,x.c)).reduce((a,y)=>a+r2(num(ld.acum[y.c])*y.p),0)/x.pa:0;return`<div class="bar" style="--bc:${LKCOL[x.c]}"><span>${TNAME[x.c]}</span><div class="tr"><i style="width:${x.pa/CD*100}%;opacity:.25"></i><em style="width:${Math.min(100,real*100)}%"></em></div><b>${pc(real)} de ${sol(x.pa)}</b></div>`}).join('')}</div>
+ <p class="note" style="margin-top:8px">Barra clara: peso de la especialidad en el costo directo. Barra de color: avance ejecutado de esa especialidad.</p>`};
 V.inicio.after=()=>drawFig($('#figS'),curvaSVG);
 
 V.expediente=()=>{const o=S.obra,m=money(CD);const pend=S.obs.filter(x=>x.e==='Pendiente').length,falt=S.docs.filter(d=>d.e==='Falta').length;
@@ -1222,6 +1310,7 @@ V.valorizaciones=()=>{const vs=sortedVals();if(!UI.val||!S.vals.find(v=>v.id===U
   const q=v.met[x.c]??'';return`<tr data-c="${x.c}"><td>${x.c}</td><td class="ds">${esc(cap(x.d))}</td><td>${x.u}</td><td class="n">${fm(x.m)}</td><td class="n">${fm(x.p)}</td><td class="n c-ant"></td><td class="n nw"><input class="qin${num(q)?' has':''}" inputmode="decimal" data-q="${x.c}" value="${esc(q)}" ${lock?'disabled':''} ${hasSus(v,x.c)?'readonly':''} aria-label="Metrado del mes ${x.c}"><button type="button" class="sb${hasSus(v,x.c)?' on':''}" data-act="susOpen" data-c="${x.c}" aria-label="Sustento de metrado ${x.c}" title="Sustento de metrado">≡</button></td><td class="n c-ac"></td><td class="n c-sa"></td><td class="n c-pc"></td><td class="n c-vm"></td><td class="n c-va"></td><td class="mi"></td></tr>`}).join('');
  return head(`Valorización N° ${v.n}`,`${per?'Periodo '+fd(per[0])+' al '+fd(per[1])+'. ':''}Escribe el metrado del mes en cada partida o arma su sustento con el botón ≡; el resumen calcula gastos generales, utilidad, reajuste por fórmula polinómica, amortización de adelantos e IGV.`,`<button class="btn" data-act="valNew" type="button">Nueva valorización</button><button class="btn pri" data-act="valDoc" type="button">Formato de valorización</button><button class="btn" data-act="valXls" type="button">Excel</button>`)+
  `<div class="chips">${vs.map(x=>`<button class="chip${x.id===v.id?' on':''}" data-act="valSel" data-id="${x.id}" type="button">N° ${x.n}${x.estado==='Aprobada'?' ✓':''}</button>`).join('')}</div>
+ <div class="vtit" role="group" aria-label="Filtrar por título">${[['','Todos los títulos'],...TIT.map(x=>[x.c,TNAME[x.c]])].map(([c,l])=>`<button class="vtc${(UI.vtit||'')===c?' on':''}" data-act="vtit" data-v="${c}" type="button" style="--bc:${c?LKCOL[c]:'var(--mc)'}" aria-pressed="${(UI.vtit||'')===c}"><span>${c?c+' · ':''}${esc(l)}</span><i class="vtb"><em id="vtp-${c||'all'}"></em></i><small id="vtx-${c||'all'}">avance acumulado</small></button>`).join('')}</div>
  <div class="vtop" id="vtop"></div>
  <div class="frm" style="margin-bottom:10px"><label class="f"><span>Desde</span><input type="date" data-vf="desde" value="${esc(v.desde)}"></label><label class="f"><span>Hasta</span><input type="date" data-vf="hasta" value="${esc(v.hasta)}"></label><label class="f"><span>Estado</span>${sel('',['Borrador','Presentada','Observada','Aprobada'],v.estado,'data-vf="estado"')}</label><label class="f"><span>Buscar partida</span><input type="search" id="vq" value="${esc(UI.q)}" placeholder="Código o descripción"></label></div>
  <div class="row" style="margin-bottom:8px"><label class="ck"><input type="checkbox" id="vsolo" ${UI.solo?'checked':''}> Solo partidas con metrado acumulado</label>${lock?'<span class="tag ok">Aprobada: cambia el estado para editar</span>':''}</div>
@@ -1240,11 +1329,11 @@ function vsumHTML(r){const o=S.obra;const L=(a,b,c='')=>`<tr class="${c}"><td>${
 function valFill(){const v=S.vals.find(x=>x.id===UI.val);if(!v||!$('#vt'))return;const r=calcAll().find(x=>x.v===v);const q=UI.q.toLowerCase();const show={};
  $$('#vt tr[data-c]').forEach(tr=>{const c=tr.dataset.c,x=BYC[c];const ant=num(r.ant[c]),mes=num(v.met[c]),ac=ant+mes;const set=(k,t)=>{tr.querySelector(k).textContent=t};
   set('.c-ant',ant?fm(ant):'');set('.c-ac',ac?fm(ac):'');set('.c-sa',fm(x.m-ac));set('.c-pc',x.m?pc(ac/x.m):'');set('.c-vm',mes?fm(r2(mes*x.p)):'');set('.c-va',ac?fm(r2(ac*x.p)):'');set('.mi',`Contratado ${fm(x.m)} ${x.u} · P.U. ${fm(x.p)}${ac?` · Acum. ${fm(ac)} (${pc(ac/x.m)})`:''}${mes?` · Mes S/ ${fm(r2(mes*x.p))}`:''}`);
-  tr.classList.toggle('ex',ac>x.m+1e-6);const vis=(!q||c.includes(q)||x.d.toLowerCase().includes(q))&&(!UI.solo||ac>0);tr.classList.toggle('hid',!vis);if(vis)show[c]=1});
+  tr.classList.toggle('ex',ac>x.m+1e-6);const vis=(!q||c.includes(q)||x.d.toLowerCase().includes(q))&&(!UI.solo||ac>0)&&(!UI.vtit||c.startsWith(UI.vtit+'.'));tr.classList.toggle('hid',!vis);if(vis)show[c]=1});
  $$('#vt tr[data-tc]').forEach(tr=>{const c=tr.dataset.tc;let vm=0,va=0,vis=false;for(const x of LEAF)if(under(x,c)){vm+=r2(num(v.met[x.c])*x.p);va+=r2(num(r.acum[x.c])*x.p);if(show[x.c])vis=true}tr.querySelector('.tvm').textContent=vm?fm(vm):'';tr.querySelector('.tva').textContent=va?fm(va):'';tr.classList.toggle('hid',!vis)});
- const M=(l,val,c='')=>`<div class="${c}"><small>${l}</small><b>${val}</b></div>`;
+ const M=(l,val,c='')=>`<div class="${c}"><small>${termize(l)}</small><b>${val}</b></div>`;
  $('#vtop').innerHTML=M('Costo directo del mes',fm(r.cd),'hm')+M('Valorización bruta',fm(r.sub))+M('Reajuste',fm(r.reaj),'hm')+M('Amortizaciones',fm(r.amD+r.amM),'hm')+M('Neto a pagar',sol(r.neto),'ac')+M('Avance acumulado',pc(r.pctAc,2));
- $('#vsum').innerHTML=vsumHTML(r);const k=$('#vk');if(k){k.textContent=r.k.ok?'K = '+fm(r.k.K,3):'faltan índices';k.className='tag '+(r.k.ok?'ok':'warn')}const km=$('#vkm');if(km)km.textContent=r.ixm==='propios'?'Usa los índices propios escritos abajo.':r.ixm?`Índices de ${mesLbl(r.ixm)} frente a la base de ${mesLbl(mesBase())}${S.ixMes[r.ixm]?'':' (aún no los escribes en Expediente)'}.`:'Registra el periodo o la fecha de inicio para saber qué mes de índices usar.'}
+ $('#vsum').innerHTML=vsumHTML(r);TIT.forEach(x=>{const re=LEAF.filter(y=>under(y,x.c)).reduce((a,y)=>a+r2(num(r.acum[y.c])*y.p),0)/x.pa;const e=$('#vtp-'+x.c),s=$('#vtx-'+x.c);if(e)e.style.width=Math.min(100,re*100)+'%';if(s)s.textContent=pc(re,1)+' acumulado · '+sol(x.pa)});{const e=$('#vtp-all'),s=$('#vtx-all');if(e)e.style.width=Math.min(100,r.pctAc*100)+'%';if(s)s.textContent=pc(r.pctAc,1)+' acumulado de la obra'}const k=$('#vk');if(k){k.textContent=r.k.ok?'K = '+fm(r.k.K,3):'faltan índices';k.className='tag '+(r.k.ok?'ok':'warn')}const km=$('#vkm');if(km)km.textContent=r.ixm==='propios'?'Usa los índices propios escritos abajo.':r.ixm?`Índices de ${mesLbl(r.ixm)} frente a la base de ${mesLbl(mesBase())}${S.ixMes[r.ixm]?'':' (aún no los escribes en Expediente)'}.`:'Registra el periodo o la fecha de inicio para saber qué mes de índices usar.'}
 V.valorizaciones.after=valFill;
 
 V.cuaderno=()=>{const cs=consultas();const pend=cs.filter(c=>c.rest!=null);const tabs=`<div class="chips"><button class="chip${UI.ctab==='asientos'?' on':''}" data-act="ctab" data-v="asientos" type="button">Asientos</button><button class="chip${UI.ctab==='fotos'?' on':''}" data-act="ctab" data-v="fotos" type="button">Panel fotográfico (${S.fotos.length})</button></div>`;
@@ -1265,7 +1354,7 @@ V.plazo=()=>{const o=S.obra,pl=plazoInfo(),A=calcAll(),ld=lastData(A);const N=Ma
  const ctrl=[];for(let m=1;m<=N;m++){const r=A.find(x=>x.v.n===m);const pg=progPct(m);const ej=r&&(r.nq||A.some(q=>q.v.n>m&&q.nq))?r.pctAc:null;ctrl.push([m,pg,ej])}
  return head('Plazo y avance',o.inicio?`Inicio ${fd(o.inicio)}, fin contractual ${fd(pl.finC)}${pl.amp?', fin vigente '+fd(pl.fin)+' con '+pl.amp+' días ampliados':''}.`:'Registra la fecha de inicio del plazo en Expediente para fechar el Gantt y el control mensual.')+
  `<div class="kpis" style="--n:5">${kp('Inicio',fd(o.inicio),'Plazo '+o.plazo+' días')}${kp('Ampliaciones aprobadas',pl.amp+' días',S.amp.filter(a=>a.e==='En evaluación').length+' en evaluación')}${kp('Fin vigente',fd(pl.fin),o.inicio?(pl.atraso?pl.atraso+' días de atraso':'Faltan '+Math.max(0,pl.total-pl.dia)+' días'):'',pl.atraso?'bd':'')}${kp('Tiempo transcurrido',pc(pl.pt,0),o.inicio?'Día '+Math.max(0,pl.dia)+' de '+pl.total:'')}${kp('Avance físico',pc(ld?ld.pctAc:0),ld?'Valorización N° '+ld.v.n:'Sin metrados',ld&&pl.pt>0&&ld.pctAc<pl.pt*o.umbral?'al':'')}</div>
- <div class="card"><h3>Programación de obra (referencial, editable)</h3><div class="fig g" id="figG"><svg role="img" aria-label="Diagrama de Gantt"></svg></div><div class="lg"><span><i style="background:var(--acc)"></i>Ruta crítica</span><span><i style="background:var(--steel)"></i>Otras actividades</span><span>Barra interior: avance valorizado</span>${pl.amp?'<span><i style="background:var(--warnbg)"></i>Días ampliados</span>':''}</div></div>
+ <div class="card"><h3>Programación de obra (referencial, editable)</h3><div class="fig g" id="figG"><svg role="img" aria-label="Diagrama de Gantt"></svg></div><div class="lg">${Object.entries(TNAME).map(([c,n])=>`<span><i style="background:${LKCOL[c]}"></i>${n}</span>`).join('')}<span><i style="background:transparent;border:2px solid var(--bad)"></i>Borde rojo: ruta crítica</span><span>Barra interior: avance valorizado</span>${pl.amp?'<span><i style="background:var(--warnbg)"></i>Días ampliados</span>':''}</div></div>
  <h2>Control mensual del avance</h2><div class="scroll"><table><thead><tr><th>Mes</th><th class="n">Programado acum.</th><th class="n">Ejecutado acum.</th><th class="n">Ejecutado ÷ programado</th><th>Estado</th></tr></thead><tbody>${ctrl.map(([m,pg,ej])=>{const ra=ej==null||!pg?null:ej/pg;return`<tr><td>Mes ${m}${o.inicio?' · al '+fd(addD(o.inicio,30*m-1)):''}</td><td class="n">${pc(pg)}</td><td class="n">${ej==null?'—':pc(ej)}</td><td class="n">${ra==null?'—':pc(ra)}</td><td>${ra==null?'':ra<num(o.umbral)?'<span class="tag bad">Atraso</span>':ra<1?'<span class="tag warn">Por debajo</span>':'<span class="tag ok">Al día</span>'}</td></tr>`}).join('')}</tbody></table></div>
  <h2>Calendario valorizado del expediente</h2><p class="note">Cuando recibas el calendario de avance valorizado, escribe aquí el % mensual; la curva S dejará de usar el Gantt referencial.</p><div class="frm">${S.cav.map((c,i)=>`<label class="f"><span>Mes ${i+1} (%)</span><input inputmode="decimal" ${bound('cav.'+i,'num')}></label>`).join('')}</div>
  <h2>Ampliaciones de plazo</h2>${S.amp.length?`<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Causal</th><th>Solicitud</th><th class="n">Días solicitados</th><th class="n">Días aprobados</th><th>Estado</th><th></th></tr></thead><tbody>${S.amp.map(a=>`<tr><td data-l="N°">${esc(a.n)}</td><td data-l="Causal">${esc(a.causal)}${a.asi?`<br><span class="note">Asiento N° ${esc(a.asi)}</span>`:''}</td><td data-l="Solicitud">${fd(a.f)}</td><td class="n" data-l="Días solicitados">${esc(a.ds)}</td><td class="n" data-l="Días aprobados"><input class="qin" inputmode="decimal" data-edit="amp|${a.id}|da|num" value="${esc(a.da||'')}"></td><td data-l="Estado">${sel('',['En evaluación','Aprobada','Denegada'],a.e,`data-edit="amp|${a.id}|e" class="inp"`)}</td><td><button class="btn sm dg" data-act="del" data-c="amp" data-id="${a.id}" type="button">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin solicitudes de ampliación.</div>'}
@@ -1425,7 +1514,7 @@ async function cuaDocHTML(){const o=S.obra;const L=S.asientos.slice().sort((a,b)
 function rot(){const o=S.obra,pl=plazoInfo();$('#rot').innerHTML=`<div><small>Obra · CUI ${esc(o.cui)}</small><strong>${esc(o.corto)}</strong></div><div><small>Entidad</small><strong>${esc(o.entidad)}</strong></div><div><small>${o.factor!=1?'Monto contratado':'Valor referencial'}</small><strong>${sol(VR())}</strong></div><div><small>Plazo</small><strong>${o.plazo} días${o.inicio?' · día '+Math.max(0,pl.dia):''}</strong></div>`}
 function route(){const h=(location.hash||'').slice(1);return VIEWS.some(v=>v[0]===h)?h:'inicio'}
 function render(){ROS.splice(0).forEach(r=>r.disconnect());const r=route();$('#bnav').innerHTML=bnavHTML(r);const hl=$('#hlock');if(hl)hl.hidden=!LOCK.on();$('#tabs').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" class="${k===r?'on':''}"${k===r?' aria-current="page"':''}>${l}</a>`).join('');
- rot();const m=$('#main');try{m.innerHTML=V[r]();V[r].after&&V[r].after()}catch(e){m.innerHTML=`<div class="empty">Error al mostrar esta vista: ${esc(e.message)}</div>`;console.error(e)}
+ rot();const m=$('#main');try{m.innerHTML=V[r]();modDecor(r);V[r].after&&V[r].after()}catch(e){m.innerHTML=`<div class="empty">Error al mostrar esta vista: ${esc(e.message)}</div>`;console.error(e)}
  const on=$('#tabs a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'})}
 function keyOf(el){if(!el||el===document.body||!el.dataset)return null;for(const a of ['edit','lin','bind','q','vf','vix','nota','lkr','lkw']){if(el.dataset[a]!=null)return`[data-${a}="${CSS.escape(el.dataset[a])}"]`}return el.id?'#'+CSS.escape(el.id):null}
 function rr(){const y=window.scrollY;const ae=document.activeElement;const k=keyOf(ae);let s0=null,s1=null;try{s0=ae.selectionStart;s1=ae.selectionEnd}catch(e){}render();window.scrollTo(0,y);if(k){const el=$(k);if(el&&el.focus){el.focus({preventScroll:true});try{if(s0!=null&&el.setSelectionRange)el.setSelectionRange(s0,s1)}catch(e){}}}}
@@ -1806,12 +1895,12 @@ V.ajustes.after=async()=>{loadFirma();if(LOCK.on()&&await bioOK()){const b=$('#b
 
 /* ================= hoja «Más» ================= */
 const BN=[['inicio','Inicio'],['valorizaciones','Valorizar'],['cuaderno','Cuaderno'],['calidad','Calidad']];
-function bnavHTML(r){const inMain=BN.some(b=>b[0]===r);return BN.map(([k,l])=>`<a href="#${k}" class="${k===r?'on':''}"${k===r?' aria-current="page"':''}>${ic(k)}<span>${l}</span></a>`).join('')+`<button type="button" class="${inMain?'':'on'}" data-act="more" aria-label="Todos los módulos">${ic('mas')}<span>Más</span></button>`}
-function sheetHTML(){const r=route();return`<div class="shh"><b>Módulos</b><button class="xb" data-act="moreClose" type="button" aria-label="Cerrar">${ic('x')}</button></div><div class="shg">${VIEWS.map(([k,l])=>`<a href="#${k}" class="${k===r?'on':''}">${ic(k)}<span>${l}</span></a>`).join('')}</div>${LOCK.on()?`<button class="btn" data-act="lockNow" type="button" style="width:100%;margin-top:12px">${ic('lock')} Bloquear la app</button>`:''}`}
+function bnavHTML(r){const inMain=BN.some(b=>b[0]===r);return BN.map(([k,l])=>`<a href="#${k}" style="--qc:${mCol(k)}" class="${k===r?'on':''}"${k===r?' aria-current="page"':''}>${ic(k)}<span>${l}</span></a>`).join('')+`<button type="button" class="${inMain?'':'on'}" data-act="more" aria-label="Todos los módulos">${ic('mas')}<span>Más</span></button>`}
+function sheetHTML(){const r=route();return`<div class="shh"><b>Módulos</b><button class="xb" data-act="moreClose" type="button" aria-label="Cerrar">${ic('x')}</button></div><div class="shg">${VIEWS.map(([k,l])=>`<a href="#${k}" style="--qc:${mCol(k)}" class="${k===r?'on':''}">${ic(k)}<span>${l}</span></a>`).join('')}</div>${LOCK.on()?`<button class="btn" data-act="lockNow" type="button" style="width:100%;margin-top:12px">${ic('lock')} Bloquear la app</button>`:''}`}
 
 /* ================= accesos rápidos en Inicio ================= */
 const QA=[['Nuevo asiento','cuaderno','asientos','cuaderno'],['Agregar fotos','cuaderno','fotos','foto'],['Valorizar el mes','valorizaciones','','valorizaciones'],['Ensayo de concreto','calidad','','calidad'],['Inspección de seguridad','seguridad','','seguridad'],['Informe mensual','informe','','informe'],['Lookahead semanal','lookahead','plan','lookahead'],['Resumen del día','lookahead','hoy','voz']];
-const quickHTML=()=>`<div class="qa">${QA.map(([l,h,tb,i])=>`<button type="button" data-act="go" data-h="${h}" data-t="${tb}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
+const quickHTML=()=>`<div class="qa">${QA.map(([l,h,tb,i])=>`<button type="button" data-act="go" data-h="${h}" data-t="${tb}" style="--qc:${mCol(h)}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
 
 /* ================= acciones nuevas ================= */
 const msgIn=(id,t,c='bad')=>{const m=$('#'+id);if(m)m.innerHTML=t?`<p class="msg ${c}">${esc(t)}</p>`:''};
@@ -1851,7 +1940,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classLi
 /* ================= v3.2: Lookahead (planificación a corto plazo, Last Planner) ================= */
 const LKE={'01':'Obras provisionales','02':'Estructuras','03':'Arquitectura y acabados','04':'Instalaciones sanitarias','05':'Instalaciones eléctricas'};
 const LKS={'01':'Provisionales','02':'Estructuras','03':'Acabados','04':'Sanitarias','05':'Eléctricas'};
-const LKCOL={'01':'var(--mut)','02':'var(--steel)','03':'var(--acc)','04':'var(--okc)','05':'var(--warn)'};
+const LKCOL={'01':'#7b5cd6','02':'#2f7fd1','03':'#e8892b','04':'#1595a8','05':'#d9a514'};
 const LKT=[['hoy','Hoy'],['dia','Plan diario'],['plan','Lookahead'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
 const RTIP=['Materiales','Mano de obra','Equipos','Información o diseño','Liberación de calidad','Actividad previa','Permisos o entidad','Seguridad','Otro'];
 const CNC=['Falta de materiales','Falta de mano de obra','Equipo no disponible o averiado','Información o diseño pendiente','Actividad previa no terminada','Clima (lluvia, granizo, helada)','Programación optimista','Trabajo rehecho por calidad','Permisos o decisión de la entidad','Paralización por seguridad','Otro'];
@@ -2499,6 +2588,83 @@ async function lkZauto(){const W=lkWin();const g=lkZG().find(x=>x.z.length);if(!
 Object.assign(ACT,{lkZauto:()=>lkZauto(),
  lkNewsGo:()=>{PREF.lkNews='3.4';savePref();UI.lk='dia';UI.lkZsl=null;rr();window.scrollTo(0,0)},
  lkNewsX:()=>{PREF.lkNews='3.4';savePref();rr()}});
+
+
+/* ================= v4.0: color y didáctica en toda la app ================= */
+const MOD={inicio:['#2f6f99','Tu tablero: cómo va la obra hoy y qué atender'],expediente:['#5b5fc7','Contrato, presupuesto, parámetros e índices'],valorizaciones:['#1f9d6a','Metrados del mes y monto a pagar'],cuaderno:['#b7791f','Asientos y consultas con su plazo'],plazo:['#2f7fd1','Cronograma, atraso, ampliaciones y mora'],lookahead:['#e8892b','Programación a corto plazo y sectores'],calidad:['#1595a8','Concreto, suelos, materiales y protocolos'],adicionales:['#7b5cd6','Adicionales, deductivos e incidencia'],seguridad:['#d64545','Inspecciones de seguridad y ambiente'],informe:['#3d57a8','Informe mensual listo para imprimir'],cierre:['#2a9d6b','Culminación, recepción y liquidación'],respaldo:['#5b6b7d','Copias de seguridad y Excel'],ajustes:['#5b6b7d','Cuenta, contraseña, apariencia y firma'],guia:['#c9408f','Qué hacer en cada módulo y glosario']};
+const mCol=k=>(MOD[k]||MOD.inicio)[0];
+function gCol(g){return LKCOL[String((g.p&&g.p[0])||'02').slice(0,2)]||'var(--steel)'}
+
+/* glosario de supervisión (se suma al del lookahead) */
+Object.assign(LKG,{
+ valorizacion:['Valorización','Cuantificación económica del avance del mes: metrado ejecutado × precio unitario, más gastos generales, utilidad, reajuste e IGV, menos amortizaciones y deducciones.','Si en el mes se vaciaron 12.5 m³ a S/ 420, el costo directo del mes suma S/ 5,250 por esa partida.'],
+ reajuste:['Reajuste por fórmula polinómica','Actualiza el monto valorizado según la variación de precios (índices unificados del INEI). Se calcula con el coeficiente K de la fórmula polinómica del expediente.','Si K = 1.012, la valorización sube 1.2 % por variación de precios.'],
+ amort:['Amortización de adelantos','Descuento que se hace en cada valorización para devolver los adelantos (directo y de materiales) que el contratista recibió al inicio.','Adelanto directo de 10 %: en cada valorización se descuenta la parte proporcional hasta devolverlo todo.'],
+ neto:['Neto a pagar','Lo que finalmente se paga al contratista ese mes, después de sumar reajustes e IGV y de restar amortizaciones, penalidades y otros descuentos.','Valorización bruta S/ 100,000 − amortización S/ 10,000 + IGV = monto neto del mes.'],
+ incidencia:['Incidencia de adicionales','Porcentaje que representan los adicionales menos los deductivos vinculados frente al monto del contrato. Tiene un límite que configuras en Expediente.','Adicional S/ 60,000 − deductivo S/ 15,000 = S/ 45,000 ÷ S/ 3,006,012 = 1.5 %.'],
+ ampliacion:['Ampliación de plazo','Días adicionales aprobados por causas no atribuibles al contratista. Mueven la fecha de fin y evitan la penalidad por esos días.','10 días aprobados por lluvias: el fin pasa del 03/04 al 13/04.'],
+ consulta:['Consulta en cuaderno','Pregunta técnica que el residente anota en el cuaderno de obra y que la supervisión debe absolver dentro del plazo de tu contrato.','Consulta del 10/12 con plazo de 5 días: hay que absolverla hasta el 15/12.'],
+ ritmo:['Ritmo necesario','Avance que hace falta cada mes para terminar a tiempo con lo que queda por ejecutar.','Si falta 60 % y quedan 3 meses, el ritmo necesario es 20 % por mes.'],
+ saldo:['Saldo por valorizar','Parte del costo directo que todavía no se ha ejecutado ni valorizado.','Costo directo S/ 2,215,190 − valorizado S/ 500,000 = saldo S/ 1,715,190.'],
+ fc:["Resistencia del concreto (f'c)","Resistencia a compresión especificada. Se verifica rompiendo probetas a 7, 14 y 28 días; se acepta si el promedio de 3 ensayos seguidos llega al f'c y ninguno baja de f'c − 35 kg/cm².","f'c 210: promedio de 3 roturas ≥ 210 y ninguna menor a 175."],
+ mora:['Penalidad por mora','Descuento diario cuando la obra termina después del plazo vigente sin ampliación aprobada. Tiene un tope en porcentaje del monto.','Si la obra se atrasa 5 días, se aplica 5 veces la penalidad diaria, hasta el tope.'],
+ curvas:['Curva S','Gráfico del avance acumulado en el tiempo. Compara lo programado con lo ejecutado: si la línea ejecutada va debajo, la obra está atrasada.','Mes 2: programado 22 %, ejecutado 15 %: 7 puntos de atraso.'],
+ protocolo:['Protocolo de calidad','Registro firmado que verifica una actividad antes de continuar con la siguiente (por ejemplo, acero y encofrado antes de vaciar).','Protocolo de acero de zapatas aprobado: ya se puede vaciar.'],
+ liquidacion:['Liquidación de obra','Cálculo final del costo de la obra: monto vigente, adicionales, deductivos, reajustes, adelantos y pagos, para saber el saldo a favor o en contra.','Si se pagó menos de lo que corresponde, el saldo es a favor del contratista.']});
+const TERMK={'Valorizado acumulado':'valorizacion','Valorización bruta':'valorizacion','Reajuste':'reajuste','Amortizaciones':'amort','Neto a pagar':'neto','Adicionales netos':'incidencia','Incidencia neta':'incidencia','Ampliaciones aprobadas':'ampliacion','Consultas pendientes':'consulta','Ritmo necesario':'ritmo','Saldo por valorizar':'saldo','Ensayos de concreto':'fc','Avance físico':'curvas'};
+function termize(l){return typeof l==='string'&&TERMK[l]&&LKG[TERMK[l]]?lkTerm(TERMK[l],l):l}
+
+/* ayuda de cada módulo */
+const MODHELP={
+ inicio:['Cómo leer el tablero',['La portada dice el día del plazo y si el avance real va detrás de lo programado.','«Qué atender» junta lo vencido o en riesgo de todos los módulos: toca una línea para ir al módulo.','Los accesos rápidos llevan a lo que más se usa cada día.'],'Si el avance va 5 puntos detrás, revisa en Plazo las actividades de la ruta crítica.'],
+ expediente:['Cómo completar el expediente',['Escribe los datos del contrato y la fecha de inicio del plazo.','Revisa adelantos, retención y límites según tu contrato.','Registra cada mes los índices unificados para el reajuste.'],'Con inicio el 05/11 y 150 días, el fin contractual es el 03/04/2027.'],
+ valorizaciones:['Cómo valorizar el mes',['Elige un título (Estructuras, Arquitectura…) y escribe el metrado del mes de cada partida, o ármalo con el botón ≡.','Revisa arriba el neto a pagar: la app suma gastos generales, utilidad, reajuste e IGV y resta amortizaciones.','Descarga el formato y cambia el estado a Presentada o Aprobada.'],'12.5 m³ de concreto a S/ 420 = S/ 5,250 de costo directo del mes en esa partida.'],
+ cuaderno:['Cómo llevar el cuaderno',['Anota cada asiento con número, fecha, autor y tipo; puedes usar una plantilla.','Si es una consulta del residente, la app cuenta los días que tienes para absolverla.','Agrega fotos y descarga el cuaderno cuando lo necesites.'],'Consulta anotada el 10/12 con plazo de 5 días: vence el 15/12.'],
+ plazo:['Cómo controlar el plazo',['El Gantt muestra lo programado por especialidad; la línea punteada es hoy y el borde rojo, la ruta crítica.','Compara el avance real con el programado: si baja del umbral de Expediente, hay atraso.','Registra las ampliaciones aprobadas: la app mueve el fin y calcula la penalidad por mora.'],''],
+ calidad:['Cómo llevar la calidad',['Registra cada vaciado con sus probetas: la app avisa cuándo romperlas a 7, 14 y 28 días.','Escribe los resultados: la app evalúa si el concreto cumple el f\'c.','Lleva suelos, materiales, estructura metálica y protocolos en sus pestañas.'],'f\'c 210: promedio de 3 roturas seguidas ≥ 210 y ninguna menor a 175.'],
+ adicionales:['Cómo registrar adicionales',['Registra el adicional, deductivo o reducción con su monto y su estado.','La app calcula la incidencia neta frente al monto del contrato y avisa si pasa el límite.','Revisa las observaciones del expediente: algunas terminan en un adicional.'],'Adicional S/ 60,000 − deductivo S/ 15,000 = incidencia de 1.5 % del contrato.'],
+ seguridad:['Cómo hacer la inspección',['Marca Sí, No o N.A. en cada punto de la inspección del día.','La app calcula el porcentaje de cumplimiento: la meta es 80 % o más.','Registra los incidentes y descarga el reporte.'],'18 de 20 puntos en Sí = 90 % de cumplimiento.'],
+ informe:['Cómo sacar el informe mensual',['Elige el mes.','Escribe las conclusiones y recomendaciones; lo demás se llena solo con los otros módulos.','Descarga el informe y guárdalo en PDF desde el navegador.'],''],
+ cierre:['Cómo cerrar la obra',['Marca como conforme cada requisito de culminación.','Escribe las fechas de culminación y del acta de recepción.','Revisa la pre-liquidación: muestra el saldo a favor o en contra.'],''],
+ respaldo:['Cómo cuidar tus datos',['Descarga el respaldo con fotos cada semana.','Guárdalo en tu Drive o envíatelo por correo.','Para pasar los datos a otro equipo usa «Restaurar respaldo».'],''],
+ ajustes:['Qué configurar',['Inicia sesión con tu correo para tener los mismos datos en el celular y la tablet.','Activa la contraseña para proteger la app.','Elige tu fondo de pantalla y carga tu firma para los documentos.'],'']};
+function modHelp(k){const x=MODHELP[k];if(!x)return'';UI.mhT=UI.mhT||{};const hid=PREF.mhH&&PREF.mhH[k];const open=UI.mhT[k]!=null?UI.mhT[k]:!hid;
+ return`<details class="lhhelp mhelp" data-mhelp="${k}" ${open?'open':''}><summary>${ic('bulb')}<span>${esc(x[0])}</span></summary><div><ol>${x[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${x[2]?`<p class="lhej"><b>Ejemplo:</b> ${esc(x[2])}</p>`:''}${hid?'':`<button class="lnkb" data-act="mhHide" data-k="${k}" type="button">Entendido, mostrarla cerrada</button>`}</div></details>`}
+function modDecor(r){document.documentElement.style.setProperty('--mc',mCol(r));document.body.dataset.mod=r;if(r==='lookahead')return;const m=$('#main');if(!m)return;
+ const hd=m.querySelector('.head');const lbl=(VIEWS.find(v=>v[0]===r)||[0,''])[1];
+ if(hd&&!hd.querySelector('.modey')){const h1=hd.querySelector('h1');if(h1)h1.insertAdjacentHTML('beforebegin',`<span class="modey">${ic(r)}${esc(lbl)}<em>${esc((MOD[r]||[])[1]||'')}</em></span>`)}
+ const anchor=m.querySelector('.ohero')||hd;if(anchor&&MODHELP[r]&&!m.querySelector('.mhelp'))anchor.insertAdjacentHTML('afterend',modHelp(r))}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.mhelp){UI.mhT=UI.mhT||{};UI.mhT[d.dataset.mhelp]=d.open}},true);
+
+/* portada de Inicio */
+function inicioHero(t){const o=S.obra,A=calcAll(),ld=lastData(A),pl=plazoInfo();const pg=ld?progPct(ld.v.n):null;const al=alerts();const nb=al.filter(a=>a[0]==='bad').length;
+ const cs=consultas().filter(c=>c.rest!=null);const cv=cs.filter(c=>c.rest<0).length;const ev=vacEval();const mal=Object.values(ev).filter(x=>!x.ok).length;const so=S.sst.slice().sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''))[0];
+ let lect='';if(ld){const d=Math.round((ld.pctAc-pg)*100);lect=d>=-2?`<p class="lhread ok">${ic('check')} El avance va al ritmo de lo programado${d>2?': '+d+' puntos adelante':''}.</p>`:`<p class="lhread bad">${ic('avance')} El avance va ${-d} puntos detrás de lo programado: revisa la ruta crítica en Plazo.</p>`}
+ const chips=[['alerta',al.length,nb?`por atender · ${nb} urgentes`:'por atender','qat',nb?'bad':al.length?'warn':''],['cuaderno',cs.length,'consultas pendientes'+(cv?` · ${cv} vencidas`:''),'#cuaderno',cv?'bad':''],['calidad',mal,mal===1?'ensayo no cumple':'ensayos no cumplen','#calidad',mal?'bad':''],['seguridad',so?pc(sstPct(so),0):'—','seguridad (última inspección)','#seguridad',so&&sstPct(so)<.8?'warn':'']];
+ return`<section class="lhhero ohero"><div class="lhh1"><div><span class="ey">Supervisión de obra · CUI ${esc(o.cui)}</span><h1>${esc(o.corto)}</h1><p>${esc(o.entidad)}${o.inicio?(pl.dia>0?` · día ${pl.dia} de ${pl.total} · fin vigente ${fd(pl.fin)}`:` · el plazo inicia el ${fd(o.inicio)}`):' · falta la fecha de inicio del plazo'}</p></div>
+ ${o.inicio&&pl.dia>0?`<div class="lhdial">${ring(Math.min(1,pl.dia/pl.total),'var(--gold)',76,Math.min(100,Math.round(pl.dia/pl.total*100))+'%')}<small>del plazo<br>transcurrido</small></div>`:''}</div>
+ ${ld?`<span class="ey lhsrc">Avance valorizado al mes ${ld.v.n}</span><div class="lhpg"><div><span>Debía llevar</span><b>${pc(pg)}</b></div><i class="pg"><em style="width:${Math.min(100,pg*100)}%"></em></i><div><span>Lleva realmente</span><b>${pc(ld.pctAc)}</b></div><i class="pg r"><em style="width:${Math.min(100,ld.pctAc*100)}%"></em></i></div>${lect}`:`<p class="lhread">${ic('info')} ${esc(t)}.</p>`}
+ <div class="lhchips">${chips.map(([i,n,l,h,c])=>h==='qat'?`<button class="lhchip ${c}" data-act="qatGo" type="button">${ic(i)}<b>${n}</b><span>${l}</span></button>`:`<a class="lhchip ${c}" href="${h}">${ic(i)}<b>${n}</b><span>${l}</span></a>`).join('')}</div>
+ <div class="lhact"><a class="btn ib lhw" href="#guia">${ic('guia')}Guía de la app</a><a class="btn ib lhw" href="#lookahead">${ic('lookahead')}Resumen del día</a></div></section>`}
+
+/* guía de la app */
+V.guia=()=>{const R=[['Antes de empezar','Prepara el contrato y la app.',['expediente','ajustes']],['Cada día','Lo que pasa en obra se anota el mismo día.',['cuaderno','lookahead','seguridad','calidad']],['Cada semana','Mide el plan y protege tus datos.',['lookahead','respaldo']],['Cada mes','Paga lo ejecutado e informa a la entidad.',['valorizaciones','informe','plazo','adicionales']],['Al final','Cierra la obra.',['cierre']]];
+ const lbl=k=>(VIEWS.find(v=>v[0]===k)||[0,k])[1];
+ return head('Guía de la app','Qué se hace en cada módulo, cuándo usarlo y qué significan los términos de la supervisión.')+
+ `<h2>La ruta del supervisor</h2><ol class="grut">${R.map(([t,d,ks],i)=>`<li><span class="gn">${i+1}</span><div><b>${t}</b><p>${d}</p><div class="gchips">${ks.map(k=>`<a class="gchip" href="#${k}" style="--qc:${mCol(k)}">${ic(k)}${esc(lbl(k))}</a>`).join('')}</div></div></li>`).join('')}</ol>
+ <h2>Los módulos</h2><div class="gmods">${VIEWS.filter(v=>v[0]!=='guia').map(([k,l])=>`<a class="gmod" href="#${k}" style="--qc:${mCol(k)}"><span class="gi">${ic(k)}</span><b>${esc(l)}</b><span>${esc(MOD[k][1])}</span></a>`).join('')}</div>
+ <h2>Glosario</h2><input type="search" class="inp" id="gq" placeholder="Buscar un término: reajuste, PPC, f'c…" aria-label="Buscar en el glosario" style="max-width:420px;margin-bottom:12px">
+ <dl class="lhgl" id="ggl">${Object.values(LKG).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,d,e])=>`<div class="card" data-gt="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd><dd class="lhej"><b>Ejemplo:</b> ${esc(e)}</dd></div>`).join('')}</dl>`};
+document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.target.value.trim().toLowerCase();$$('#ggl>div').forEach(d=>{d.hidden=!!q&&!d.dataset.gt.includes(q)})});
+
+Object.assign(ACT,{mhHide:b=>{PREF.mhH=Object.assign({},PREF.mhH,{[b.dataset.k]:1});savePref();UI.mhT=UI.mhT||{};UI.mhT[b.dataset.k]=false;rr()},
+ vtit:b=>{UI.vtit=b.dataset.v;rr()},
+ qatGo:()=>{const el=$('#qat');el&&el.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+function newsV4(){if(PREF.v4News)return'';const ks=['valorizaciones','cuaderno','plazo','lookahead','calidad','seguridad','adicionales','informe'];const lb=k=>(VIEWS.find(v=>v[0]===k)||[0,k])[1];
+ return`<section class="lhnew v4new"><div><span class="ey">Nuevo en la versión 4.0</span><h3>Toda la app a colores y con ayuda</h3><p>Cada módulo tiene su color y una ayuda paso a paso con ejemplo. Toca los términos con «?» para ver qué significan. Las valorizaciones se filtran por título y el Gantt se pinta por especialidad.</p><div class="row"><button class="btn pri ib" data-act="v4Go" type="button">${ic('guia')}Ver la guía</button><button class="btn lhw" data-act="v4X" type="button">Cerrar</button></div></div><div class="lhnf"><div class="v4g">${ks.map(k=>`<span style="--qc:${mCol(k)}">${ic(k)}<small>${esc(lb(k))}</small></span>`).join('')}</div></div></section>`}
+Object.assign(ACT,{v4Go:()=>{PREF.v4News=1;savePref();location.hash='guia'},v4X:()=>{PREF.v4News=1;savePref();rr()}});
+Object.assign(ICP,{alerta:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2h.01"/>'});
 
 /* ================= arranque ================= */
 async function bootV3(){
