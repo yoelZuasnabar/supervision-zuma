@@ -756,6 +756,126 @@ body.lhplay #toast{bottom:150px}
 .lhhoy{bottom:-17px}
 .lht .b span{left:auto;right:6px}
 .lhtb.on,.lhtb.on .ic{color:var(--bg)}
+/* ===== v3.3: plan diario por sectores ===== */
+.zc{display:inline-flex;align-items:center;justify-content:center;gap:4px;font:700 11.5px/1 Sora,sans-serif;font-style:normal;padding:5px 6px;border-radius:7px;background:var(--zc);color:var(--zt);min-width:32px;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 -2px 0 rgba(0,0,0,.12);white-space:nowrap;letter-spacing:.02em}
+.zc.cf{outline:2.5px solid var(--bad);outline-offset:1.5px}
+.zwrap{background:var(--bg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden;margin:0 0 10px}
+.zgrid{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.zgrid table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.zgrid th,.zgrid td{padding:0;border-bottom:1px solid var(--line);vertical-align:middle}
+.zgrid td{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.zgrid .sc{position:sticky;left:0;z-index:3;background:var(--bg);text-align:left;width:236px;min-width:236px;max-width:236px;padding:8px 12px;border-right:1px solid var(--line);box-shadow:6px 0 10px -8px rgba(0,0,0,.25)}
+.zgrid tr.wk th{font:600 12.5px/1.2 Sora,sans-serif;padding:8px 8px;text-align:left;white-space:nowrap;border-left:2px solid var(--bg)}
+.zgrid tr.wk th.sc{font:600 12px/1.2 "IBM Plex Sans",sans-serif;color:var(--mut);background:var(--panel)}
+.zgrid tr.wk th.w0{background:var(--steelbg);color:var(--steel)}
+.zgrid tr.wk th.w1{background:color-mix(in srgb,var(--gold) 16%,var(--bg));color:#9a6a0c}
+.zgrid tr.dy th{width:48px;min-width:48px;max-width:48px;text-align:center;padding:5px 0 7px;font-weight:400;cursor:pointer;background:var(--panel);border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.zgrid tr.dy th.sc{cursor:default;font-weight:600;font-size:13px;color:var(--mut);border-left:0}
+.zgrid tr.dy th small{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.zgrid tr.dy th b{font:600 14px/1.2 Sora,sans-serif}
+.zgrid tr.dy th.su{background:var(--panel2)}
+.zgrid tr.dy th.hy small{color:var(--bad);font-weight:700}
+.zgrid tr.dy th.hy b{display:inline-block;background:var(--bad);color:#fff;border-radius:8px;padding:2px 7px}
+.zgrid tr.dy th.sel{box-shadow:inset 0 -4px 0 var(--gold)}
+.zgrid tr.dy th:not(.sc):hover{background:var(--steelbg)}
+.zgrid td.su{background:color-mix(in srgb,var(--panel2) 60%,var(--bg))}
+.zgrid td.hy{border-left:2px dashed var(--bad)}
+.zgrid tr.gr th.sc{font:600 14px/1.3 Sora,sans-serif;background:var(--panel);border-left:5px solid var(--bc);padding-left:10px}
+.zgrid tr.gr th.sc i{display:none}
+.zgrid tr.gr th.sc span{font:400 12px/1.3 "IBM Plex Sans",sans-serif;color:var(--mut);white-space:nowrap}
+.zgrid tr.gr td{background:var(--panel);position:relative;height:34px}
+.zgrid tr.gr td.gl::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--bc)}
+.zgrid tr.gr td.gl.s::after{left:50%}
+.zgrid tr.gr td.gl.e::after{right:50%}
+.zgrid tr.gr td.gl.s::before{content:"";position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:8px;height:8px;border-radius:50%;border:2px solid var(--bc);background:var(--bg);z-index:1}
+.zgrid tr.gr td.gl.e:not(.s)::before{content:"";position:absolute;left:calc(50% - 8px);top:calc(50% - 6px);border:6px solid transparent;border-left:9px solid var(--bc);border-right:0;z-index:1}
+.zgrid tr.ar th.sc{border-left:5px solid color-mix(in srgb,var(--bc) 55%,transparent);padding-left:10px}
+.zgrid tr.ar th.sc button{font:inherit;font-weight:600;font-size:14px;line-height:1.3;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zgrid tr.ar th.sc button:hover{color:var(--steel);text-decoration:underline}
+.zgrid tr.ar th.sc>span{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-weight:400}
+.zgrid tr.ar th.sc .rw{color:#a2620a;font-weight:600}
+.zgrid tr.ar.dn th.sc button{text-decoration:line-through;color:var(--mut)}
+.zgrid tr.ar.dn td.in{opacity:.55}
+.zgrid td.in{background:color-mix(in srgb,var(--bc) 11%,var(--bg))}
+.zgrid td.in.su{background:color-mix(in srgb,var(--bc) 7%,var(--panel2))}
+.zcell{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;width:100%;min-height:50px;padding:4px 3px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.zcell:hover{background:color-mix(in srgb,var(--bc) 18%,transparent)}
+.zcell:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.zcell .pl{color:color-mix(in srgb,var(--bc) 70%,var(--mut));font:600 18px/1 Sora,sans-serif;opacity:.45}
+.zcell:hover .pl{opacity:1}
+.zcell small{font-size:10.5px;color:var(--mut)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mut);margin:0 0 18px}
+.zlg{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.zlg b{color:var(--ink);font-weight:600;margin-right:2px}
+.zlg .lgh{display:inline-block;width:0;height:16px;border-left:2px dashed var(--bad)}
+/* mapa del día */
+.zmap{margin:0 0 18px}
+.zmh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zmh h3{margin:2px 0 0}
+.zmg{margin-top:12px}
+.zgl{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.zmz{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.zmc{display:grid;align-content:start;border-radius:14px;overflow:hidden;border:2px solid var(--zc);background:var(--bg);box-shadow:var(--sh);min-height:92px}
+.zmc>b{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--zc);color:var(--zt);font:700 18px/1 Sora,sans-serif;padding:10px 12px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 8px,transparent 8px 16px)}
+.zmc>b em{font:700 10.5px/1 "IBM Plex Sans",sans-serif;font-style:normal;background:#fff;color:var(--bad);padding:3px 6px;border-radius:99px}
+.zmc>span{padding:7px 12px;font-size:13.5px;line-height:1.35;border-top:1px solid var(--line)}
+.zmc>b+span{border-top:0}
+.zmc>span.fr{color:var(--mut);font-style:italic}
+.zmc.free{border-style:dashed;box-shadow:none}
+.zmc.free>b{background:color-mix(in srgb,var(--zc) 22%,var(--bg));color:var(--ink);background-image:none}
+.zmc.cf{box-shadow:0 0 0 3px var(--badbg)}
+.zmap.cmp{border-left:4px solid var(--gold)}
+.zmap.cmp .zmz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+/* selector en la hoja inferior */
+.zpk h4,.ztr h4{font:600 14px/1.3 Sora,sans-serif;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.zch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.zc{font-size:15px;padding:0 14px;min-width:58px;min-height:46px;border:2px solid transparent;opacity:.42;cursor:pointer;flex-direction:column;gap:2px}
+button.zc.on{opacity:1;border-color:var(--ink);transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+button.zc small{font:600 9.5px/1 "IBM Plex Sans",sans-serif;opacity:.95}
+button.zc.busy:not(.on){opacity:.6}
+.zpa{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ztr{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel)}
+.ztr .note{margin:0 0 8px}
+.ztr .btn .zc{min-width:28px;padding:4px 5px;font-size:11px}
+.zar{color:var(--mut);font-size:12px;margin:0 1px}
+/* editor de zonas */
+.lhzcfg>summary span{display:flex;align-items:center;gap:8px}
+.zcg{padding:12px 0;border-bottom:1px solid var(--line)}
+.zcgh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.zcgh .inp{max-width:17em;font-weight:600}
+.zed{display:inline-flex;align-items:center;gap:3px;border-radius:10px;padding:4px;background:var(--zc);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.zed input{width:4.6em;min-height:34px;font:700 14px/1 Sora,sans-serif;color:var(--zt);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:7px;text-align:center;text-transform:uppercase}
+.zed .zcol{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:conic-gradient(#e8892b,#d64545,#c9408f,#7b5cd6,#2f7fd1,#1595a8,#2a9d6b,#d9a514,#e8892b);cursor:pointer;flex:none}
+.zed .zx{width:28px;height:28px;border:0;border-radius:7px;background:rgba(0,0,0,.18);color:var(--zt);font:700 16px/1 Sora,sans-serif;cursor:pointer}
+/* figura del tren */
+.ztf{margin:10px 0 4px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ztf figcaption{font-size:13.5px;color:var(--mut);margin-bottom:8px}
+.ztf figcaption b{color:var(--ink)}
+.ztren{display:grid;grid-template-columns:7.5em repeat(var(--d),minmax(0,1fr));gap:4px;align-items:center;font-size:12px}
+.ztren .h{color:var(--mut);text-align:center;font-size:11px;white-space:nowrap}
+.ztren .n{font-weight:600;font-size:12.5px;line-height:1.2}
+.ztren .c{height:28px;display:grid;place-items:center;border-radius:6px}
+.ztren .c.e{background:var(--panel)}
+.ztren .c .zc{width:100%;height:100%;min-width:0;padding:0;border-radius:6px}
+.ztf .note{margin:8px 0 0}
+@media(max-width:700px){
+ .zgrid .sc{width:138px;min-width:138px;max-width:138px;padding:7px 8px}
+ .zgrid tr.ar th.sc button{font-size:13px}
+ .zgrid tr.ar th.sc>span{font-size:11px}
+ .zgrid tr.dy th{width:44px;min-width:44px;max-width:44px}
+ .zgrid tr.gr th.sc{font-size:13px}
+ .zgrid tr.gr th.sc span{display:block}
+ .zmz{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ztren{grid-template-columns:5.6em repeat(var(--d),minmax(0,1fr));gap:3px}
+ .ztren .n{font-size:11px}.ztren .h{font-size:9.5px}
+ .zcgh{flex-wrap:wrap}
+}
+@media print{.zgrid{overflow:visible}}
+.lhcall.bad{grid-template-columns:auto minmax(0,1fr);background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.lhcall.bad>.ic{color:var(--bad)}
+.zgrid tr.dy th.sc{text-align:left}
+.zmap.cmp .zmc{min-height:70px}
+.zmap.cmp .zmc>b{font-size:16px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -764,7 +884,7 @@ body.lhplay #toast{bottom:150px}
   <div class="brand">
    <svg class="iso" viewBox="0 0 200 200" role="img" aria-label="ZUMA Ingenieros"><polygon points="66,30 176,30 176,64 24,64" fill="#FFFFFF"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="#E3A72F"/><polygon points="24,136 176,136 134,170 24,170" fill="#FFFFFF"/></svg>
    <div class="wm" aria-hidden="true"><b>ZUMA</b><i>INGENIEROS</i></div>
-   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.2 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
+   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.3 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
    <button class="hb" id="hlock" data-act="lockNow" type="button" aria-label="Bloquear la app" title="Bloquear la app" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="rot" id="rot"></div>
@@ -817,7 +937,7 @@ const CONC=LEAF.map(x=>{const m=x.d.match(/F'C\s*=?\s*(\d{3})/);if(!m||/ENCOFRAD
 const ACERO_REQ=r2(LEAF.filter(x=>x.u==='kg'&&/ACERO/.test(x.d)).reduce((a,x)=>a+x.m,0));
 const MAT0=[['cem','Cemento portland tipo I (42.5 kg)','bol',4882.88],['ace','Acero corrugado fy=4200 grado 60','kg',28386.38],['pch','Piedra chancada 1/2"','m3',255.04],['agr','Arena gruesa','m3',223.90],['afi','Arena fina','m3',29.17],['hor','Hormigón','m3',182.67],['pgr','Piedra grande máx. 6"','m3',72.72],['afr','Afirmado','m3',1018.16],['are','Arenilla','m3',139.03],['gra','Material granular','m3',109.44],['lkk','Ladrillo KK 18 huecos 23×12.5×9 cm','und',16848],['lpa','Ladrillo pandereta','und',11183.67],['lte','Ladrillo para techo 15×30×30 cm','und',1224.33],['col','Columna metálica 500×200×4.5 mm × 7 m','und',14],['arc','Tubo rectangular 400×200×4.5 mm (arcos)','m',183.40],['pz','Perfil Z 240×80×20×2.5 mm','m',789.33],['cob','Cobertura TR4 0.45 mm AZ-200','m2',1029.17],['epo','Pintura epóxica','gal',39.61],['cur','Aditivo curador','gal',98.80],['mad','Madera tornillo para encofrado','p2',6683.86]];
 const GGV=187690.22;
-const VER='3.2 Experto';
+const VER='3.3 Experto';
 const ISO=(bar,dia='#E3A72F',w=40)=>`<svg width="${w}" height="${w}" viewBox="0 0 200 200" aria-hidden="true"><polygon points="66,30 176,30 176,64 24,64" fill="${bar}"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="${dia}"/><polygon points="24,136 176,136 134,170 24,170" fill="${bar}"/></svg>`;
 const LOCKUP=`<div style="display:flex;align-items:center;gap:10px">${ISO('#11284A','#E3A72F',46)}<div style="line-height:1"><div style="font:800 21px/1 Archivo,Arial,sans-serif;letter-spacing:.24em;color:#11284A">ZUMA</div><div style="font:700 8.5px/1 Archivo,Arial,sans-serif;letter-spacing:.42em;color:#B07D17;margin-top:6px">INGENIEROS</div></div></div>`;
 
@@ -1683,7 +1803,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classLi
 const LKE={'01':'Obras provisionales','02':'Estructuras','03':'Arquitectura y acabados','04':'Instalaciones sanitarias','05':'Instalaciones eléctricas'};
 const LKS={'01':'Provisionales','02':'Estructuras','03':'Acabados','04':'Sanitarias','05':'Eléctricas'};
 const LKCOL={'01':'var(--mut)','02':'var(--steel)','03':'var(--acc)','04':'var(--okc)','05':'var(--warn)'};
-const LKT=[['hoy','Hoy'],['plan','Lookahead'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
+const LKT=[['hoy','Hoy'],['plan','Lookahead'],['dia','Plan diario'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
 const RTIP=['Materiales','Mano de obra','Equipos','Información o diseño','Liberación de calidad','Actividad previa','Permisos o entidad','Seguridad','Otro'];
 const CNC=['Falta de materiales','Falta de mano de obra','Equipo no disponible o averiado','Información o diseño pendiente','Actividad previa no terminada','Clima (lluvia, granizo, helada)','Programación optimista','Trabajo rehecho por calidad','Permisos o decisión de la entidad','Paralización por seguridad','Otro'];
 const LKRESP=['Contratista','Residente de obra','Supervisor','Entidad','Proyectista','Almacén y logística','Maestro de obra','Responsable SSOMA','Laboratorio'];
@@ -1769,7 +1889,7 @@ function lkTplFor(a){const r=(LKTPL.find(x=>x[0](a))||LKTPL[LKTPL.length-1])[1];
 
 
 /* ---------- resumen del día: secciones que se pueden quitar ---------- */
-const LKSEC=[['hoy','Actividades de hoy'],['prox','Por iniciar en 3 días'],['late','Atrasadas'],['restr','Restricciones por liberar'],['acu','Acuerdos vencidos'],['grua','Grúa e izajes'],['cal','Calidad'],['hito','Próximo hito']];
+const LKSEC=[['hoy','Actividades de hoy'],['prox','Por iniciar en 3 días'],['late','Atrasadas'],['restr','Restricciones por liberar'],['acu','Acuerdos vencidos'],['grua','Grúa e izajes'],['cal','Calidad'],['hito','Próximo hito'],['sec','Hoy por sector']];
 const lkInc=k=>!(S.lkcfg&&S.lkcfg.inc&&S.lkcfg.inc[k]===false);
 function lkResumen(voz){const o=S.obra,pl=plazoInfo(),A=calcAll(),ld=lastData(A),h=hoy(),W=lkWin();const P=x=>voz?Math.round((x||0)*100)+' por ciento':pc(x,0);const out=[];
  if(voz){out.push(`Resumen de obra del ${fdw(h)}. ${o.corto}.`)}else{out.push(`*Resumen de obra · ${fdw(h)} de ${D(h).getFullYear()}*`,`${o.corto} · CUI ${o.cui}`)}
@@ -1792,6 +1912,8 @@ function lkResumen(voz){const o=S.obra,pl=plazoInfo(),A=calcAll(),ld=lastData(A)
  sec('grua','Grúa e izajes de hoy',gr.map(g=>voz?`De ${g.hi} a ${g.hf}, ${g.eq||'equipo'}: ${g.act||'izaje'}${g.pi?'':'. Falta el plan de izaje'}${conf[g.id]?'. Tiene cruce de horario':''}.`:`${g.hi}–${g.hf} ${g.eq||'Equipo'} · ${g.act||'izaje'}${g.ub?' ('+g.ub+')':''}${g.pi?'':' · ⚠ sin plan de izaje'}${conf[g.id]?' · ⚠ cruce de horario':''}`),`Izajes programados hoy: ${gr.length}.`);
  const q=lkCal();const ql=[];if(q.rot.length)ql.push(voz?`Toca romper probetas de ${lkN(q.rot.length,'vaciado','vaciados')}.`:`Roturas de probetas hoy: ${q.rot.map(x=>x.d+' días del '+fds(x.v.fecha)).join(', ')}`);if(q.obs)ql.push(voz?`${lkN(q.obs,'control observado','controles observados')} por levantar.`:`Protocolos y controles observados por levantar: ${q.obs}`);if(q.mal)ql.push(voz?`${lkN(q.mal,'ensayo de concreto','ensayos de concreto')} no cumple.`:`Ensayos de concreto que no cumplen: ${q.mal}`);
  sec('cal','Calidad',ql,'En calidad:');
+ const zl=[];lkZG().forEach(g=>g.z.forEach(z=>{const A=lkZAt(h,z.id);if(A.length)zl.push(voz?`En ${z.c}: ${A.map(a=>a.t).join(' y ')}.`:`${z.c}: ${A.map(a=>a.t).join(' + ')}${A.length>1?' ⚠ cruce':''}`)}));
+ sec('sec','Hoy por sector',zl,'Por sector:');
  const hi=lkNextHito();if(hi&&lkInc('hito')){const r=dif(h,hi.f);if(voz)out.push(`Próximo hito: ${hi.t}, el ${fdl(hi.f)}, ${r?'en '+lkN(r,'día','días'):'hoy'}.`);else out.push('',`*Próximo hito:* ${hi.t} · ${fd(hi.f)} (${r?'en '+lkN(r,'día','días'):'hoy'})`)}
  if(!voz)out.push('',`— Supervisión · ${o.supervisor||'ZUMA Ingenieros'}`);
  return voz?out.filter(Boolean).join(' '):out.join('\n')}
@@ -1836,6 +1958,8 @@ const LKG={
  meta:['Meta semanal','Lo que una actividad larga debe avanzar esta semana. Permite medir en el PPC actividades que duran varias semanas.','«Rellenos»: meta de la semana, compactar las capas 1 y 2 de la losa.'],
  hito:['Hito','Fecha clave que no debe moverse: fin de una etapa, entrega o inspección. Sirve para saber si el plazo está en riesgo.','Fin de la estructura metálica antes de iniciar la cobertura.'],
  critica:['Ruta crítica','Actividades que, si se atrasan, atrasan el fin de la obra. Se vigilan primero.','La estructura metálica y la cobertura están en la ruta crítica de Huanchos.'],
+ sector:['Sectorización','Dividir la obra en zonas parecidas (sectores) para que cada cuadrilla haga un sector por día y avance en orden, sin esperas ni cruces.','La losa deportiva dividida en S1, S2, S3 y S4.'],
+ tren:['Tren de actividades','Las cuadrillas pasan por los mismos sectores una detrás de otra, como vagones: cada una entra al sector que dejó la anterior.','Lunes trazo en S1; martes trazo en S2 y encofrado en S1; miércoles trazo en S3, encofrado en S2 y acero en S1.'],
  izaje:['Plan de izaje','Documento que define el equipo, la capacidad, los aparejos, el radio de trabajo y el personal certificado para levantar una carga. Se exige antes de cada izaje.','Antes de montar los arcos de 400×200 mm con camión grúa.']};
 const lkTerm=(k,l)=>`<button class="term" data-act="lkTerm" data-k="${k}" type="button">${l||LKG[k][0]}</button>`;
 const LKHELP={
@@ -1844,9 +1968,10 @@ const LKHELP={
  semana:['Cómo medir la semana',['El lunes revisa qué actividades deben terminar esta semana; a las largas ponles una meta.','Al cierre marca «Cumplida» o «No cumplida». Las que terminan a tiempo se marcan solas.','Si no se cumplió, elige la causa: así sabrás qué corregir la próxima semana.'],'Se comprometieron 4 y se cumplieron 3: PPC = 3 ÷ 4 = 75 %, por debajo de la meta de 80 %.'],
  avance:['Cómo leer el avance',['Programado: lo que cada actividad debía llevar hoy según sus fechas.','Real: el avance que marcaste. Si va detrás del programado, la actividad está retrasada.','Atrasada: ya pasó su fecha de fin y no está terminada. Reprográmala o márcala como terminada.'],''],
  acuerdos:['Cómo llevar los acuerdos',['En cada reunión anota el acuerdo, el responsable y hasta cuándo.','Pulsa «Al cuaderno» para dejar constancia en un asiento.','Marca «Cumplido» cuando se cumpla. Los vencidos salen en Inicio y en el resumen.'],''],
+ dia:['Cómo usar el plan diario',['Cada columna es un día y la roja es hoy. Toca una casilla de una actividad para elegir en qué sector trabaja ese día.','Con «Repartir en tren» llenas los sectores en orden hasta el fin de la actividad, sin domingos.','Si un sector sale con borde rojo, dos actividades caen el mismo día en el mismo sector: revisa si las cuadrillas se estorban.'],'«Vaciado de losa» del miércoles al sábado: S1 el miércoles, S2 el jueves, S3 el viernes y S4 el sábado.',()=>lkTrenFig()],
  grua:['Cómo reservar la grúa',['Reserva el equipo con fecha y horario para cada izaje.','Si dos reservas del mismo equipo se cruzan, la barra se pone roja.','Marca el plan de izaje y los certificados del operador antes del izaje: sin ellos, no debería ejecutarse.'],'']};
 function lkHelp(k){const x=LKHELP[k];if(!x)return'';UI.lkHelpT=UI.lkHelpT||{};const hid=PREF.lkHelpH&&PREF.lkHelpH[k];const open=UI.lkHelpT[k]!=null?UI.lkHelpT[k]:!hid;
- return`<details class="lhhelp" data-help="${k}" ${open?'open':''}><summary>${ic('bulb')}<span>${esc(x[0])}</span></summary><div><ol>${x[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${x[2]?`<p class="lhej"><b>Ejemplo:</b> ${esc(x[2])}</p>`:''}${hid?'':`<button class="lnkb" data-act="lkHelpHide" data-k="${k}" type="button">Entendido, mostrarla cerrada</button>`}</div></details>`}
+ return`<details class="lhhelp" data-help="${k}" ${open?'open':''}><summary>${ic('bulb')}<span>${esc(x[0])}</span></summary><div><ol>${x[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${x[2]?`<p class="lhej"><b>Ejemplo:</b> ${esc(x[2])}</p>`:''}${x[3]?x[3]():''}${hid?'':`<button class="lnkb" data-act="lkHelpHide" data-k="${k}" type="button">Entendido, mostrarla cerrada</button>`}</div></details>`}
 function lkSteps(){const o=S.obra;const evald=S.lka.some(a=>Object.values(a.w||{}).some(x=>x.e==='ok'||x.e==='no'))||lkHistWeeks(8).some(w=>w<lkMon(hoy())&&lkPPC(w).ppc!=null);
  return[
  {k:'ini',t:'Registra la fecha de inicio del plazo',d:'Con ella las actividades del Gantt caen en su fecha real.',ok:!!o.inicio,v:'plan'},
@@ -1862,8 +1987,8 @@ function lkOnb(){if(PREF.lkOnbHide)return'';const st=lkSteps();const n=st.filter
 
 /* ---------- piezas de interfaz ---------- */
 function lkBadges(){const h=hoy(),t1=addD(h,1);let rv=0;S.lka.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(lkRV(r))rv++})});
- return{plan:S.lka.filter(a=>lkLate(a)).length,restr:rv,acuerdos:S.lkc.filter(c=>c.e==='Pendiente'&&c.fc&&c.fc<h).length,grua:Object.keys(lkgConf(h)).length+S.lkg.filter(g=>g.e==='Programada'&&(g.fecha===h||g.fecha===t1)&&!g.pi).length}}
-const LKTI={hoy:'inicio',plan:'lookahead',restr:'restr',semana:'ppc',avance:'avance',acuerdos:'acuerdo',grua:'grua',guia:'guia'};
+ return{plan:S.lka.filter(a=>lkLate(a)).length,dia:Object.keys(lkZConf()).filter(k=>k.split('|')[0]>=h).length,restr:rv,acuerdos:S.lkc.filter(c=>c.e==='Pendiente'&&c.fc&&c.fc<h).length,grua:Object.keys(lkgConf(h)).length+S.lkg.filter(g=>g.e==='Programada'&&(g.fecha===h||g.fecha===t1)&&!g.pi).length}}
+const LKTI={hoy:'inicio',plan:'lookahead',dia:'dia',restr:'restr',semana:'ppc',avance:'avance',acuerdos:'acuerdo',grua:'grua',guia:'guia'};
 const lkTabs=()=>{const b=lkBadges();return`<nav class="lhtabs" aria-label="Secciones del lookahead"><div class="lhts">${LKT.map(([k,l])=>`<button class="lhtb${UI.lk===k?' on':''}" data-act="lkTab" data-v="${k}" type="button"${UI.lk===k?' aria-current="page"':''}>${ic(LKTI[k])}<span>${l}</span>${b[k]?`<i class="bd" aria-label="${b[k]} por atender">${b[k]}</i>`:''}</button>`).join('')}</div></nav>`};
 const lkTag=([c,t])=>`<span class="tag ${c}">${esc(t)}</span>`;
 const lkEmpty=(i,t,p,btn='')=>`<div class="lhempty"><span class="ei">${ic(i)}</span><b>${t}</b><p>${p}</p>${btn?`<div class="row" style="justify-content:center">${btn}</div>`:''}</div>`;
@@ -1875,8 +2000,8 @@ const lkLists=()=>`<datalist id="lhResp">${LKRESP.map(x=>`<option value="${esc(x
 const lkF=(l,name,v='',ty='text',ex='',cls='')=>`<label class="f${cls?' '+cls:''}"><span>${esc(l)}</span><input type="${ty}" name="${name}" value="${esc(v)}" ${ty==='text'&&/\bnum\b/.test(ex)?'inputmode="decimal" data-num="1"':''} ${ex.replace(/\bnum\b/,'')}></label>`;
 const pOpts3=()=>[['','Sin partida'],...PRES.filter(x=>x.lv<=3).map(x=>[x.c,x.c+' '+cap(x.d).slice(0,58)])];
 
-V.lookahead=()=>{UI.lk=UI.lk||'hoy';const t=UI.lk;const f={hoy:lkVHoy,plan:lkVPlan,restr:lkVRestr,semana:lkVSemana,avance:lkVAvance,acuerdos:lkVAcuerdos,grua:lkVGrua,guia:lkVGuia}[t]||lkVHoy;return lkTabs()+`<div class="lhview">${f()}</div>`+lkLists()};
-V.lookahead.after=()=>{const c=$('.lhts'),a=$('.lhtb.on');if(c&&a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.offsetWidth/2);spUI()};
+V.lookahead=()=>{UI.lk=UI.lk||'hoy';const t=UI.lk;const f={hoy:lkVHoy,plan:lkVPlan,dia:lkVDia,restr:lkVRestr,semana:lkVSemana,avance:lkVAvance,acuerdos:lkVAcuerdos,grua:lkVGrua,guia:lkVGuia}[t]||lkVHoy;return lkTabs()+`<div class="lhview">${f()}</div>`+lkLists()};
+V.lookahead.after=()=>{const c=$('.lhts'),a=$('.lhtb.on');if(c&&a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.offsetWidth/2);spUI();const g=$('.zgrid');if(g){const t=g.querySelector('tr.dy th.hy'),sc=g.querySelector('th.sc');g.scrollLeft=UI.lkZsl!=null?UI.lkZsl:t&&sc?Math.max(0,t.offsetLeft-sc.offsetWidth-t.offsetWidth):0;g.addEventListener('scroll',()=>{UI.lkZsl=g.scrollLeft},{passive:true})}};
 
 /* ---------- pestaña Hoy: portada, primeros pasos y tablero ---------- */
 function lkHero(){const o=S.obra,h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A),pl=plazoInfo();
@@ -1923,7 +2048,8 @@ function lkVHoy(){const h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A);
   {i:'restr',t:'Restricciones',val:lkN(rP,'por liberar','por liberar'),viz:rT?mvBar([[rL/rT,'var(--okc)'],[(rP-rV)/rT,'var(--warn)'],[rV/rT,'var(--bad)']]):'',s:rT?`${pc(rL/rT,0)} liberadas${rV?' · '+lkN(rV,'vencida','vencidas'):''}`:'Sin restricciones registradas',c:rV?'bad':'warn',v:'restr'},
   {i:'entreg',t:'Entregables',val:ace?fm(ace,0)+' kg de acero':'Sin ingresos',viz:ace?mvBar([[ace/aceR,'var(--mut)']]):'',s:ace?`${pc(ace/aceR,0)} del acero requerido${cem?' · '+fm(cem,0)+' bolsas de cemento':''}`:'Acero y cemento en obra',c:'mut',h:'calidad',cal:'materiales'},
   nx?{i:'next',t:'Próxima tarea',val:esc(nx.t),sm:true,s:`Inicia ${fds(nx.ini)}${nx.src==='gantt'?' · del Gantt':''}`,c:'dash',v:'plan'}:{i:'next',t:'Próxima tarea',val:'Aparece sola aquí',sm:true,s:'Cuando registres actividades o la fecha de inicio',c:'dash',v:'plan'}];
- return lkHero()+lkOnb()+`<h2 class="lhh2">Tablero de la obra</h2><div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
+ const zHoy=S.lka.some(a=>lkZd(a,h).length);
+ return lkHero()+(zHoy?lkZMap(h,true):'')+lkOnb()+`<h2 class="lhh2">Tablero de la obra</h2><div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
  <p class="note">Toca una tarjeta para ver el detalle. Avance, calidad y entregables vienen de Valorizaciones y Calidad; lo demás, de las actividades del lookahead.</p>`}
 
 /* ---------- pestaña Lookahead ---------- */
@@ -1953,7 +2079,7 @@ function lkPanel(a){const id=a.id;const E=(k,ty='')=>`data-edit="lka|${id}|${k}$
  <label class="f"><span>Avance real (%)</span><input class="inp" inputmode="decimal" ${E('av','num')} value="${esc(a.av??0)}"></label>
  <label class="f"><span>Término real</span><input class="inp" type="date" ${E('ff')} value="${esc(a.ff||'')}"></label>
  <label class="f full"><span>Nota</span><input class="inp" ${E('o')} value="${esc(a.o||'')}"></label></div></details>
- <div class="row lhpf"><button class="btn sm" data-act="lkDup" data-id="${id}" type="button">Duplicar</button><button class="btn sm dg" data-act="lkDel" data-id="${id}" type="button">Eliminar</button><button class="btn sm" data-act="lkTog" data-id="${id}" type="button">${ic('x')} Cerrar</button></div></div>`}
+ <div class="row lhpf"><button class="btn sm ib" data-act="lkTab" data-v="dia" type="button">${ic('dia')}Sectores por día</button><button class="btn sm" data-act="lkDup" data-id="${id}" type="button">Duplicar</button><button class="btn sm dg" data-act="lkDel" data-id="${id}" type="button">Eliminar</button><button class="btn sm" data-act="lkTog" data-id="${id}" type="button">${ic('x')} Cerrar</button></div></div>`}
 function lkVPlan(){const W=lkWin(),o=S.obra,h=hoy();const weeks=[...Array(W.n)].map((_,i)=>addD(W.ws,7*i));const espHas=Object.keys(LKE).filter(e=>S.lka.some(a=>lkEspOf(a)===e&&(lkInWin(a,W)||lkLate(a))));let esp=UI.lkEsp||'todas';if(esp!=='todas'&&!espHas.includes(esp))esp=UI.lkEsp='todas';
  let L=S.lka.filter(a=>lkInWin(a,W)||lkLate(a)||a.id===UI.lkOpen);if(UI.lkHide)L=L.filter(a=>!lkDone(a));if(esp!=='todas')L=L.filter(a=>lkEspOf(a)===esp);L=lkSorted(L);
  const all=S.lka.filter(a=>lkInWin(a,W));const lis=all.filter(a=>!lkDone(a)&&!lkPend(a).length).length,conR=all.filter(a=>!lkDone(a)&&lkPend(a).length).length,ter=all.filter(lkDone).length;
@@ -2092,11 +2218,12 @@ function lkSubmit(id,d){
  if(id==='fLkr'){const a=S.lka.find(x=>x.id===d.aid);if(!a||!d.d){toast('Escribe la restricción');return false}a.r=a.r||[];a.r.push({id:uid(),t:d.t||'Otro',d:d.d,resp:d.resp||'',f:d.f||'',ok:false,fl:''});UI.lkOpen=a.id;toast('Restricción agregada');return}
  if(id==='fLkh'){if(!d.t||!d.f){toast('Escribe el hito y su fecha');return false}S.lkh.push({id:uid(),t:d.t,f:d.f,fr:''});UI.lkHO=true;toast('Hito agregado');return}
  if(id==='fLkc'){if(!d.t){toast('Escribe el acuerdo');return false}S.lkc.push({id:uid(),fecha:d.fecha||hoy(),t:d.t,resp:d.resp||'',fc:d.fc||'',e:'Pendiente'});UI.lkAd=d.fecha;UI.lkAcO=true;toast('Acuerdo registrado');return}
+ if(id==='fLkzg'){const cs=String(d.z||'').split(/[,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean).slice(0,12);if(!d.n||!cs.length){toast('Escribe el nombre del grupo y sus códigos');return false}const used=lkZG().reduce((s,x)=>s+x.z.length,0);lkZG().push({id:uid(),n:d.n,z:cs.map((c,i)=>({id:uid(),c:c.slice(0,10),k:(used+i)%ZCOL.length}))});UI.lkZcfgO=true;toast('Grupo creado con '+lkN(cs.length,'zona','zonas'));return}
  if(id==='fLkct'){const t=lkTel(d.tel);if(!d.n||t.length<9){toast('Escribe el nombre y un celular válido');return false}lkContacts().push({id:uid(),n:d.n,tel:t});UI.lkCfgO=true;toast('Contacto guardado');return}
  if(id==='fLkg'){const a=hm(d.hi),b=hm(d.hf);if(a==null||b==null||b<=a){toast('La hora de fin debe ser después de la de inicio');return false}const g={id:uid(),fecha:d.fecha||hoy(),hi:d.hi,hf:d.hf,eq:d.eq||'Camión grúa',act:d.act||'',ub:d.ub||'',resp:d.resp||'',o:d.o||'',pi:!!d.pi,cert:!!d.cert,e:'Programada'};S.lkg.push(g);UI.lkD=g.fecha;UI.lkGO=true;const c=lkgConf()[g.id];toast(c?'Reservado, pero se cruza con '+c.map(x=>x.hi+'–'+x.hf).join(', '):'Reserva registrada');return}}
 const lkAct=b=>S.lka.find(x=>x.id===b.dataset.id);
 Object.assign(ACT,{
- lkTab:b=>{UI.lk=b.dataset.v;UI.lkAcO=UI.lkGO=UI.lkHO=false;rr();window.scrollTo(0,0)},
+ lkTab:b=>{UI.lk=b.dataset.v;UI.lkZsl=null;UI.lkAcO=UI.lkGO=UI.lkHO=false;rr();window.scrollTo(0,0)},
  lkGo:b=>{if(b.dataset.h){if(b.dataset.cal)UI.cal=b.dataset.cal;location.hash='#'+b.dataset.h;return}const[v,e]=(b.dataset.v||'hoy').split('|');UI.lk=v;if(e)UI.lkEsp=e;rr();window.scrollTo(0,0)},
  lkSem:b=>{S.lkcfg.sem=+b.dataset.v;touch();rr()},
  lkEsp:b=>{UI.lkEsp=b.dataset.v;rr()},
@@ -2167,17 +2294,18 @@ function lkSheets(){const W=lkWin();const yes=b=>b?'Sí':'No';
  ['Causas no cumplimiento',cau],
  ['Acuerdos',[['Reunión','Acuerdo','Responsable','Cumplir hasta','Estado','Fecha de cierre','Asiento'],...S.lkc.slice().sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||'')).map(c=>[c.fecha||'',c.t,c.resp||'',c.fc||'',c.e,c.f||'',c.asi||''])]],
  ['Grúa e izajes',[['Fecha','Desde','Hasta','Equipo','Actividad','Frente','Responsable','Plan de izaje','Certificados','Estado','Nota'],...S.lkg.slice().sort((a,b)=>(a.fecha+a.hi).localeCompare(b.fecha+b.hi)).map(g=>[g.fecha,g.hi,g.hf,g.eq,g.act,g.ub,g.resp,yes(g.pi),yes(g.cert),g.e,g.o])]],
- ['Hitos',[['Hito','Fecha meta','Fecha real','Estado'],...lkHitos().map(x=>[x.t,x.f||'',x.fr||'',lkHitEst(x)[1]])]]]}
+ ['Hitos',[['Hito','Fecha meta','Fecha real','Estado'],...lkHitos().map(x=>[x.t,x.f||'',x.fr||'',lkHitEst(x)[1]])]],
+ ['Plan diario por sector',[['Fecha','Día','Actividad','Especialidad','Frente','Sectores','Cruce con'],...acts.flatMap(a=>Object.keys(a.z||{}).sort().filter(d=>lkZd(a,d).length).map(d=>{const ids=lkZd(a,d);const ot=[...new Set(ids.flatMap(id=>lkZAt(d,id).filter(x=>x!==a).map(x=>x.t)))];return[d,DIAS[D(d).getDay()],a.t,LKE[lkEspOf(a)],a.ub||'',ids.map(id=>lkZ(id).z.c).join(', '),ot.join('; ')]})).sort((x,y)=>x[0].localeCompare(y[0]))]]]}
 function lkDocHTML(){const W=lkWin(),o=S.obra,h=hoy();const days=[...Array(W.days)].map((_,i)=>addD(W.ws,i));const weeks=[...Array(W.n)].map((_,i)=>addD(W.ws,7*i));
  const L=lkSorted(S.lka.filter(a=>lkInWin(a,W)||lkLate(a)));const grp={};L.forEach(a=>{(grp[lkEspOf(a)]=grp[lkEspOf(a)]||[]).push(a)});const nc=6+W.days;
- const cells=a=>days.map(d=>{const on=a.ini<=d&&a.fin>=d;const su=D(d).getDay()===0;return`<td class="d${on?(lkLate(a)?' lt':a.cr?' cr':' on'):''}${su?' su':''}${d===h?' hy':''}"></td>`}).join('');
+ const cells=a=>days.map(d=>{const on=a.ini<=d&&a.fin>=d;const su=D(d).getDay()===0;const zs=on?lkZd(a,d).map(id=>lkZ(id).z):[];if(zs.length){const z=zs[0];return`<td class="d zd${su?' su':''}${d===h?' hy':''}" style="background:${ZCOL[(num(z.k)||0)%ZCOL.length]};color:${zTx(num(z.k)||0)}">${esc(zs.map(x=>x.c).join('/'))}</td>`}return`<td class="d${on?(lkLate(a)?' lt':a.cr?' cr':' on'):''}${su?' su':''}${d===h?' hy':''}"></td>`}).join('');
  const rs=[];L.forEach(a=>{if(!lkDone(a))(a.r||[]).forEach(r=>{if(!r.ok)rs.push({a,r})})});rs.sort((x,y)=>(x.r.f||'9').localeCompare(y.r.f||'9'));
  const ac=S.lkc.filter(c=>c.e==='Pendiente').sort((a,b)=>(a.fc||'9').localeCompare(b.fc||'9'));
- const css=`<style>.lk td.d{padding:0;width:13px;height:16px}.lk td.on{background:#2f6f99}.lk td.cr{background:#e2571e}.lk td.lt{background:#c42b2b}.lk td.su{background-color:#eef1f4}.lk td.on.su,.lk td.cr.su{opacity:.75}.lk td.hy{box-shadow:inset 2px 0 0 #c42b2b}.lk th.dd{padding:2px 0;text-align:center;font-size:8.5px;width:13px}.lk td.a{min-width:190px}.lg{display:flex;gap:14px;margin:6px 0;color:#5b6975}.lg i{display:inline-block;width:14px;height:9px;margin-right:4px;vertical-align:middle}</style>`;
+ const css=`<style>.lk td.d{padding:0;width:13px;height:16px}.lk td.on{background:#c9dced}.lk td.cr{background:#8fb3d1}.lk td.zd{font:700 7.5px/1 Arial,sans-serif;text-align:center;padding:0 1px;box-shadow:inset 0 0 0 1px #fff}.lk td.lt{background:#c42b2b}.lk td.su{background-color:#eef1f4}.lk td.on.su,.lk td.cr.su{opacity:.75}.lk td.hy{box-shadow:inset 2px 0 0 #c42b2b}.lk th.dd{padding:2px 0;text-align:center;font-size:8.5px;width:13px}.lk td.a{min-width:190px}.lg{display:flex;gap:14px;margin:6px 0;color:#5b6975}.lg i{display:inline-block;width:14px;height:9px;margin-right:4px;vertical-align:middle}</style>`;
  const body=docHead('Programación a corto plazo (lookahead)',`${W.n} semanas · ${fd(W.ws)} al ${fd(W.we)}`)+datosHTML([W.ws,W.we])+css+
  `<table class="lk"><thead><tr><th rowspan="2">Actividad</th><th rowspan="2">Frente · responsable</th><th rowspan="2" class="n">Inicio</th><th rowspan="2" class="n">Fin</th><th rowspan="2" class="n">Av.</th><th rowspan="2" class="n">Restr.</th>${weeks.map(w=>`<th colspan="7" style="text-align:center">${wlbl(w)}</th>`).join('')}</tr><tr>${days.map(d=>`<th class="dd">${'DLMMJVS'[D(d).getDay()]}</th>`).join('')}</tr></thead><tbody>
  ${Object.keys(grp).map(e=>`<tr class="t"><td colspan="${nc}">${esc(LKE[e])}</td></tr>`+grp[e].map(a=>`<tr><td class="a">${esc(a.t)}${a.cr?' ◆':''}</td><td>${esc([a.ub,a.resp].filter(Boolean).join(' · '))}</td><td class="n">${fd(a.ini)}</td><td class="n">${fd(a.fin)}${lkLate(a)?`<br><b style="color:#c42b2b">atrasada ${lkLate(a)} d</b>`:''}</td><td class="n">${pc(lkReal(a),0)}</td><td class="n">${lkPend(a).length||''}</td>${cells(a)}</tr>`).join('')).join('')||`<tr><td colspan="${nc}">Sin actividades en estas semanas.</td></tr>`}
- </tbody></table><div class="lg"><span><i style="background:#2f6f99"></i>Programado</span><span><i style="background:#e2571e"></i>Ruta crítica ◆</span><span><i style="background:#c42b2b"></i>Atrasada</span><span><i style="box-shadow:inset 2px 0 0 #c42b2b"></i>Hoy (${fd(h)})</span></div>
+ </tbody></table><div class="lg"><span><i style="background:#c9dced"></i>Programado</span><span><i style="background:#8fb3d1"></i>Ruta crítica ◆</span><span><i style="background:#e8892b"></i>Sector del día (S1, S2…)</span><span><i style="background:#c42b2b"></i>Atrasada</span><span><i style="box-shadow:inset 2px 0 0 #c42b2b"></i>Hoy (${fd(h)})</span></div>
  <h2>Restricciones por liberar</h2>${rs.length?`<table><thead><tr><th>Restricción</th><th>Tipo</th><th>Actividad</th><th>Responsable</th><th class="n">Liberar antes del</th></tr></thead><tbody>${rs.map(({a,r})=>`<tr><td>${esc(r.d)}</td><td>${esc(r.t)}</td><td>${esc(a.t)}</td><td>${esc(r.resp||'')}</td><td class="n">${fd(r.f)}${lkRV(r)?' (vencida)':''}</td></tr>`).join('')}</tbody></table>`:'<p>Sin restricciones pendientes.</p>'}
  <h2>Acuerdos pendientes</h2>${ac.length?`<table><thead><tr><th>Acuerdo</th><th>Responsable</th><th class="n">Reunión</th><th class="n">Cumplir hasta</th></tr></thead><tbody>${ac.map(c=>`<tr><td>${esc(c.t)}</td><td>${esc(c.resp||'')}</td><td class="n">${fd(c.fecha)}</td><td class="n">${fd(c.fc)}</td></tr>`).join('')}</tbody></table>`:'<p>Sin acuerdos pendientes.</p>'}
  <div class="fir"><div>Residente de obra<br>${esc(o.residente||'')}</div><div>Supervisor de obra<br>${esc(o.supervisor||'')}${o.cip?' · CIP '+esc(o.cip):''}</div></div>`;
@@ -2208,7 +2336,92 @@ Object.assign(ICP,{
  ppc:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><path d="M3 20.5h18"/>',
  ir:'<path d="m9.5 6 6 6-6 6"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+ dia:'<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/><rect x="6" y="12" width="4" height="3" rx=".6"/><rect x="11" y="15.5" width="4" height="3" rx=".6"/><rect x="15.5" y="12" width="3" height="3" rx=".6"/>',
  dl:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'});
+
+
+/* ================= v3.3: Plan diario por sectores (tren de actividades) ================= */
+const ZCOL=['#e8892b','#d64545','#2f7fd1','#2a9d6b','#7b5cd6','#1595a8','#c9408f','#d9a514','#6d7f2f','#5b6b7d'];
+const zTx=k=>(k%ZCOL.length)===7?'#2b2100':'#fff';
+const LKZG0=()=>[{id:'gS',n:'Sectores',z:[{id:'zs1',c:'S1',k:0},{id:'zs2',c:'S2',k:1},{id:'zs3',c:'S3',k:2},{id:'zs4',c:'S4',k:3}]},{id:'gT',n:'Tramos',z:[{id:'zt1',c:'T1',k:4},{id:'zt2',c:'T2',k:5},{id:'zt3',c:'T3',k:6}]}];
+function lkZG(){if(!Array.isArray(S.lkcfg.zg))S.lkcfg.zg=LKZG0();S.lkcfg.zg.forEach(g=>{if(!Array.isArray(g.z))g.z=[]});return S.lkcfg.zg}
+function lkZ(id){for(const g of lkZG())for(const z of g.z)if(z.id===id)return{z,g};return null}
+const zStyle=z=>`--zc:${ZCOL[(num(z.k)||0)%ZCOL.length]};--zt:${zTx(num(z.k)||0)}`;
+const zChip=(z,cls='')=>`<span class="zc ${cls}" style="${zStyle(z)}">${esc(z.c)}</span>`;
+const lkZd=(a,d)=>((a.z||{})[d]||[]).filter(id=>lkZ(id));
+const isoW=s=>{const d=D(s);const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)};
+function lkZConf(){const m={};for(const a of S.lka){for(const[d,ids]of Object.entries(a.z||{})){for(const id of ids){if(!lkZ(id))continue;const k=d+'|'+id;(m[k]=m[k]||[]).push(a)}}}const out={};for(const[k,L]of Object.entries(m))if(L.length>1)out[k]=L;return out}
+const lkZAt=(d,id)=>S.lka.filter(a=>lkZd(a,d).includes(id));
+function lkTrain(a,g,start,n){const zs=g.z||[];if(!zs.length||!a.ini||!a.fin)return[];a.z=a.z||{};let d=start<a.ini?a.ini:start;Object.keys(a.z).forEach(k=>{if(k>=d)delete a.z[k]});
+ const out=[];let i=0,c=0;while(d<=a.fin&&i<zs.length){if(D(d).getDay()!==0){a.z[d]=[zs[i].id];out.push([d,zs[i]]);if(++c>=n){c=0;i++}}d=addD(d,1)}return out}
+const lkTrainTxt=L=>{const r=[];L.forEach(([d,z])=>{const l=r[r.length-1];if(l&&l.z===z)l.b=d;else r.push({z,a:d,b:d})});return r.map(x=>`${x.z.c} ${x.a===x.b?fds(x.a):fds(x.a)+'–'+fds(x.b).slice(4)}`).join(' · ')};
+
+/* figura didáctica: así se ve un tren de actividades */
+function lkTrenFig(){const zs=(lkZG()[0]&&lkZG()[0].z.length>=3?lkZG()[0].z:LKZG0()[0].z).slice(0,4);const acts=['Trazo y nivel','Encofrado','Acero','Vaciado'];const nd=acts.length+zs.length-1;
+ return`<figure class="ztf"><figcaption><b>Así se ve un tren de actividades</b> · cada cuadrilla entra al sector que deja la anterior</figcaption><div class="ztren" style="--d:${nd}"><span></span>${[...Array(nd)].map((_,c)=>`<span class="h">Día ${c+1}</span>`).join('')}${acts.map((t,r)=>`<span class="n">${t}</span>${[...Array(nd)].map((_,c)=>{const i=c-r;return i>=0&&i<zs.length?`<span class="c">${zChip(zs[i])}</span>`:'<span class="c e"></span>'}).join('')}`).join('')}</div><p class="note">Los colores bajan en diagonal: ninguna cuadrilla espera ni se cruza con otra. Si un mismo color se repite en la misma columna, dos cuadrillas caen el mismo día en el mismo sector.</p></figure>`}
+
+/* mapa del día: qué se hace en cada sector */
+function lkZMap(d,compact){const conf=lkZConf();const gs=lkZG().filter(g=>g.z.length&&(!compact||g.z.some(z=>lkZAt(d,z.id).length)));const any=gs.some(g=>g.z.some(z=>lkZAt(d,z.id).length));
+ return`<section class="card zmap${compact?' cmp':''}"><div class="zmh"><div><span class="ey">${compact?'Hoy por sector':'Mapa del día'}</span><h3>${cap(fdw(d))}</h3></div>${compact?`<button class="btn sm" data-act="lkTab" data-v="dia" type="button">Ver plan diario</button>`:'<span class="note">Toca un día en la cabecera para ver su mapa</span>'}</div>
+ ${any||!compact?gs.map(g=>`<div class="zmg"><span class="zgl">${esc(g.n)}</span><div class="zmz">${g.z.map(z=>{const L=lkZAt(d,z.id);const cf=conf[d+'|'+z.id];return`<div class="zmc${L.length?'':' free'}${cf?' cf':''}" style="${zStyle(z)}"><b>${esc(z.c)}${cf?' <em>Cruce</em>':''}</b>${L.length?L.map(a=>`<span>${esc(a.t)}</span>`).join(''):'<span class="fr">Libre</span>'}</div>`}).join('')}</div></div>`).join(''):''}</section>`}
+
+/* selector de sectores de una actividad en un día */
+function lkZSheet(aid,d){const a=S.lka.find(x=>x.id===aid);if(!a)return;const ids=lkZd(a,d);const nd=dif(a.ini,d)+1,tot=dif(a.ini,a.fin)+1;const conf=lkZConf();const pend=lkPend(a);UI.lkZn=UI.lkZn||1;
+ let nx=addD(d,1);while(nx<=a.fin&&D(nx).getDay()===0)nx=addD(nx,1);let pv=addD(d,-1);while(pv>=a.ini&&D(pv).getDay()===0)pv=addD(pv,-1);
+ $('#shb').innerHTML=`<div class="shh"><div><b>${esc(a.t)}</b><span class="note" style="display:block">${cap(fdw(d))} · día ${nd} de ${tot}</span></div><button class="xb" data-act="moreClose" type="button" aria-label="Cerrar">${ic('x')}</button></div>
+ ${pend.length?`<p class="msg info" style="margin:0 0 10px">Le faltan ${lkN(pend.length,'restricción','restricciones')}: ${pend.slice(0,2).map(r=>esc(r.d)).join('; ')}${pend.length>2?'…':''}</p>`:''}
+ <div class="zpk">${lkZG().filter(g=>g.z.length).map(g=>`<h4>${esc(g.n)}</h4><div class="zch">${g.z.map(z=>{const on=ids.includes(z.id);const ot=lkZAt(d,z.id).filter(x=>x.id!==aid);return`<button type="button" class="zc${on?' on':''}${ot.length?' busy':''}" style="${zStyle(z)}" data-act="lkZt" data-id="${aid}" data-d="${d}" data-z="${z.id}" aria-pressed="${on}" title="${ot.length?'También: '+esc(ot.map(x=>x.t).join(', ')):''}">${esc(z.c)}${ot.length?'<small>ocupado</small>':''}</button>`}).join('')}</div>`).join('')}</div>
+ ${ids.some(id=>conf[d+'|'+id])?`<p class="msg warn" style="margin:10px 0 0">Otra actividad trabaja ese día en ${ids.filter(id=>conf[d+'|'+id]).map(id=>lkZ(id).z.c).join(', ')}: ${esc(ids.flatMap(id=>(conf[d+'|'+id]||[]).filter(x=>x.id!==aid).map(x=>x.t)).filter((v,i,s)=>s.indexOf(v)===i).join(', '))}.</p>`:''}
+ <div class="zpa"><button class="btn sm" data-act="lkZclr" data-id="${aid}" data-d="${d}" type="button"${ids.length?'':' disabled'}>Quitar</button>${pv>=a.ini?`<button class="btn sm" data-act="lkZgo" data-id="${aid}" data-d="${pv}" type="button">← Día anterior</button>`:''}${nx<=a.fin?`<button class="btn sm" data-act="lkZgo" data-id="${aid}" data-d="${nx}" type="button">Día siguiente →</button><button class="btn sm" data-act="lkZcp" data-id="${aid}" data-d="${d}" data-v="${nx}" type="button"${ids.length?'':' disabled'}>Igual el ${fds(nx)} →</button>`:''}</div>
+ <div class="ztr"><h4>${ic('lookahead')} Repartir en tren desde este día</h4><p class="note">Llena los sectores en orden hasta el fin de la actividad, sin domingos. Reemplaza lo asignado desde este día.</p><div class="row"><span class="seg">${[1,2,3].map(n=>`<button type="button" class="${UI.lkZn===n?'on':''}" data-act="lkZn" data-id="${aid}" data-d="${d}" data-v="${n}">${n} día${n>1?'s':''} c/u</button>`).join('')}</span></div><div class="row" style="margin-top:8px">${lkZG().filter(g=>g.z.length).map(g=>`<button class="btn sm ib" data-act="lkZtrain" data-id="${aid}" data-d="${d}" data-g="${g.id}" type="button">${g.z.map(z=>zChip(z)).join('<span class="zar">→</span>')}</button>`).join('')}</div></div>
+ <button class="btn pri" data-act="moreClose" type="button" style="width:100%;margin-top:14px">Listo</button>`;
+ $('#sheet').classList.add('on')}
+
+/* editor de sectores */
+function lkZCfg(){const gs=lkZG();return`<details class="box lhzcfg" id="lhZcfg" ${UI.lkZcfgO?'open':''}><summary><span>${ic('ajustes')} Sectores, tramos y colores</span></summary><div>
+ <p class="note">Divide la obra en zonas parecidas. Escribe el código de cada zona, toca el círculo para cambiar su color y usa «+» para agregar más. Los nombres de ejemplo se cambian aquí.</p>
+ ${gs.map(g=>`<div class="zcg"><div class="zcgh"><input class="inp" data-lkzg="${g.id}" value="${esc(g.n)}" aria-label="Nombre del grupo"><button class="btn sm dg" data-act="lkZgDel" data-g="${g.id}" type="button">Quitar grupo</button></div><div class="zch">${g.z.map(z=>`<span class="zed" style="${zStyle(z)}"><button class="zcol" data-act="lkZcol" data-g="${g.id}" data-z="${z.id}" type="button" aria-label="Cambiar color de ${esc(z.c)}"></button><input data-lkzz="${g.id}|${z.id}" value="${esc(z.c)}" maxlength="10" aria-label="Código de la zona"><button class="zx" data-act="lkZdel" data-g="${g.id}" data-z="${z.id}" type="button" aria-label="Quitar ${esc(z.c)}">×</button></span>`).join('')}<button class="btn sm" data-act="lkZadd" data-g="${g.id}" type="button">+ Zona</button></div></div>`).join('')}
+ <form class="frm lhadd" data-frm="fLkzg"><label class="f"><span>Nuevo grupo</span><input name="n" required placeholder="Ej.: Ejes de la estructura"></label><label class="f"><span>Códigos separados por coma</span><input name="z" required placeholder="E1, E2, E3, E4"></label><div class="frm-act"><button class="btn pri sm" type="submit">Crear grupo</button></div></form></div></details>`}
+
+/* ---------- pestaña Plan diario ---------- */
+function lkVDia(){const W=lkWin(),h=hoy();const days=[...Array(W.days)].map((_,i)=>addD(W.ws,i));const weeks=[...Array(W.n)].map((_,i)=>addD(W.ws,7*i));const by=UI.lkZby||'esp';
+ let L=S.lka.filter(a=>lkInWin(a,W));if(UI.lkHide)L=L.filter(a=>!lkDone(a));L=lkSorted(L);lkZG();
+ const key=a=>by==='esp'?lkEspOf(a):(String(a.ub||'').trim()||'Sin frente');const grp={};L.forEach(a=>{(grp[key(a)]=grp[key(a)]||[]).push(a)});
+ const conf=lkZConf();const sel=UI.lkZd&&days.includes(UI.lkZd)?UI.lkZd:h;
+ const nAs=L.reduce((s,a)=>s+Object.keys(a.z||{}).filter(d=>d>=W.ws&&d<=W.we&&lkZd(a,d).length).length,0);
+ const cfs=Object.keys(conf).filter(k=>k.split('|')[0]>=h&&k.split('|')[0]<=W.we).sort();
+ const dcls=d=>(D(d).getDay()===0?' su':'')+(d===h?' hy':'');
+ const head1=`<tr class="wk"><th class="sc">${lkN(L.length,'actividad','actividades')}</th>${weeks.map((w,i)=>`<th colspan="7" class="w${i%2}">Sem. ${isoW(w)} · ${wlbl(w)}</th>`).join('')}</tr><tr class="dy"><th class="sc">Actividad</th>${days.map(d=>`<th class="${dcls(d)}${d===sel?' sel':''}" data-act="lkZday" data-v="${d}" title="Ver el mapa del ${fd(d)}"><small>${d===h?'Hoy':'DLMMJVS'[D(d).getDay()]}</small><b>${D(d).getDate()}</b></th>`).join('')}</tr>`;
+ const rows=Object.keys(grp).map(k=>{const A=grp[k];const col=by==='esp'?LKCOL[k]:'var(--steel)';const lbl=by==='esp'?LKE[k]:k;const gi=A.map(a=>a.ini).sort()[0],gf=A.map(a=>a.fin).sort().slice(-1)[0];
+  return`<tr class="gr" style="--bc:${col}"><th class="sc"><i></i>${esc(lbl)} <span>${fds(gi).slice(4)} → ${fds(gf).slice(4)}</span></th>${days.map(d=>`<td class="${dcls(d)}${d>=gi&&d<=gf?' gl'+(d===gi?' s':'')+(d===gf?' e':''):''}"></td>`).join('')}</tr>`+
+  A.map(a=>`<tr class="ar${lkDone(a)?' dn':''}" style="--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}"><th class="sc"><button data-act="lkEdit" data-id="${a.id}" type="button" title="Abrir en el lookahead">${esc(a.t)}</button><span>${fds(a.ini).slice(4)} → ${fds(a.fin).slice(4)} · ${pc(lkReal(a),0)}${lkPend(a).length&&!lkDone(a)?' · <b class="rw">'+lkN(lkPend(a).length,'restricción','restricciones')+'</b>':''}</span></th>${days.map(d=>{if(d<a.ini||d>a.fin)return`<td class="${dcls(d)}"></td>`;const ids=lkZd(a,d);return`<td class="in${dcls(d)}"><button class="zcell" data-act="lkZpick" data-id="${a.id}" data-d="${d}" type="button" aria-label="${esc(a.t)}, ${fd(d)}${ids.length?': '+ids.map(id=>lkZ(id).z.c).join(', '):': sin sector'}">${ids.length?ids.slice(0,2).map(id=>zChip(lkZ(id).z,conf[d+'|'+id]?'cf':'')).join('')+(ids.length>2?`<small>+${ids.length-2}</small>`:''):'<span class="pl">+</span>'}</button></td>`}).join('')}</tr>`).join('')}).join('');
+ const legend=`<div class="zleg">${lkZG().filter(g=>g.z.length).map(g=>`<span class="zlg"><b>${esc(g.n)}:</b>${g.z.map(z=>zChip(z)).join('')}</span>`).join('')}<span class="zlg"><span class="zc cf" style="${zStyle({k:9})}">S2</span> cruce de cuadrillas</span><span class="zlg"><i class="lgh"></i>hoy</span></div>`;
+ return head('Plan diario por sectores',`Cada columna es un día. Toca una casilla para decir en qué sector trabaja la actividad ese día; la cabecera muestra el mapa de cualquier día.`,`<button class="btn ib" data-act="lkDoc" type="button">${ic('dl')}Formato</button><button class="btn" data-act="lkXls" type="button">Excel</button>`)+lkHelp('dia')+
+ `<div class="lhsum">${[[L.length,'actividades en la ventana','lookahead',''],[nAs,'días con sector asignado','dia','ok'],[cfs.length,'cruces de cuadrillas','restr',cfs.length?'bad':''],[lkZG().reduce((s,g)=>s+g.z.length,0),'zonas definidas','plazo','']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ ${cfs.length?`<div class="lhcall bad">${ic('restr')}<div><b>Dos cuadrillas en el mismo sector</b><p>${cfs.slice(0,3).map(k=>{const[d,id]=k.split('|');return`${fds(d)} en ${esc(lkZ(id).z.c)}: ${esc(conf[k].map(a=>a.t).join(' y '))}`}).join('<br>')}${cfs.length>3?'<br>…':''}</p></div></div>`:''}
+ <div class="lhctl"><span class="lbl">Ventana</span><div class="seg">${[3,4,5,6].map(n=>`<button type="button" class="${W.n===n?'on':''}" data-act="lkSem" data-v="${n}">${n} sem.</button>`).join('')}</div><span class="lbl">Agrupar por</span><div class="seg">${[['esp','Especialidad'],['ub','Frente']].map(([v,l])=>`<button type="button" class="${by===v?'on':''}" data-act="lkZby" data-v="${v}">${l}</button>`).join('')}</div><label class="ck"><input type="checkbox" id="lhHide" ${UI.lkHide?'checked':''}> Ocultar terminadas</label></div>
+ ${L.length?`<div class="zwrap"><div class="zgrid"><table>${head1}<tbody>${rows}</tbody></table></div></div>${legend}`:lkEmpty('dia','Aún no hay actividades en estas semanas','Agrégalas o tráelas del Gantt en la pestaña Lookahead; aquí les asignas el sector de cada día.','<button class="btn" data-act="lkTab" data-v="plan" type="button">Ir al lookahead</button>')}
+ ${lkZMap(sel,false)}${lkZCfg()}`}
+
+/* acciones del plan diario */
+Object.assign(ACT,{
+ lkZpick:b=>lkZSheet(b.dataset.id,b.dataset.d),
+ lkZgo:b=>lkZSheet(b.dataset.id,b.dataset.d),
+ lkZt:b=>{const a=lkAct(b);if(!a)return;const d=b.dataset.d,z=b.dataset.z;a.z=a.z||{};const L=lkZd(a,d);a.z[d]=L.includes(z)?L.filter(x=>x!==z):[...L,z];if(!a.z[d].length)delete a.z[d];touch();rr();lkZSheet(a.id,d)},
+ lkZclr:b=>{const a=lkAct(b);if(!a||!a.z)return;delete a.z[b.dataset.d];touch();rr();lkZSheet(a.id,b.dataset.d)},
+ lkZcp:b=>{const a=lkAct(b);if(!a)return;const L=lkZd(a,b.dataset.d);if(!L.length)return;a.z=a.z||{};a.z[b.dataset.v]=L.slice();touch();rr();lkZSheet(a.id,b.dataset.v)},
+ lkZn:b=>{UI.lkZn=+b.dataset.v;lkZSheet(b.dataset.id,b.dataset.d)},
+ lkZtrain:b=>{const a=lkAct(b);const g=lkZG().find(x=>x.id===b.dataset.g);if(!a||!g)return;const L=lkTrain(a,g,b.dataset.d,UI.lkZn||1);touch();rr();$('#sheet').classList.remove('on');toast(L.length?'Repartido: '+lkTrainTxt(L):'No quedan días para repartir')},
+ lkZday:b=>{UI.lkZd=b.dataset.v;rr();const m=$('.zmap');m&&m.scrollIntoView({behavior:'smooth',block:'start'})},
+ lkZby:b=>{UI.lkZby=b.dataset.v;rr()},
+ lkZcol:b=>{const r=lkZ(b.dataset.z);if(!r)return;r.z.k=((num(r.z.k)||0)+1)%ZCOL.length;UI.lkZcfgO=true;touch();rr()},
+ lkZadd:b=>{const g=lkZG().find(x=>x.id===b.dataset.g);if(!g)return;const used=lkZG().reduce((s,x)=>s+x.z.length,0);const pre=(g.z[0]&&String(g.z[0].c).replace(/\d+$/,''))||'Z';g.z.push({id:uid(),c:pre+(g.z.length+1),k:used%ZCOL.length});UI.lkZcfgO=true;touch();rr()},
+ lkZdel:async b=>{const r=lkZ(b.dataset.z);if(!r)return;const n=S.lka.reduce((s,a)=>s+Object.values(a.z||{}).filter(L=>L.includes(r.z.id)).length,0);if(n&&!(await ask(`«${r.z.c}» está asignada en ${lkN(n,'día','días')}. ¿Quitarla?`,'Quitar')))return;r.g.z=r.g.z.filter(x=>x!==r.z);UI.lkZcfgO=true;touch();rr()},
+ lkZgDel:async b=>{const g=lkZG().find(x=>x.id===b.dataset.g);if(!g||!(await ask(`¿Quitar el grupo «${g.n}» con sus ${lkN(g.z.length,'zona','zonas')}?`,'Quitar')))return;S.lkcfg.zg=lkZG().filter(x=>x!==g);UI.lkZcfgO=true;touch();rr()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.lkzg){const g=lkZG().find(x=>x.id===t.dataset.lkzg);if(g&&t.value.trim()){g.n=t.value.trim();UI.lkZcfgO=true;touch();rrSoon()}return}
+ if(t.dataset.lkzz){const[,zid]=t.dataset.lkzz.split('|');const r=lkZ(zid);if(r&&t.value.trim()){r.z.c=t.value.trim().toUpperCase().slice(0,10);UI.lkZcfgO=true;touch();rrSoon()}return}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='lhZcfg')UI.lkZcfgO=d.open},true);
 
 /* ================= arranque ================= */
 async function bootV3(){

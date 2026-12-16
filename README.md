@@ -1,6 +1,11 @@
-# Supervisión ZUMA · v3.2 Experto
+# Supervisión ZUMA · v3.3 Experto
 
 App de supervisión de obra de ZUMA Ingenieros para el proyecto «Creación del servicio de práctica deportiva y/o recreativa en complejo deportivo de centro poblado Huanchos» (CUI 2721153, Municipalidad Distrital de Paucarbamba). Se instala en el celular y en la tablet y funciona sin internet.
+
+## Novedades de la v3.3
+
+- **Plan diario por sectores:** grilla de días con la semana, hoy en rojo y casillas de colores por sector; selector por día, «Repartir en tren» sin domingos, aviso de cruces de cuadrillas, mapa del día por sector y figura didáctica del tren de actividades.
+- Sectores, tramos y colores editables; «Hoy por sector» en la portada y en el resumen de WhatsApp; hoja «Plan diario por sector» en Excel y sectores en el formato imprimible.
 
 ## Novedades de la v3.2
 
