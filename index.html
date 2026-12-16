@@ -876,6 +876,55 @@ button.zc.busy:not(.on){opacity:.6}
 .zgrid tr.dy th.sc{text-align:left}
 .zmap.cmp .zmc{min-height:70px}
 .zmap.cmp .zmc>b{font-size:16px;padding:8px 10px}
+/* ===== v3.4: color y novedades ===== */
+.lhnew{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 20px;align-items:center;padding:20px 22px;margin:0 0 14px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#a8322b 0%,#c0621a 34%,#1c7650 68%,#235f9c 100%);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.lhnew .ey{color:rgba(255,255,255,.9)}
+.lhnew h3{color:#fff;font-size:22px;margin:4px 0 6px}
+.lhnew p{margin:0 0 14px;color:#fff;font-size:15px;line-height:1.45;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lhnew .btn.pri{background:#fff;color:#1b2630;border-color:#fff}
+.lhnf{background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lhnf .ztren .n{color:#1b2630}
+.lhnf .ztren .c.e{background:#eef2f6}
+.ztren.sm{grid-template-columns:5.4em repeat(var(--d),minmax(0,1fr));gap:3px}
+.ztren.sm .c{height:22px}
+.ztren.sm .n{font-size:11px}
+.ztren.sm .zc{font-size:10px}
+.zmini{position:relative;overflow:hidden;margin:0 0 14px}
+.zmini::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#e8892b,#d64545,#c9408f,#7b5cd6,#2f7fd1,#1595a8,#2a9d6b)}
+.zmg2{display:grid;grid-template-columns:minmax(8em,1.5fr) repeat(7,minmax(0,1fr));gap:6px 0;align-items:center;margin-top:10px}
+.zmg2 .h{text-align:center;font-size:11px;color:var(--mut);display:grid;gap:2px;padding-bottom:2px}
+.zmg2 .h b{font:600 13px/1.15 Sora,sans-serif;color:var(--ink)}
+.zmg2 .h.su{color:var(--mut);opacity:.75}
+.zmg2 .h.hy{color:var(--bad);font-weight:700}
+.zmg2 .h.hy b{background:var(--bad);color:#fff;border-radius:7px;padding:2px 0;margin:0 6px}
+.zmg2 .n{display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:none;border:0;padding:0 8px 0 0;text-align:left;cursor:pointer;min-height:34px;overflow:hidden}
+.zmg2 .n i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--bc)}
+.zmg2 .n{white-space:nowrap;text-overflow:ellipsis}
+.zmg2 .c{position:relative;height:34px;display:grid;place-items:center}
+.zmg2 .c.hy::after{content:"";position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px dashed var(--bad);opacity:.55;z-index:2;pointer-events:none}
+.zmg2 .c.in::before{content:"";position:absolute;left:0;right:0;top:5px;bottom:5px;background:color-mix(in srgb,var(--bc) 34%,var(--bg));border-top:2px solid var(--bc);border-bottom:2px solid var(--bc)}
+.zmg2 .c.in.s::before{left:3px;border-left:2px solid var(--bc);border-radius:10px 0 0 10px}
+.zmg2 .c.in.e::before{right:3px;border-right:2px solid var(--bc);border-radius:0 10px 10px 0}
+.zmg2 .c .zc{position:relative;z-index:1;min-width:0;width:calc(100% - 6px);padding:6px 0;font-size:11px}
+/* grilla diaria: barra de color continua por actividad */
+.zgrid td.in{background:transparent;position:relative}
+.zgrid td.in.su{background:color-mix(in srgb,var(--panel2) 60%,var(--bg))}
+.zgrid td.in::before{content:"";position:absolute;left:0;right:0;top:9px;bottom:9px;background:color-mix(in srgb,var(--bc) 32%,var(--bg));border-top:2px solid var(--bc);border-bottom:2px solid var(--bc);z-index:0}
+.zgrid td.in.s::before{left:5px;border-left:2px solid var(--bc);border-radius:12px 0 0 12px}
+.zgrid td.in.e::before{right:5px;border-right:2px solid var(--bc);border-radius:0 12px 12px 0}
+.zgrid td.in.su::before{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bc) 16%,var(--bg)) 0 5px,color-mix(in srgb,var(--bc) 30%,var(--bg)) 5px 10px)}
+.zgrid tr.ar.dn td.in::before{background:var(--bc)}
+.zcell{position:relative;z-index:1}
+.zcell .pl{color:var(--bc);opacity:.75}
+/* lookahead semanal: barras más vivas */
+.lht .b{background:color-mix(in srgb,var(--bc) 40%,var(--bg));border-width:2px}
+.lht .b em{opacity:1}
+.swnew{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;display:flex;gap:10px;align-items:center;padding:10px 12px 10px 16px;border-radius:14px;background:var(--band);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px;width:max-content;max-width:calc(100% - 24px)}
+.swnew .btn{background:var(--gold);border-color:var(--gold);color:#11284A;min-height:40px}
+@media(max-width:700px){.lhnew{grid-template-columns:minmax(0,1fr);padding:18px 16px}.zmg2{grid-template-columns:6.4em repeat(7,minmax(0,1fr))}.zmg2 .n{font-size:12px}}
+.zmg2 .n{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;font-size:12.5px;padding-left:17px;position:relative}
+.zmg2 .n i{position:absolute;left:0;top:50%;margin-top:-5px}
+.zmg2 .n{max-height:2.5em;overflow:hidden}
 </style>
 </head>
 <body>
@@ -884,7 +933,7 @@ button.zc.busy:not(.on){opacity:.6}
   <div class="brand">
    <svg class="iso" viewBox="0 0 200 200" role="img" aria-label="ZUMA Ingenieros"><polygon points="66,30 176,30 176,64 24,64" fill="#FFFFFF"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="#E3A72F"/><polygon points="24,136 176,136 134,170 24,170" fill="#FFFFFF"/></svg>
    <div class="wm" aria-hidden="true"><b>ZUMA</b><i>INGENIEROS</i></div>
-   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.3 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
+   <div class="appn"><b>Supervisión de obra</b><span><span class="ver">v3.4 Experto</span><a class="sync" id="sync" href="#ajustes" data-s="off">Guardado en este equipo</a></span></div>
    <button class="hb" id="hlock" data-act="lockNow" type="button" aria-label="Bloquear la app" title="Bloquear la app" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="rot" id="rot"></div>
@@ -937,7 +986,7 @@ const CONC=LEAF.map(x=>{const m=x.d.match(/F'C\s*=?\s*(\d{3})/);if(!m||/ENCOFRAD
 const ACERO_REQ=r2(LEAF.filter(x=>x.u==='kg'&&/ACERO/.test(x.d)).reduce((a,x)=>a+x.m,0));
 const MAT0=[['cem','Cemento portland tipo I (42.5 kg)','bol',4882.88],['ace','Acero corrugado fy=4200 grado 60','kg',28386.38],['pch','Piedra chancada 1/2"','m3',255.04],['agr','Arena gruesa','m3',223.90],['afi','Arena fina','m3',29.17],['hor','Hormigón','m3',182.67],['pgr','Piedra grande máx. 6"','m3',72.72],['afr','Afirmado','m3',1018.16],['are','Arenilla','m3',139.03],['gra','Material granular','m3',109.44],['lkk','Ladrillo KK 18 huecos 23×12.5×9 cm','und',16848],['lpa','Ladrillo pandereta','und',11183.67],['lte','Ladrillo para techo 15×30×30 cm','und',1224.33],['col','Columna metálica 500×200×4.5 mm × 7 m','und',14],['arc','Tubo rectangular 400×200×4.5 mm (arcos)','m',183.40],['pz','Perfil Z 240×80×20×2.5 mm','m',789.33],['cob','Cobertura TR4 0.45 mm AZ-200','m2',1029.17],['epo','Pintura epóxica','gal',39.61],['cur','Aditivo curador','gal',98.80],['mad','Madera tornillo para encofrado','p2',6683.86]];
 const GGV=187690.22;
-const VER='3.3 Experto';
+const VER='3.4 Experto';
 const ISO=(bar,dia='#E3A72F',w=40)=>`<svg width="${w}" height="${w}" viewBox="0 0 200 200" aria-hidden="true"><polygon points="66,30 176,30 176,64 24,64" fill="${bar}"/><polygon points="110.7,70 162.7,70 89.3,130 37.3,130" fill="${dia}"/><polygon points="24,136 176,136 134,170 24,170" fill="${bar}"/></svg>`;
 const LOCKUP=`<div style="display:flex;align-items:center;gap:10px">${ISO('#11284A','#E3A72F',46)}<div style="line-height:1"><div style="font:800 21px/1 Archivo,Arial,sans-serif;letter-spacing:.24em;color:#11284A">ZUMA</div><div style="font:700 8.5px/1 Archivo,Arial,sans-serif;letter-spacing:.42em;color:#B07D17;margin-top:6px">INGENIEROS</div></div></div>`;
 
@@ -1803,7 +1852,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classLi
 const LKE={'01':'Obras provisionales','02':'Estructuras','03':'Arquitectura y acabados','04':'Instalaciones sanitarias','05':'Instalaciones eléctricas'};
 const LKS={'01':'Provisionales','02':'Estructuras','03':'Acabados','04':'Sanitarias','05':'Eléctricas'};
 const LKCOL={'01':'var(--mut)','02':'var(--steel)','03':'var(--acc)','04':'var(--okc)','05':'var(--warn)'};
-const LKT=[['hoy','Hoy'],['plan','Lookahead'],['dia','Plan diario'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
+const LKT=[['hoy','Hoy'],['dia','Plan diario'],['plan','Lookahead'],['restr','Restricciones'],['semana','Semana y PPC'],['avance','Avance e hitos'],['acuerdos','Acuerdos'],['grua','Grúa e izajes'],['guia','Guía']];
 const RTIP=['Materiales','Mano de obra','Equipos','Información o diseño','Liberación de calidad','Actividad previa','Permisos o entidad','Seguridad','Otro'];
 const CNC=['Falta de materiales','Falta de mano de obra','Equipo no disponible o averiado','Información o diseño pendiente','Actividad previa no terminada','Clima (lluvia, granizo, helada)','Programación optimista','Trabajo rehecho por calidad','Permisos o decisión de la entidad','Paralización por seguridad','Otro'];
 const LKRESP=['Contratista','Residente de obra','Supervisor','Entidad','Proyectista','Almacén y logística','Maestro de obra','Responsable SSOMA','Laboratorio'];
@@ -2049,7 +2098,7 @@ function lkVHoy(){const h=hoy(),W=lkWin(),A=calcAll(),ld=lastData(A);
   {i:'entreg',t:'Entregables',val:ace?fm(ace,0)+' kg de acero':'Sin ingresos',viz:ace?mvBar([[ace/aceR,'var(--mut)']]):'',s:ace?`${pc(ace/aceR,0)} del acero requerido${cem?' · '+fm(cem,0)+' bolsas de cemento':''}`:'Acero y cemento en obra',c:'mut',h:'calidad',cal:'materiales'},
   nx?{i:'next',t:'Próxima tarea',val:esc(nx.t),sm:true,s:`Inicia ${fds(nx.ini)}${nx.src==='gantt'?' · del Gantt':''}`,c:'dash',v:'plan'}:{i:'next',t:'Próxima tarea',val:'Aparece sola aquí',sm:true,s:'Cuando registres actividades o la fecha de inicio',c:'dash',v:'plan'}];
  const zHoy=S.lka.some(a=>lkZd(a,h).length);
- return lkHero()+(zHoy?lkZMap(h,true):'')+lkOnb()+`<h2 class="lhh2">Tablero de la obra</h2><div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
+ return lkNews()+lkHero()+lkMiniPlan()+(zHoy?lkZMap(h,true):'')+lkOnb()+`<h2 class="lhh2">Tablero de la obra</h2><div class="tiles">${tiles.map(x=>lkTile(Object.assign({},x,{v:(x.v||'')+(x.esp?'|'+x.esp:'')}))).join('')}</div>
  <p class="note">Toca una tarjeta para ver el detalle. Avance, calidad y entregables vienen de Valorizaciones y Calidad; lo demás, de las actividades del lookahead.</p>`}
 
 /* ---------- pestaña Lookahead ---------- */
@@ -2394,9 +2443,9 @@ function lkVDia(){const W=lkWin(),h=hoy();const days=[...Array(W.days)].map((_,i
  const head1=`<tr class="wk"><th class="sc">${lkN(L.length,'actividad','actividades')}</th>${weeks.map((w,i)=>`<th colspan="7" class="w${i%2}">Sem. ${isoW(w)} · ${wlbl(w)}</th>`).join('')}</tr><tr class="dy"><th class="sc">Actividad</th>${days.map(d=>`<th class="${dcls(d)}${d===sel?' sel':''}" data-act="lkZday" data-v="${d}" title="Ver el mapa del ${fd(d)}"><small>${d===h?'Hoy':'DLMMJVS'[D(d).getDay()]}</small><b>${D(d).getDate()}</b></th>`).join('')}</tr>`;
  const rows=Object.keys(grp).map(k=>{const A=grp[k];const col=by==='esp'?LKCOL[k]:'var(--steel)';const lbl=by==='esp'?LKE[k]:k;const gi=A.map(a=>a.ini).sort()[0],gf=A.map(a=>a.fin).sort().slice(-1)[0];
   return`<tr class="gr" style="--bc:${col}"><th class="sc"><i></i>${esc(lbl)} <span>${fds(gi).slice(4)} → ${fds(gf).slice(4)}</span></th>${days.map(d=>`<td class="${dcls(d)}${d>=gi&&d<=gf?' gl'+(d===gi?' s':'')+(d===gf?' e':''):''}"></td>`).join('')}</tr>`+
-  A.map(a=>`<tr class="ar${lkDone(a)?' dn':''}" style="--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}"><th class="sc"><button data-act="lkEdit" data-id="${a.id}" type="button" title="Abrir en el lookahead">${esc(a.t)}</button><span>${fds(a.ini).slice(4)} → ${fds(a.fin).slice(4)} · ${pc(lkReal(a),0)}${lkPend(a).length&&!lkDone(a)?' · <b class="rw">'+lkN(lkPend(a).length,'restricción','restricciones')+'</b>':''}</span></th>${days.map(d=>{if(d<a.ini||d>a.fin)return`<td class="${dcls(d)}"></td>`;const ids=lkZd(a,d);return`<td class="in${dcls(d)}"><button class="zcell" data-act="lkZpick" data-id="${a.id}" data-d="${d}" type="button" aria-label="${esc(a.t)}, ${fd(d)}${ids.length?': '+ids.map(id=>lkZ(id).z.c).join(', '):': sin sector'}">${ids.length?ids.slice(0,2).map(id=>zChip(lkZ(id).z,conf[d+'|'+id]?'cf':'')).join('')+(ids.length>2?`<small>+${ids.length-2}</small>`:''):'<span class="pl">+</span>'}</button></td>`}).join('')}</tr>`).join('')}).join('');
+  A.map(a=>`<tr class="ar${lkDone(a)?' dn':''}" style="--bc:${lkLate(a)?'var(--bad)':LKCOL[lkEspOf(a)]}"><th class="sc"><button data-act="lkEdit" data-id="${a.id}" type="button" title="Abrir en el lookahead">${esc(a.t)}</button><span>${fds(a.ini).slice(4)} → ${fds(a.fin).slice(4)} · ${pc(lkReal(a),0)}${lkPend(a).length&&!lkDone(a)?' · <b class="rw">'+lkN(lkPend(a).length,'restricción','restricciones')+'</b>':''}</span></th>${days.map(d=>{if(d<a.ini||d>a.fin)return`<td class="${dcls(d)}"></td>`;const ids=lkZd(a,d);return`<td class="in${dcls(d)}${d===a.ini?' s':''}${d===a.fin?' e':''}"><button class="zcell" data-act="lkZpick" data-id="${a.id}" data-d="${d}" type="button" aria-label="${esc(a.t)}, ${fd(d)}${ids.length?': '+ids.map(id=>lkZ(id).z.c).join(', '):': sin sector'}">${ids.length?ids.slice(0,2).map(id=>zChip(lkZ(id).z,conf[d+'|'+id]?'cf':'')).join('')+(ids.length>2?`<small>+${ids.length-2}</small>`:''):'<span class="pl">+</span>'}</button></td>`}).join('')}</tr>`).join('')}).join('');
  const legend=`<div class="zleg">${lkZG().filter(g=>g.z.length).map(g=>`<span class="zlg"><b>${esc(g.n)}:</b>${g.z.map(z=>zChip(z)).join('')}</span>`).join('')}<span class="zlg"><span class="zc cf" style="${zStyle({k:9})}">S2</span> cruce de cuadrillas</span><span class="zlg"><i class="lgh"></i>hoy</span></div>`;
- return head('Plan diario por sectores',`Cada columna es un día. Toca una casilla para decir en qué sector trabaja la actividad ese día; la cabecera muestra el mapa de cualquier día.`,`<button class="btn ib" data-act="lkDoc" type="button">${ic('dl')}Formato</button><button class="btn" data-act="lkXls" type="button">Excel</button>`)+lkHelp('dia')+
+ return head('Plan diario por sectores',`Cada columna es un día. Toca una casilla para decir en qué sector trabaja la actividad ese día; la cabecera muestra el mapa de cualquier día.`,`<button class="btn ib pri" data-act="lkZauto" type="button">${ic('dia')}Repartir todo en tren</button><button class="btn ib" data-act="lkDoc" type="button">${ic('dl')}Formato</button><button class="btn" data-act="lkXls" type="button">Excel</button>`)+lkHelp('dia')+
  `<div class="lhsum">${[[L.length,'actividades en la ventana','lookahead',''],[nAs,'días con sector asignado','dia','ok'],[cfs.length,'cruces de cuadrillas','restr',cfs.length?'bad':''],[lkZG().reduce((s,g)=>s+g.z.length,0),'zonas definidas','plazo','']].map(([n,l,i,c])=>`<div class="${c}">${ic(i)}<b>${n}</b><span>${l}</span></div>`).join('')}</div>
  ${cfs.length?`<div class="lhcall bad">${ic('restr')}<div><b>Dos cuadrillas en el mismo sector</b><p>${cfs.slice(0,3).map(k=>{const[d,id]=k.split('|');return`${fds(d)} en ${esc(lkZ(id).z.c)}: ${esc(conf[k].map(a=>a.t).join(' y '))}`}).join('<br>')}${cfs.length>3?'<br>…':''}</p></div></div>`:''}
  <div class="lhctl"><span class="lbl">Ventana</span><div class="seg">${[3,4,5,6].map(n=>`<button type="button" class="${W.n===n?'on':''}" data-act="lkSem" data-v="${n}">${n} sem.</button>`).join('')}</div><span class="lbl">Agrupar por</span><div class="seg">${[['esp','Especialidad'],['ub','Frente']].map(([v,l])=>`<button type="button" class="${by===v?'on':''}" data-act="lkZby" data-v="${v}">${l}</button>`).join('')}</div><label class="ck"><input type="checkbox" id="lhHide" ${UI.lkHide?'checked':''}> Ocultar terminadas</label></div>
@@ -2423,6 +2472,34 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.lkzz){const[,zid]=t.dataset.lkzz.split('|');const r=lkZ(zid);if(r&&t.value.trim()){r.z.c=t.value.trim().toUpperCase().slice(0,10);UI.lkZcfgO=true;touch();rrSoon()}return}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='lhZcfg')UI.lkZcfgO=d.open},true);
 
+
+/* ================= v3.4: novedades, plan de la semana a colores y reparto automático ================= */
+function lkTrenMini(){const zs=(lkZG()[0]&&lkZG()[0].z.length>=3?lkZG()[0].z:LKZG0()[0].z).slice(0,4);const nd=7;return`<div class="ztren sm" style="--d:${nd}">${['Trazo','Encofrado','Acero','Vaciado'].map((t,r)=>`<span class="n">${t}</span>${[...Array(nd)].map((_,c)=>{const i=c-r;return i>=0&&i<zs.length?`<span class="c">${zChip(zs[i])}</span>`:'<span class="c e"></span>'}).join('')}`).join('')}</div>`}
+function lkNews(){if(PREF.lkNews==='3.4')return'';return`<section class="lhnew"><div><span class="ey">Nuevo en la versión 3.4</span><h3>Plan diario por sectores, a colores</h3><p>Cada día de cada actividad con el color de su sector, hoy en rojo y el tren de actividades para que las cuadrillas no se crucen.</p><div class="row"><button class="btn pri ib" data-act="lkNewsGo" type="button">${ic('dia')}Verlo ahora</button><button class="btn lhw" data-act="lkNewsX" type="button">Cerrar</button></div></div><div class="lhnf">${lkTrenMini()}</div></section>`}
+function lkMiniPlan(){const h=hoy(),ws=lkMon(h);const days=[...Array(7)].map((_,i)=>addD(ws,i));const L=lkSorted(S.lka.filter(a=>a.ini&&a.fin&&a.ini<=days[6]&&a.fin>=ws&&!lkDone(a))).slice(0,7);
+ if(!L.length)return`<section class="card zmini"><div class="zmh"><div><span class="ey">Plan de la semana a colores</span><h3>${wlbl(ws)}</h3></div><button class="btn sm pri ib" data-act="lkTab" data-v="plan" type="button">${ic('lookahead')}Agregar actividades</button></div><p class="note">Cuando tengas actividades, aquí verás cada día pintado con el color de su sector.</p></section>`;
+ const nAs=L.some(a=>days.some(d=>lkZd(a,d).length));
+ return`<section class="card zmini"><div class="zmh"><div><span class="ey">Plan de la semana a colores</span><h3>${wlbl(ws)} · por sector</h3></div><div class="row">${nAs?'':`<button class="btn sm ib" data-act="lkZauto" type="button">${ic('dia')}Repartir sectores</button>`}<button class="btn sm pri ib" data-act="lkTab" data-v="dia" type="button">${ic('dia')}Abrir plan diario</button></div></div>
+ <div class="zmg2"><span></span>${days.map(d=>`<span class="h${d===h?' hy':''}${D(d).getDay()===0?' su':''}">${d===h?'Hoy':'DLMMJVS'[D(d).getDay()]}<b>${D(d).getDate()}</b></span>`).join('')}
+ ${L.map(a=>`<button class="n" data-act="lkTab" data-v="dia" type="button" title="${esc(a.t)}" style="--bc:${LKCOL[lkEspOf(a)]}"><i></i>${esc(a.t)}</button>${days.map(d=>{if(d<a.ini||d>a.fin)return`<span class="c${d===h?' hy':''}"></span>`;const ids=lkZd(a,d);const z=ids.length?lkZ(ids[0]).z:null;return`<span class="c in${d===h?' hy':''}${d===a.ini||d===ws?' s':''}${d===a.fin||d===days[6]?' e':''}" style="--bc:${LKCOL[lkEspOf(a)]}">${z?zChip(z):''}</span>`}).join('')}`).join('')}</div>
+ <div class="zleg" style="margin:10px 0 0">${lkZG().filter(g=>g.z.length).slice(0,1).map(g=>`<span class="zlg"><b>${esc(g.n)}:</b>${g.z.map(z=>zChip(z)).join('')}</span>`).join('')}<span class="zlg"><i class="lgh"></i>hoy</span><span class="zlg">Barra de color: días de la actividad</span></div>
+ ${nAs?'':`<p class="note" style="margin-top:8px">Aún no hay sectores: la barra muestra los días de cada actividad. Tócala para asignar sectores, o pulsa «Repartir sectores» para llenarlos en tren.</p>`}</section>`}
+async function lkZauto(){const W=lkWin();const g=lkZG().find(x=>x.z.length);if(!g){toast('Primero define los sectores en el plan diario');return}
+ const L=lkSorted(S.lka.filter(a=>lkInWin(a,W)&&!lkDone(a)&&!Object.keys(a.z||{}).some(d=>d>=W.ws&&d<=W.we&&lkZd(a,d).length)));
+ if(!L.length){toast('Todas las actividades de la ventana ya tienen sectores');return}
+ if(!(await ask(`Se repartirán los sectores ${g.z.map(z=>z.c).join(', ')} en tren, un día por sector y sin domingos, en ${lkN(L.length,'actividad que aún no tiene','actividades que aún no tienen')} sector. Se evita que dos actividades caigan el mismo día en el mismo sector mientras haya zonas libres. Después puedes cambiar cualquier día tocándolo.`,'Repartir')))return;
+ const others=lkZG().filter(x=>x!==g).flatMap(x=>x.z);const occ={};S.lka.forEach(a=>{if(L.includes(a))return;Object.entries(a.z||{}).forEach(([d,ids])=>{ids.forEach(id=>{(occ[d]=occ[d]||new Set()).add(id)})})});
+ let cf=0;L.forEach((a,j)=>{const s=a.ini>W.ws?a.ini:W.ws,e=a.fin<W.we?a.fin:W.we;let ptr=j%g.z.length;a.z=a.z||{};
+  for(let d=s;d<=e;d=addD(d,1)){if(D(d).getDay()===0)continue;const o=occ[d]=occ[d]||new Set();let pick=null,pi=-1;
+   for(let i=0;i<g.z.length;i++){const z=g.z[(ptr+i)%g.z.length];if(!o.has(z.id)){pick=z;pi=(ptr+i)%g.z.length;break}}
+   if(!pick){pick=others.find(z=>!o.has(z.id))||null}
+   if(!pick){pick=g.z[ptr%g.z.length];pi=ptr%g.z.length;cf++}
+   a.z[d]=[pick.id];o.add(pick.id);ptr=pi>=0?(pi+1)%g.z.length:(ptr+1)%g.z.length}});
+ touch();rr();toast('Listo: '+lkN(L.length,'actividad repartida','actividades repartidas')+' en tren'+(cf?` · ${lkN(cf,'día','días')} con cruce: agrega más zonas`:' sin cruces'))}
+Object.assign(ACT,{lkZauto:()=>lkZauto(),
+ lkNewsGo:()=>{PREF.lkNews='3.4';savePref();UI.lk='dia';UI.lkZsl=null;rr();window.scrollTo(0,0)},
+ lkNewsX:()=>{PREF.lkNews='3.4';savePref();rr()}});
+
 /* ================= arranque ================= */
 async function bootV3(){
  if(LOCK.on())LOCK.show();
@@ -2433,7 +2510,7 @@ async function bootV3(){
  window.addEventListener('hashchange',()=>{$('#sheet').classList.remove('on');if(location.hash!=='#cuaderno')UI.openAsi=false;if(location.hash==='#ajustes'&&NB.avail)NB.start().catch(()=>{})})}
 
 bootV3();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&document.querySelector('link[rel=manifest]')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||document.querySelector('.swnew'))return;document.body.insertAdjacentHTML('beforeend','<div class="swnew" role="status">Se instaló una versión nueva de la app<button class="btn sm" type="button" onclick="location.reload()">Ver ahora</button></div>')})}
 }
 </script>
 </body>

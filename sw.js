@@ -1,5 +1,5 @@
 /* Supervisión ZUMA — service worker. Cambia VERSION al publicar una versión nueva. */
-const VERSION = 'supervision-zuma-3.3.0';
+const VERSION = 'supervision-zuma-3.4.0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './lib/firebase.js', './lib/xlsx.mini.min.js'];
 
 self.addEventListener('install', e => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     // Con señal: versión más nueva. Sin señal o señal débil: la copia guardada.
     e.respondWith(
-      conTiempo(fetch(req), 4000).then(res => {
+      conTiempo(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }), 4000).then(res => {
         if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); }
         return res;
       }).catch(() => caches.match('./index.html'))
