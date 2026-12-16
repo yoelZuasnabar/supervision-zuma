@@ -2,6 +2,13 @@
 
 App de supervisión de obra de ZUMA Ingenieros para el proyecto «Creación del servicio de práctica deportiva y/o recreativa en complejo deportivo de centro poblado Huanchos» (CUI 2721153, Municipalidad Distrital de Paucarbamba). Se instala en el celular y en la tablet y funciona sin internet.
 
+## Novedades de la versión 4.1
+
+- **Expediente en pestañas de colores:** Contrato, Presupuesto, Reajuste, Mi supervisión, Observaciones y Documentos; cada pestaña dice lo que falta. En el celular la página pasa de unos 14 000 a unos 3 000 píxeles.
+- **Presupuesto con barra de pesos:** cuánto pesa cada título en el costo directo, con su color.
+- **«Qué atender» lleva a la pestaña exacta** (por ejemplo, a Observaciones).
+- **Curva S:** la etiqueta «Hoy» va en una píldora y el aviso sin valorizaciones ya no se cruza con ella.
+
 ## Novedades de la versión 4.0
 
 - **Toda la app a colores:** cada módulo tiene su color (barra superior, títulos, tablas, botones, cifras y menú).
