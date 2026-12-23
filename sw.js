@@ -1,5 +1,5 @@
 /* Supervisión ZUMA — service worker. Cambia VERSION al publicar una versión nueva. */
-const VERSION = 'supervision-zuma-4.1.0';
+const VERSION = 'supervision-zuma-4.1.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './lib/firebase.js', './lib/xlsx.mini.min.js'];
 
 self.addEventListener('install', e => {
